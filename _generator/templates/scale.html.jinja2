@@ -205,7 +205,8 @@
   <h2>{{ ui_tonic_title }}</h2>
   <p class="note-text">{{ ui_tonic_text }}</p>
   {% if char_text %}<p class="note-text">{{ char_text }}</p>{% endif %}
-  {% if parent %}<p class="note-text">{{ parent.text }} <a href="{{ parent.href }}">{{ parent.link }} →</a></p>{% endif %}
+  {% if relative %}<p class="note-text">{{ relative.text }} <a href="{{ relative.href }}">{{ relative.link }} →</a></p>
+  {% endif %}{% if parent %}<p class="note-text">{{ parent.text }} <a href="{{ parent.href }}">{{ parent.link }} →</a></p>{% endif %}
 
   <h2>{{ ui_practice_title }}</h2>
   <ol class="practice">

@@ -229,6 +229,15 @@ PARENTS = [  # (id de gamme, intervalles, nom fr, nom en)
 ]
 
 
+# Gammes relatives : id -> (id relative, pas de lettres, demi-tons, nom fr, nom en)
+RELATIVES = {
+    "major":     ("minor",     5, 9, "mineure naturelle",   "natural minor"),
+    "minor":     ("major",     2, 3, "majeure",             "major"),
+    "penta_maj": ("penta_min", 5, 9, "pentatonique mineure", "minor pentatonic"),
+    "penta_min": ("penta_maj", 2, 3, "pentatonique majeure", "major pentatonic"),
+}
+
+
 def parent_scale(root, scale):
     """Si la gamme est un mode d'une gamme mère, renvoie
     {id, degree, tonic (ASCII), pc, name_fr, name_en}. Sinon None."""
@@ -438,6 +447,24 @@ def scale_extras(root, scale, lang, instrument, notes_raw, label):
             link = f"{ptonic} {par['name_en']} scale"
         parent = {"text": txt, "href": href, "link": link}
 
+    # Gamme relative (mêmes notes, tonique 3 demi-tons plus bas / plus haut)
+    relative = None
+    rel_def = RELATIVES.get(scale["id"])
+    if rel_def:
+        rid, steps, semis, nfr, nen = rel_def
+        rel_root = spell(rname, steps, semis)
+        rel_show = show(rel_root, lang)
+        rel_href = f"{BASE_URL}/{sec_scale}/{_root_slug(pc_of(rel_root), lang)}/{rid.replace('_', '-')}/"
+        if fr:
+            txt = (f"La gamme relative de {rshow} {label} est {rel_show} {nfr} : "
+                   f"mêmes notes, même armure, mais la tonique change.")
+            link = f"Gamme de {rel_show} {nfr}"
+        else:
+            txt = (f"The relative scale of {rshow} {label} is {rel_show} {nen}: "
+                   f"same notes, same key signature, different tonic.")
+            link = f"{rel_show} {nen} scale"
+        relative = {"text": txt, "href": rel_href, "link": link}
+
     # Notes caractéristiques
     chars, ref = characteristic_degrees(ls, iv)
     char_txt = None
@@ -511,7 +538,7 @@ def scale_extras(root, scale, lang, instrument, notes_raw, label):
         "formula": formula, "fretboard": fb, "tab": tab, "tab_caption": tab_cap,
         "play_midi": ",".join(str(m) for (_, _, m) in pos),
         "sevenths": sevenths, "tonic_name": tonic_name, "cross_links": links,
-        "parent": parent, "char_text": char_txt, "practice": steps,
+        "parent": parent, "relative": relative, "char_text": char_txt, "practice": steps,
         "instrument": instrument,
     })
     return ui
