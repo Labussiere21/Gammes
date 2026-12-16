@@ -549,12 +549,12 @@ def seo_scale(root_name, scale, lang, instrument, notes_str, ivstr, root=None):
             title = f"Gamme de {root_name} {label} {inst}"
         aka = f", aussi appelée {', '.join(n[0].lower() + n[1:] for n in al[:2])}" if al else ""
         meta = (f"Gamme de {root_name} {label} {inst}{aka} : {notes_str}. "
-                f"Intervalles {ivstr}. Tablature, positions sur le manche et accords de la gamme.")
+                f"Intervalles {ivstr}. Gratuit : manche, tablature, accords et écoute audio.")
         if len(meta) > 160:   # coupé par Google au-delà : on garde les notes, on retire le détail des intervalles
             meta = (f"Gamme de {root_name} {label} {inst}{aka} : {notes_str}. "
-                    f"Manche, tablature, accords et conseils de travail.")
+                    f"Gratuit : manche, tablature, accords et écoute audio.")
         if len(meta) > 160:
-            meta = f"Gamme de {root_name} {label} {inst} : {notes_str}. Manche, tablature et accords."
+            meta = f"Gamme de {root_name} {label} {inst} : {notes_str}. Gratuit : manche, tab, accords."
         og = f"Gamme de {root_name} {label} — {'Basse' if instrument == 'bass' else 'Guitare'}"
     else:
         inst = "for Bass" if instrument == "bass" else "for Guitar"
@@ -563,12 +563,12 @@ def seo_scale(root_name, scale, lang, instrument, notes_str, ivstr, root=None):
             title = f"{root_name} {label} Scale {inst} – Notes & Tab"
         aka = f" (also called {', '.join(al[:2])})" if al else ""
         meta = (f"{root_name} {label} scale {inst.lower()}{aka}: {notes_str}. "
-                f"Intervals {ivstr}. Tab, fretboard positions and scale chords.")
+                f"Intervals {ivstr}. Free: fretboard, tab, chords and audio playback.")
         if len(meta) > 160:
             meta = (f"{root_name} {label} scale {inst.lower()}{aka}: {notes_str}. "
-                    f"Fretboard, tab, chords and practice tips.")
+                    f"Free: fretboard, tab, chords and audio playback.")
         if len(meta) > 160:
-            meta = f"{root_name} {label} scale {inst.lower()}: {notes_str}. Fretboard, tab and chords."
+            meta = f"{root_name} {label} scale {inst.lower()}: {notes_str}. Free fretboard, tab and chords."
         og = f"{root_name} {label} Scale — {'Bass' if instrument == 'bass' else 'Guitar'}"
     out = {"ui_title": title, "ui_meta_desc": meta, "ui_og_title": og, "aliases": al,
             "related_scales": related_scales(scale, lang),
