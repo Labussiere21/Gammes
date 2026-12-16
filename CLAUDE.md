@@ -15,6 +15,7 @@ python _generator/generate_chords_guitar.py # guitar chords → fr/accords-guita
 python _generator/generate_arpeges.py       # arpeggios     → fr/arpeges-{basse,guitare}/ + en/arpeggios-{bass,guitar}/
 python _generator/build_outils_en.py        # tool pages    → <head> FR + en/metronome/, en/tuner/, en/chord-charts/, en/fretboard-trainer/, en/ear-training/
 python _generator/audit_theory.py           # read-only theory check (scales, chord spelling, chord positions)
+python _generator/build_root_redirects.py   # redirections des dossiers de tonalité (évite les 404)
 ```
 
 Each generator appends its URLs to `sitemap.xml` without touching sections owned by other generators (identified by URL prefix). Run them independently; do not chain.
