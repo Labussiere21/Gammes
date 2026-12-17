@@ -6,11 +6,12 @@
 (function () {
   'use strict';
   var PAIRS = [['Outils', 'Tools'], ['Métronome', 'Metronome'], ['Accordeur', 'Tuner'], ['Grilles', 'Chord charts'], ['Notes du manche', 'Fretboard trainer'], ['Oreille', 'Ear training']];
-  var URLS = [['metronome.html', '/en/metronome/'], ['accordeur.html', '/en/tuner/'], ['grilles.html', '/en/chord-charts/'], ['notes-manche.html', '/en/fretboard-trainer/'], ['oreille.html', '/en/ear-training/']];
+  var URLS = [['metronome.html', '/en/metronome/'], ['accordeur.html', '/en/tuner/'], ['grilles.html', '/en/chord-charts/'], ['notes-manche.html', '/en/fretboard-trainer/'], ['oreille.html', '/en/ear-training/'], ['/fr/guides/', '/en/guides/']];
   function lang() { try { return localStorage.getItem('sblang') || 'fr'; } catch (e) { return 'fr'; } }
   function translate() {
     var en = lang() === 'en';
     document.querySelectorAll('.sb-fr-only').forEach(function (el) { el.style.display = en ? 'none' : ''; });
+    document.querySelectorAll('.sb-en-only').forEach(function (el) { el.style.display = en ? '' : 'none'; });
     document.querySelectorAll('.nav-drop a').forEach(function (a) {
       PAIRS.forEach(function (p) { if (a.textContent === p[en ? 0 : 1]) a.textContent = p[en ? 1 : 0]; });
       var h = a.getAttribute('href') || '', q = '', i = h.indexOf('?');

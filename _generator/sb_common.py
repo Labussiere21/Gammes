@@ -876,8 +876,7 @@ def site_nav(lang, instrument):
         ("Arpèges de guitare" if fr else "Guitar arpeggios", f"{B}/fr/arpeges-guitare/" if fr else f"{B}/en/arpeggios-guitar/"),
         ("Accords de guitare" if fr else "Guitar chords", f"{B}/fr/accords-guitare/" if fr else f"{B}/en/chords-guitar/"),
     ]
-    if fr:
-        sections.append(("Guides de basse", f"{B}/fr/guides/"))
+    sections.append(("Guides de basse" if fr else "Bass guides", f"{B}/fr/guides/" if fr else f"{B}/en/guides/"))
     return {"nav_main": main, "nav_tools": tools, "nav_sections": sections,
             "ui_tools": "Outils" if fr else "Tools",
             "ui_brand": "ScalaSix" if g else "ScalaBass",

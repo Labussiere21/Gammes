@@ -6,15 +6,23 @@ BASE = "https://scalabass.com"
 HERE = os.path.dirname(__file__)
 TODAY = datetime.date.today().isoformat()
 GUIDES = [
-    {"slug": "gammes-basse-debutant",
+    {"slug": "gammes-basse-debutant", "en": "bass-scales-for-beginners",
      "title": "Gammes de basse pour débuter : lesquelles apprendre et dans quel ordre",
      "h1": "Les gammes de basse pour débuter",
      "desc": "Quelles gammes apprendre en premier à la basse : pentatonique, majeure, mineure, blues, modes. L’ordre conseillé, les tablatures à écouter et comment les travailler."},
-    {"slug": "gamme-majeure-basse",
+    {"slug": "gamme-majeure-basse", "en": "major-scale-bass",
      "title": "La gamme majeure à la basse : formule, doigté, tab et exercices",
      "h1": "La gamme majeure à la basse : le guide complet",
      "desc": "Tout pour jouer la gamme majeure à la basse : formule, doigté sur une octave, tablature à écouter, accords de la gamme, 5 exercices et erreurs à éviter. Gratuit."},
 ]
+GUIDES_EN = {
+    "bass-scales-for-beginners": {"title": "Bass Scales for Beginners: Which to Learn First (with Tabs & Audio)",
+        "h1": "Bass scales for beginners",
+        "desc": "Which scales to learn first on bass: minor pentatonic, major, natural minor, blues, modes. The recommended order, tabs you can listen to and how to practise them. Free."},
+    "major-scale-bass": {"title": "The Major Scale on Bass: Formula, Fingering, Tab & Exercises",
+        "h1": "The major scale on bass: the complete guide",
+        "desc": "Everything to play the major scale on bass: formula, one-octave fingering, tab with audio, the chords of the scale, 5 exercises and common mistakes. Free."},
+}
 EXTRA_CSS = """
     .guide{max-width:760px}
     .guide h2{font-size:21px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:36px 0 12px}
@@ -40,22 +48,31 @@ nav = hub[hub.index('<nav class="topnav">'):hub.index("</nav>") + 6]
 foot = hub[hub.index('<footer class="site-foot">'):]
 fb_major = re.search(r'<div class="fb-wrap">.*?</div>', open("fr/gammes/do/major/index.html", encoding="utf-8").read(), re.S).group(0)
 
-def page(url, title, desc, body, ld):
+hub_en = open("en/scales/index.html", encoding="utf-8").read()
+nav_en = hub_en[hub_en.index('<nav class="topnav">'):hub_en.index("</nav>") + 6]
+foot_en = hub_en[hub_en.index('<footer class="site-foot">'):]
+fb_major_en = re.search(r'<div class="fb-wrap">.*?</div>', open("en/scales/c/major/index.html", encoding="utf-8").read(), re.S).group(0)
+L = {"fr": dict(nav=nav, foot=foot, fb=fb_major, locale="fr_FR", home="Guides", dir="fr/guides"),
+     "en": dict(nav=nav_en, foot=foot_en, fb=fb_major_en, locale="en_US", home="Guides", dir="en/guides")}
+
+def page(lang, url, title, desc, body, ld, alt):
     esc = lambda s: s.replace('"', "&quot;")
-    return f"""<!DOCTYPE html><html lang="fr">
+    hl = "".join(f'\n  <link rel="alternate" hreflang="{k}" href="{v}">' for k, v in alt.items())
+    if alt: hl += f'\n  <link rel="alternate" hreflang="x-default" href="{alt["fr"]}">'
+    return f"""<!DOCTYPE html><html lang="{lang}">
 <head>
 {head_start}<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{esc(desc)}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{hl}
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE}/og-image.png">
   <meta property="og:site_name" content="ScalaBass">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale" content="{L[lang]['locale']}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1a1a20">
   <link rel="icon" href="/favicon.png">
@@ -63,39 +80,56 @@ def page(url, title, desc, body, ld):
   {style}
 </head>
 <body>
-{nav}
+{L[lang]['nav']}
 <main class="guide">
 {body}
 </main>
-{foot}"""
+{L[lang]['foot']}"""
 
-urls = []
-for g in GUIDES:
-    url = f"{BASE}/fr/guides/{g['slug']}/"
-    content = open(os.path.join(HERE, "guides", g["slug"] + ".html"), encoding="utf-8").read().replace("{{FB_MAJOR}}", fb_major)
-    body = (f'<p class="crumbs"><a href="{BASE}/">ScalaBass</a> › <a href="{BASE}/fr/guides/">Guides</a></p>\n'
-            f'<h1>{g["h1"]}</h1>\n{content}')
-    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
-           "inLanguage": "fr", "dateModified": TODAY, "mainEntityOfPage": url,
+def build(lang, slug, meta, src, alt):
+    d = L[lang]
+    url = f"{BASE}/{d['dir']}/{slug}/"
+    content = open(src, encoding="utf-8").read().replace("{{FB_MAJOR}}", d["fb"])
+    body = (f'<p class="crumbs"><a href="{BASE}/">ScalaBass</a> › <a href="{BASE}/{d["dir"]}/">Guides</a></p>\n'
+            f'<h1>{meta["h1"]}</h1>\n{content}')
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": meta["h1"], "description": meta["desc"],
+           "inLanguage": lang, "dateModified": TODAY, "mainEntityOfPage": url,
            "publisher": {"@type": "Organization", "name": "ScalaBass", "url": BASE + "/"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": BASE + "/"},
-              {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/fr/guides/"},
-              {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]}]
-    os.makedirs(f"fr/guides/{g['slug']}", exist_ok=True)
-    open(f"fr/guides/{g['slug']}/index.html", "w", encoding="utf-8").write(page(url, g["title"] + " | ScalaBass", g["desc"], body, ld))
-    urls.append(url)
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{BASE}/{d['dir']}/"},
+              {"@type": "ListItem", "position": 3, "name": meta["h1"], "item": url}]}]
+    os.makedirs(f"{d['dir']}/{slug}", exist_ok=True)
+    open(f"{d['dir']}/{slug}/index.html", "w", encoding="utf-8").write(page(lang, url, meta["title"] + " | ScalaBass", meta["desc"], body, ld, alt))
+    return url
 
-idx_url = f"{BASE}/fr/guides/"
-items = "".join(f'<a href="{BASE}/fr/guides/{g["slug"]}/">{g["h1"]}<small>{g["desc"]}</small></a>' for g in GUIDES)
-body = f'<h1>Guides de basse</h1>\n<p class="lead">Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.</p>\n<div class="glist">{items}</div>'
-open("fr/guides/index.html", "w", encoding="utf-8").write(page(idx_url, "Guides de basse : gammes et théorie pas à pas | ScalaBass",
-     "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.", body,
-     {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides de basse", "url": idx_url}))
-urls.insert(0, idx_url)
+urls = []
+for g in GUIDES:
+    fr_url, en_url = f"{BASE}/fr/guides/{g['slug']}/", f"{BASE}/en/guides/{g['en']}/"
+    alt = {"fr": fr_url, "en": en_url}
+    urls.append(build("fr", g["slug"], g, os.path.join(HERE, "guides", g["slug"] + ".html"), alt))
+    urls.append(build("en", g["en"], GUIDES_EN[g["en"]], os.path.join(HERE, "guides", "en", g["en"] + ".html"), alt))
+
+IDX = {"fr": ("Guides de basse", "Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.",
+              "Guides de basse : gammes et théorie pas à pas | ScalaBass",
+              "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.",
+              [(g["slug"], g) for g in GUIDES]),
+       "en": ("Bass guides", "Step-by-step guides to learn scales and theory on bass, with tabs you can listen to.",
+              "Bass Guides: Scales and Theory Step by Step | ScalaBass",
+              "Free guides to learn bass: which scales to learn first, the major scale, fingerings, tabs and exercises.",
+              [(g["en"], GUIDES_EN[g["en"]]) for g in GUIDES])}
+alt_idx = {"fr": f"{BASE}/fr/guides/", "en": f"{BASE}/en/guides/"}
+for lang, (h1, lead, title, desc, items) in IDX.items():
+    d = L[lang]; idx_url = f"{BASE}/{d['dir']}/"
+    li = "".join(f'<a href="{idx_url}{sl}/">{m["h1"]}<small>{m["desc"]}</small></a>' for sl, m in items)
+    body = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n<div class="glist">{li}</div>'
+    os.makedirs(d["dir"], exist_ok=True)
+    open(f"{d['dir']}/index.html", "w", encoding="utf-8").write(page(lang, idx_url, title, desc, body,
+         {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": idx_url}, alt_idx))
+    urls.append(idx_url)
 
 sm = open("sitemap.xml", encoding="utf-8").read()
-sm = "\n".join(l for l in sm.split("\n") if "/fr/guides/" not in l)
+sm = "\n".join(l for l in sm.split("\n") if "/fr/guides/" not in l and "/en/guides/" not in l)
 sm = sm.replace("</urlset>", "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>")
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
 print(len(urls), "pages guides")
