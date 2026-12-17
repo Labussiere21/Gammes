@@ -74,8 +74,9 @@ def page(lang, url, title, desc, body, ld, alt):
   <meta property="og:site_name" content="ScalaBass">
   <meta property="og:locale" content="{L[lang]['locale']}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1a1a20">
+  <meta name="theme-color" content="#15100c">
   <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   {style}
 </head>
