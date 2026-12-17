@@ -71,6 +71,7 @@
 <main>
   <h1>{{ ui_h1 }}</h1>
   <p class="intro">{{ ui_intro }}</p>
+  {% if fr and not g %}<p class="intro">Vous débutez ? Lisez <a href="{{ BASE_URL }}/fr/guides/gammes-basse-debutant/">quelles gammes apprendre en premier</a> et <a href="{{ BASE_URL }}/fr/guides/gamme-majeure-basse/">le guide de la gamme majeure à la basse</a>.</p>{% endif %}
 
   {% set groups = [
     (0, "Gamme majeure, mineures et modes" if fr else "Major, minor scales and modes"),

@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<!DOCTYPE html><html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{ if(localStorage.getItem('sbconsent')==='granted'){ gtag('consent','update',{'analytics_storage':'granted'}); } }catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-D2K9X05BCG');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D2K9X05BCG"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guides de basse : gammes et théorie pas à pas | ScalaBass</title>
+  <meta name="description" content="Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.">
+  <link rel="canonical" href="https://scalabass.com/fr/guides/">
+  <meta property="og:title" content="Guides de basse : gammes et théorie pas à pas | ScalaBass">
+  <meta property="og:description" content="Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://scalabass.com/fr/guides/">
+  <meta property="og:image" content="https://scalabass.com/og-image.png">
+  <meta property="og:site_name" content="ScalaBass">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1a1a20">
+  <link rel="icon" href="/favicon.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides de basse", "url": "https://scalabass.com/fr/guides/"}</script>
+  <style>
+    :root{--bg:#1a1a20;--panel:#23232b;--line:#333340;--text:#e8e8f0;--muted:#8888a0;--brass:#c8a840}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
+    a{color:var(--brass);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .topnav{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .topnav .logo{font-weight:700;letter-spacing:.15em;font-size:13px;text-transform:uppercase;color:var(--brass)}
+    .topnav a{color:var(--muted);font-size:13px}
+    main{max-width:980px;margin:0 auto;padding:28px 24px 64px}
+    h1{font-size:clamp(20px,3.5vw,30px);font-weight:700;margin-bottom:8px}
+    .intro{color:var(--muted);font-size:14px;max-width:680px;margin-bottom:18px}
+    .jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+    .jump a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:13px;color:var(--text)}
+    h2{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}
+    .scale-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:16px}
+    .scale-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+    .scale-card .name{font-weight:600;font-size:13px;margin-bottom:2px}
+    .scale-card .sub{font-size:11px;color:var(--muted);margin-bottom:8px}
+    .roots-row{display:flex;flex-wrap:wrap;gap:4px}
+    .roots-row a{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+    .roots-row a:hover{color:var(--brass);text-decoration:none;border-color:var(--brass)}
+    .topnav .sep{flex:1}
+    .topnav .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .topnav .tools span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+    .formula{display:flex;flex-wrap:wrap;gap:6px;font-family:"Space Mono",monospace}
+    .formula b{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:14px;color:var(--text)}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px}
+    .fb-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px 4px}
+    .fb{display:block;min-width:640px;width:100%;height:auto}
+    .fb-fret{stroke:#4a4a5c;stroke-width:1.5}.fb-nut{stroke:#c8c8d8;stroke-width:4}
+    .fb-str{stroke:#8a8aa0}.fb-in{fill:#34343f}
+    .fb-num,.fb-sn{fill:var(--muted);font:11px "Space Mono",monospace;text-anchor:middle}.fb-sn{text-anchor:start}
+    .fb-note circle{fill:#2d2d38;stroke:#9a9ab0;stroke-width:1.2}.fb-note text{fill:var(--text)}
+    .fb-root circle{fill:var(--brass);stroke:var(--brass)}.fb-root text{fill:#1a1a20;font-weight:700}
+    .fb-t,.fb-t3{font:10px "Segoe UI",system-ui,sans-serif;text-anchor:middle}.fb-t3{font-size:8px}
+    pre.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.45 "Space Mono",Consolas,monospace;color:var(--text);overflow-x:auto}
+    .play{margin-top:12px;background:none;border:1px solid var(--brass);color:var(--brass);border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+    .play:hover,.play.on{background:var(--brass);color:#1a1a20}
+    .practice{padding-left:22px;color:#c8c8d8;font-size:14px}.practice li{margin-bottom:8px}
+    .note-text{color:#c8c8d8;font-size:14px;margin-bottom:10px}
+    .see-also{display:flex;flex-wrap:wrap;gap:8px}
+    .see-also a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px}
+    .diagrams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .diagrams figure{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
+    .diagrams figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+    .diagrams figcaption code{display:block;font-family:"Space Mono",monospace;color:var(--text);font-size:12px}
+    .cd{width:100%;max-width:170px;height:auto}
+    .cd-fret,.cd-str{stroke:#6a6a80;stroke-width:1.2}.cd-nut{stroke:#d8d8e4;stroke-width:4}
+    .cd-dot{fill:#d8d8e4}.cd-dot.cd-r{fill:var(--brass)}
+    .cd-open{fill:none;stroke:#d8d8e4;stroke-width:1.5}.cd-open.cd-r{stroke:var(--brass);stroke-width:2.5}
+    .cd-barre{fill:#d8d8e4;opacity:.55}
+    .cd-mk,.cd-base,.cd-nn,.cd-fg{font:11px "Segoe UI",system-ui,sans-serif;text-anchor:middle;fill:var(--muted)}
+    .cd-fg{fill:#1a1a20;font-weight:700;font-size:10px}.cd-base{fill:var(--text);font-weight:700}.cd-nn{font-size:9.5px}
+    .play.sm{margin-top:6px;padding:4px 12px;font-size:12px}
+    .site-foot{border-top:1px solid var(--line);margin-top:56px;padding:22px 24px 40px;font-size:13px;color:var(--muted)}
+    .site-foot div{max-width:860px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+    .site-foot a{color:var(--muted)}.site-foot a:hover{color:var(--text)}
+    .site-foot strong{color:var(--text);font-weight:600}  
+    .guide{max-width:760px}
+    .guide h2{font-size:21px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:36px 0 12px}
+    .guide h3{font-size:16px;margin:20px 0 6px}
+    .guide p{margin-bottom:12px;color:#d0d0dc}
+    .guide .lead{font-size:16px;color:var(--text)}
+    .guide .formula{margin:10px 0 14px}
+    .guide pre.tab{margin:12px 0 4px}
+    .guide .fb-wrap{margin:12px 0}
+    .gtab{border-collapse:collapse;margin:10px 0 16px;font-size:14px;width:100%}
+    .gtab th,.gtab td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+    .gtab th{color:var(--muted);font-weight:600}
+    .cta{margin-top:36px;background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:16px 18px}
+    .cta a{font-weight:700;font-size:16px;display:block}.cta span{color:var(--muted);font-size:13px}
+    .crumbs{font-size:12px;color:var(--muted);margin-bottom:10px}
+    .glist a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+    .glist small{display:block;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="logo" href="https://scalabass.com/">ScalaBass</a>
+  <a href="https://scalabass.com/">Manche</a>
+  <a href="https://scalabass.com/gammes.html">Gammes</a>
+  <a href="https://scalabass.com/arpeges-basse.html">Arpèges</a>
+  <a href="https://scalabass.com/accords-basse.html">Accords</a>
+  <a href="https://scalabass.com/intervalles.html">Intervalles</a>
+  <a href="https://scalabass.com/cadences.html">Cadences</a>
+  <span class="sep"></span>
+  <span class="tools"><span>Outils</span>
+  <a href="https://scalabass.com/metronome.html">Métronome</a>
+  <a href="https://scalabass.com/accordeur.html">Accordeur</a>
+  <a href="https://scalabass.com/grilles.html">Grilles d&#39;accords</a>
+  <a href="https://scalabass.com/notes-manche.html">Notes du manche</a>
+  <a href="https://scalabass.com/oreille.html">Oreille</a>
+  </span>
+</nav>
+<main class="guide">
+<h1>Guides de basse</h1>
+<p class="lead">Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.</p>
+<div class="glist"><a href="https://scalabass.com/fr/guides/gammes-basse-debutant/">Les gammes de basse pour débuter<small>Quelles gammes apprendre en premier à la basse : pentatonique, majeure, mineure, blues, modes. L’ordre conseillé, les tablatures à écouter et comment les travailler.</small></a><a href="https://scalabass.com/fr/guides/gamme-majeure-basse/">La gamme majeure à la basse : le guide complet<small>Tout pour jouer la gamme majeure à la basse : formule, doigté sur une octave, tablature à écouter, accords de la gamme, 5 exercices et erreurs à éviter. Gratuit.</small></a></div>
+</main>
+<footer class="site-foot">
+  <div><strong>ScalaBass</strong> Gratuit, sans inscription. Théorie musicale pour bassistes et guitaristes.</div>
+  <div><a href="https://scalabass.com/fr/gammes/">Gammes de basse</a><a href="https://scalabass.com/fr/gammes-guitare/">Gammes de guitare</a><a href="https://scalabass.com/fr/arpeges-basse/">Arpèges de basse</a><a href="https://scalabass.com/fr/arpeges-guitare/">Arpèges de guitare</a><a href="https://scalabass.com/fr/accords-guitare/">Accords de guitare</a></div>
+  <div><a href="https://scalabass.com/metronome.html">Métronome</a><a href="https://scalabass.com/accordeur.html">Accordeur</a><a href="https://scalabass.com/grilles.html">Grilles d&#39;accords</a><a href="https://scalabass.com/notes-manche.html">Notes du manche</a><a href="https://scalabass.com/oreille.html">Oreille</a>
+    <a href="https://scalabass.com/en/scales/" hreflang="en">English</a>
+    <a href="https://scalabass.com/cookies.html">Cookies</a>
+    <a href="https://scalabass.com/credits.html">Crédits</a></div>
+</footer>
+<script src="/seo-play.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
