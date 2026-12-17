@@ -544,7 +544,7 @@ def main():
 
     ui_bass_fr = {
         "notes_secondary_label": "Notation anglaise",
-        "title_tmpl":  "Arpège {name} à la basse : notes et positions",
+        "title_tmpl":  "Arpège {name} à la basse : notes, positions et écoute",
         "meta_tmpl":   "Arpège {name} à la basse électrique : {notes}. {n} notes. Positions, intervalles, appli interactive.",
         "h1_tmpl":     "Arpège {name} à la basse",
         "symbol":      "Symbole",
@@ -559,7 +559,7 @@ def main():
     }
     ui_bass_en = {
         "notes_secondary_label": "Solfège",
-        "title_tmpl":  "{name} Bass Arpeggio – Notes & Positions",
+        "title_tmpl":  "{name} Bass Arpeggio – Notes, Positions & Audio",
         "meta_tmpl":   "{name} bass arpeggio: {notes}. {n} notes. Positions, intervals, interactive app.",
         "h1_tmpl":     "{name} Bass Arpeggio",
         "symbol":      "Symbol",
@@ -620,7 +620,7 @@ def main():
 
     ui_guit_fr = {
         "notes_secondary_label": "Notation anglaise",
-        "title_tmpl":  "Arpège {name} à la guitare : notes et positions",
+        "title_tmpl":  "Arpège {name} à la guitare : notes, positions et écoute",
         "meta_tmpl":   "Arpège {name} à la guitare 6 cordes : {notes}. {n} notes. Positions, sweep picking, appli interactive.",
         "h1_tmpl":     "Arpège {name} à la guitare",
         "symbol":      "Symbole",
@@ -635,7 +635,7 @@ def main():
     }
     ui_guit_en = {
         "notes_secondary_label": "Solfège",
-        "title_tmpl":  "{name} Guitar Arpeggio – Notes & Positions",
+        "title_tmpl":  "{name} Guitar Arpeggio – Notes, Positions & Audio",
         "meta_tmpl":   "{name} guitar arpeggio: {notes}. {n} notes. Positions, sweep picking, interactive app.",
         "h1_tmpl":     "{name} Guitar Arpeggio",
         "symbol":      "Symbol",

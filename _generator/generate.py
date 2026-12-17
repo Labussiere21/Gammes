@@ -544,7 +544,7 @@ def seo_scale(root_name, scale, lang, instrument, notes_str, ivstr, root=None):
     al = scale_aliases(scale, lang)
     if lang == "fr":
         inst = "à la basse" if instrument == "bass" else "à la guitare"
-        title = f"Gamme de {root_name} {label} {inst} : notes et tablature"
+        title = f"Gamme de {root_name} {label} {inst} : tab, manche et écoute"
         if len(title) > 65:
             title = f"Gamme de {root_name} {label} {inst}"
         aka = f", aussi appelée {', '.join(n[0].lower() + n[1:] for n in al[:2])}" if al else ""
@@ -558,9 +558,11 @@ def seo_scale(root_name, scale, lang, instrument, notes_str, ivstr, root=None):
         og = f"Gamme de {root_name} {label} — {'Basse' if instrument == 'bass' else 'Guitare'}"
     else:
         inst = "for Bass" if instrument == "bass" else "for Guitar"
-        title = f"{root_name} {label} Scale {inst} – Notes, Tab & Fretboard"
+        title = f"{root_name} {label} Scale {inst} – Tab, Fretboard & Audio"
         if len(title) > 65:
-            title = f"{root_name} {label} Scale {inst} – Notes & Tab"
+            title = f"{root_name} {label} Scale {inst} – Tab & Audio"
+        if len(title) > 65:
+            title = f"{root_name} {label} Scale {inst}"
         aka = f" (also called {', '.join(al[:2])})" if al else ""
         meta = (f"{root_name} {label} scale {inst.lower()}{aka}: {notes_str}. "
                 f"Intervals {ivstr}. Free: fretboard, tab, chords and audio playback.")
