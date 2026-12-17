@@ -23,7 +23,13 @@
     }
   };
 
-  function lang() { try { return localStorage.getItem('sblang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; } }
+  function lang() {
+    // Pages statiques : la langue suit l'URL (/en/… ou /fr/…). Applis : le choix FR/EN du visiteur.
+    var p = location.pathname;
+    if (p.indexOf('/en/') === 0) return 'en';
+    if (p.indexOf('/fr/') === 0) return 'fr';
+    try { return localStorage.getItem('sblang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; }
+  }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 
