@@ -64,6 +64,7 @@
       const a = document.createElement('a'); a.href = thref(t); a.className = 'nav-link' + (t[3] === page() ? ' active' : '');
       a.textContent = tr(label); menu.appendChild(a);
     });
+    if (lang() !== 'en') { const gd = document.createElement('a'); gd.href = '/fr/guides/'; gd.className = 'nav-link sb-fr-only'; gd.textContent = 'Guides'; menu.appendChild(gd); }
     drop.appendChild(menu); nav.appendChild(drop);
   }
 

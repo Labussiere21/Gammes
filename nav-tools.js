@@ -10,6 +10,7 @@
   function lang() { try { return localStorage.getItem('sblang') || 'fr'; } catch (e) { return 'fr'; } }
   function translate() {
     var en = lang() === 'en';
+    document.querySelectorAll('.sb-fr-only').forEach(function (el) { el.style.display = en ? 'none' : ''; });
     document.querySelectorAll('.nav-drop a').forEach(function (a) {
       PAIRS.forEach(function (p) { if (a.textContent === p[en ? 0 : 1]) a.textContent = p[en ? 1 : 0]; });
       var h = a.getAttribute('href') || '', q = '', i = h.indexOf('?');
