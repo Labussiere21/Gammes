@@ -158,8 +158,8 @@
   .cell.open{width:var(--open-w); border-right:0}
   .cell.nut-after::after{content:""; position:absolute; right:-1px; top:-1px; bottom:-1px; width:5px; background:linear-gradient(90deg,#f0e0e5,#c8aab8); z-index:3; border-radius:1px}
   .dot-sel{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:12px; position:relative; z-index:4; animation:popIn .15s ease both; cursor:pointer;}
-  .dot-ghost{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; position:relative; z-index:4; cursor:pointer; border:2px solid; opacity:0.28; transition:opacity .12s;}
-  .cell:hover .dot-ghost{opacity:0.55;}
+  .dot-ghost{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; position:relative; z-index:4; cursor:pointer; border:2px solid; opacity:.85; transition:opacity .12s;background:rgba(15,10,7,.72);color:var(--cream)!important}
+  .cell:hover .dot-ghost{opacity:1;}
   .root-badge{font-size:9px;font-weight:900;background:currentColor;color:#0d0608;border-radius:3px;padding:1px 4px;margin-right:3px;vertical-align:middle;}
   .root-pill{box-shadow:0 0 0 1.5px currentColor;}
   .deg-legend{display:flex;align-items:center;gap:8px;margin-top:10px;padding:0 2px;flex-wrap:wrap}
@@ -320,7 +320,7 @@
   .fbv-cell.nut{border-top:5px solid #e6dcc6}
   .fbv .dot-sel,.fbv .dot-ghost{position:absolute;inset:0;margin:auto;width:33px;height:33px;z-index:3;
     display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;font-weight:700}
-  .fbv .dot-ghost{border:1.5px dashed;opacity:.55}
+  .fbv .dot-ghost{border:1.5px dashed;opacity:.9}
 
   @media(max-width:600px){
     .desktop-tonic{display:none!important}

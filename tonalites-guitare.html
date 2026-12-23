@@ -859,14 +859,17 @@ function renderCadences(notes, name){
   c.appendChild(h2);
 
   CADENCES_MIN.forEach(cad=>{
+    // Qualité lue dans le chiffrage : minuscule = mineur, ° = diminué
+    const rom=cad.label.split('–').map(x=>x.trim());
+    const qual=k=>/°/.test(rom[k])?'°':/^[♭♯]?[iv]/.test(rom[k])?'m':'';
     let chordNames;
     if(cad.degs){
       const minNotes7=[...notes.slice(5),...notes.slice(0,5)];
-      chordNames=cad.degs.map(d=>minNotes7[d-1]).join(' – ');
+      chordNames=cad.degs.map((d,k)=>minNotes7[d-1]+qual(k)).join(' – ');
     } else {
-      chordNames=cad.chromDegs.map(({d,a})=>{
+      chordNames=cad.chromDegs.map(({d,a},k)=>{
         const pc=(relMinPc+SCALE_MAJ[((d-1)+7)%7]+a+12)%12;
-        return spell(pc);
+        return spell(pc)+qual(k);
       }).join(' – ');
     }
     const item=document.createElement('div'); item.className='cad-item';

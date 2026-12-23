@@ -866,6 +866,9 @@ function updateI18n(){
   if(h1&&typeof currentLang==='function') h1.innerHTML=currentLang()==='en'?'The <em>fretboard</em>':'Le <em>manche</em>';
 }
 
+// 1ère, 2ème… / 1st, 2nd…
+function octLabel(n){return currentLang()==='en'?n+(['th','st','nd','rd'][n]||'th')+' oct.':n+(n===1?'ère':'ème')+' oct.';}
+
 function render(){
 
   // rafraîchir les noms de notes du piano (notation FR/EN/ES)
@@ -944,7 +947,7 @@ function render(){
     tr.innerHTML=`<td class="tc-str">${p.str}</td>
       <td class="tc-case">${p.fret===0?t('lbl_open_fret'):p.fret}</td>
       <td><span style="font-weight:700;color:${noteColor(p.pc)}">${pretty(spell(p.pc))}</span></td>
-      <td class="tc-oct">${octave>=0?octave+t('lbl_oct_suffix'):''}</td>`;
+      <td class="tc-oct">${octave>=0?octLabel(octave):''}</td>`;
     tb.appendChild(tr);
   });
 }
