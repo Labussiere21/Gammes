@@ -99,7 +99,7 @@
   {% else %}
   &rsaquo; {{ root.name }}
   {% endif %}
-  &rsaquo; {{ label }}
+  &rsaquo; <a href="{{ nav_base }}/{{ scale_slug }}/">{{ label }}</a>
 </div>
 
 <main>
@@ -111,7 +111,7 @@
     &nbsp;·&nbsp; {{ ui_family }}
   </p>
   {%- if aliases %}
-  <p class="sub aka">{{ ui_aka }} : {{ aliases|join(', ') }}</p>
+  <p class="sub aka">{{ ui_aka }}{{ ' ' if lang == 'fr' }}: {{ aliases|join(', ') }}</p>
   {%- endif %}
 
   <h2>{{ ui_notes }}</h2>

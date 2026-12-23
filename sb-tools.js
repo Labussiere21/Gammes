@@ -51,7 +51,7 @@
     const nav = document.getElementById('site-nav'); if (!nav) return;
     nav.innerHTML = '';
     NAV[inst].forEach(([href, label]) => {
-      const a = document.createElement('a'); a.href = href; a.className = 'nav-link'; a.textContent = tr(label);
+      const a = document.createElement('a'); a.href = (href === 'index.html' && lang() === 'en') ? '/en/' : href; a.className = 'nav-link'; a.textContent = tr(label);
       nav.appendChild(a);
     });
     const drop = document.createElement('div'); drop.className = 'nav-drop';

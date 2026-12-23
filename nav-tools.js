@@ -12,6 +12,13 @@
     var en = lang() === 'en';
     document.querySelectorAll('.sb-fr-only').forEach(function (el) { el.style.display = en ? 'none' : ''; });
     document.querySelectorAll('.sb-en-only').forEach(function (el) { el.style.display = en ? '' : 'none'; });
+    // Accueil : / en français, /en/ en anglais
+    document.querySelectorAll('.site-nav > a, .inst-bar .bass-btn').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h !== 'index.html' && h !== '/' && h !== '/en/') return;
+      a.setAttribute('href', en ? '/en/' : 'index.html');
+      if (a.classList.contains('nav-link')) a.textContent = en ? 'Fretboard' : 'Manche';
+    });
     document.querySelectorAll('.nav-drop a').forEach(function (a) {
       PAIRS.forEach(function (p) { if (a.textContent === p[en ? 0 : 1]) a.textContent = p[en ? 1 : 0]; });
       var h = a.getAttribute('href') || '', q = '', i = h.indexOf('?');
@@ -41,7 +48,12 @@
         requestAnimationFrame(function () { place(drop); });
       }
     }
-    if (e.target.closest && e.target.closest('#lang-seg')) setTimeout(translate, 0);
+    if (e.target.closest && e.target.closest('#lang-seg')) {
+      setTimeout(translate, 0);
+      // L'accueil a une URL par langue : le bouton FR/EN change de page
+      var b = e.target.closest('button[data-lang]'), home = document.documentElement.getAttribute('data-home');
+      if (b && home && b.dataset.lang !== home) location.href = b.dataset.lang === 'en' ? '/en/' : '/';
+    }
   });
   window.addEventListener('resize', function () { document.querySelectorAll('.nav-drop.open').forEach(place); });
   window.addEventListener('scroll', function () { if (window.innerWidth <= 760) closeAll(); }, { passive: true });

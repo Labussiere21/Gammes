@@ -855,7 +855,7 @@ def site_nav(lang, instrument):
     g = instrument == 'guitar'
     B = BASE_URL
     main = [
-        ("Manche" if fr else "Fretboard", f"{B}/manche-guitare.html" if g else f"{B}/"),
+        ("Manche" if fr else "Fretboard", f"{B}/manche-guitare.html" if g else (f"{B}/" if fr else f"{B}/en/")),
         ("Gammes" if fr else "Scales", f"{B}/gammes-guitare.html" if g else f"{B}/gammes.html"),
         ("Arpèges" if fr else "Arpeggios", f"{B}/arpeges-guitare.html" if g else f"{B}/arpeges-basse.html"),
         ("Accords" if fr else "Chords", f"{B}/accords-guitare.html" if g else f"{B}/accords-basse.html"),

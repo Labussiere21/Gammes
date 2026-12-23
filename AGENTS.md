@@ -91,3 +91,10 @@ Le thème (laiton ou rouge) suit `sessionStorage`/`localStorage` `sbinst` (`bass
 
 Ajouter une page outil : copier l'en-tête d'une page existante, ajouter le lien dans `TOOLS` de `sb-tools.js` ET dans le bloc `.nav-drop` des pages (voir `nav-tools.js`), puis l'URL dans `sitemap.xml`.
 Les pages SEO générées (`fr/…`, `en/…`) n'ont pas encore le menu Outils : l'ajouter dans les templates Jinja puis relancer les générateurs.
+
+## Pages par gamme, accueil anglais, guides (déc. 2026)
+
+- `_generator/scale_types.py` : une page par gamme toutes tonalités confondues (`fr/gammes/hijaz/`, `en/scales/hijaz/`, idem guitare). À relancer **après** `generate.py` et `generate_guitar.py`, qui réécrivent leur partie du sitemap.
+- `_generator/build_home_en.py` : génère `en/index.html` depuis `index.html` (français) et `_generator/home_en.html`. À relancer après toute modification de `index.html`.
+- `_generator/build_guides.py` : à relancer après `generate.py`. Mettre à jour le champ `date` d'un guide quand son contenu change vraiment. `GUIDES_EN_ONLY` : guides sans version française.
+- `quintes.html` / `tonalites-guitare.html` : cercle SVG à 3 anneaux (`buildCircle`), sons joués par `seo-play.js`. Garder les deux fichiers synchronisés.

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include '_gtag.jinja2' %}
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ ui_title }}</title>
+  <meta name="description" content="{{ ui_meta_desc }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="fr" href="{{ alt_url_fr }}">
+  <link rel="alternate" hreflang="en" href="{{ alt_url_en }}">
+  <link rel="alternate" hreflang="x-default" href="{{ alt_url_fr }}">
+  <meta property="og:title" content="{{ ui_og_title }}">
+  <meta property="og:description" content="{{ ui_og_desc }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ page_url }}">
+{% include '_meta_common.jinja2' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ ui_schema_head }}",
+    "description": "{{ ui_schema_desc }}",
+    "url": "{{ page_url }}",
+    "inLanguage": "{{ lang }}",
+    "image": "{{ og_image }}",
+    "mainEntityOfPage": "{{ canonical_url }}",
+    "author": { "@type": "Organization", "name": "ScalaBass", "url": "{{ BASE_URL }}/" },
+    "publisher": { "@type": "Organization", "name": "ScalaBass", "logo": { "@type": "ImageObject", "url": "{{ BASE_URL }}/favicon.png" } }
+  }
+  </script>
+  <style>
+    :root{--bg:#1a1a20;--panel:#23232b;--line:#333340;--text:#e8e8f0;--muted:#8888a0;--brass:{{ '#c4102c' if instrument == 'guitar' else '#c8a840' }};--green:#60c8a0;--blue:#45a3d9;--red:#e8503a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+    a{color:var(--brass);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .topnav{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .topnav .logo{font-weight:700;letter-spacing:.15em;font-size:13px;text-transform:uppercase;color:var(--brass)}
+    .topnav a{color:var(--muted);font-size:13px}
+    .topnav a:hover{color:var(--text)}
+
+    .breadcrumb{padding:10px 24px;font-size:12px;color:var(--muted)}
+    .breadcrumb a{color:var(--muted)}
+
+    main{max-width:860px;margin:0 auto;padding:28px 24px 64px}
+
+    h1{font-size:clamp(22px,4vw,34px);font-weight:700;line-height:1.2;margin-bottom:6px}
+    .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+
+    h2{font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+
+    .notes-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+    .note-pill{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-family:"Barlow",system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--brass)}
+    .note-pill.root{border-color:var(--brass);background:rgba(128,128,128,.12);color:var(--brass)}
+
+    .iv-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:"Barlow",system-ui,sans-serif;font-size:13px}
+    .iv-note{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text)}
+    .iv-sep{color:var(--muted);font-size:11px;padding:0 2px}
+    .iv-label{color:var(--green);background:rgba(96,200,160,.12);border:1px solid rgba(96,200,160,.3);border-radius:5px;padding:2px 7px;font-size:11px}
+    .iv-label.ht{color:var(--red);background:rgba(232,80,58,.1);border-color:rgba(232,80,58,.3)}
+    .iv-label.aug{color:var(--blue);background:rgba(69,163,217,.1);border-color:rgba(69,163,217,.3)}
+
+    .triad-table{width:100%;border-collapse:collapse;font-size:14px}
+    .triad-table th{text-align:left;padding:6px 10px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+    .triad-table td{padding:7px 10px;border-bottom:1px solid rgba(51,51,64,.7)}
+    .triad-table tr:last-child td{border-bottom:none}
+    .roman{font-family:"Barlow",system-ui,sans-serif;font-weight:700;color:var(--brass)}
+    .q-maj{color:var(--green)}
+    .q-min{color:var(--blue)}
+    .q-dim{color:var(--red)}
+    .q-aug{color:#f08a3c}
+
+    .desc-block{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.7;color:#c8c8d8;font-size:14px}
+
+    .cta-block{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .cta-block p{font-size:14px;color:var(--muted);max-width:420px}
+    .cta-btn{display:inline-block;background:var(--brass);color:{{ '#fff' if instrument == 'guitar' else '#1a1a20' }};font-weight:700;font-size:14px;padding:10px 22px;border-radius:8px;text-decoration:none;white-space:nowrap}
+    .cta-btn:hover{filter:brightness(1.12);text-decoration:none}
+
+    .page-nav{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+    .page-nav a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:13px;color:var(--muted)}
+    .page-nav a:hover{color:var(--text);text-decoration:none}
+    .page-nav.related{margin-top:16px;padding-top:0;border-top:0}
+    .sub.aka{margin-top:-20px}
+    .page-nav .active{border-color:var(--brass);color:var(--brass)}
+{% include '_css_common.jinja2' %}    .keys{width:100%;border-collapse:collapse;font-size:14px}
+    .keys th,.keys td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+    .keys td{width:100%}
+    .answer{font-size:16px;color:var(--text);margin-bottom:12px}
+    .faq h3{font-size:16px;margin:18px 0 4px;color:var(--text)}
+    .faq p{color:#d0c6b4;max-width:72ch}
+    .keys-wrap{overflow-x:auto}
+  </style>
+</head>
+<body>
+{% include '_nav.jinja2' %}
+<div class="breadcrumb"><a href="{{ nav_base }}/">{{ hub_name }}</a> &rsaquo; {{ label }}</div>
+<main>
+  <h1>{{ ui_h1 }}</h1>
+  {%- if aliases %}
+  <p class="sub">{{ ui_aka }}{{ ' ' if lang == 'fr' }}: {{ aliases|join(', ') }}</p>
+  {%- endif %}
+  <p class="answer">{{ answer }}</p>
+  <div class="formula">{% for d in formula %}<b>{{ d }}</b>{% endfor %}</div>
+  <p class="hint">{{ ui_formula_hint }}</p>
+
+  <h2>{{ ui_keys_title }}</h2>
+  <div class="keys-wrap"><table class="keys">
+    <thead><tr><th scope="col">{{ ui_root }}</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+    {%- for k in keys %}
+    <tr><th scope="row"><a href="{{ k.href }}">{{ k.name }}</a></th><td>{{ k.notes }}</td></tr>
+    {%- endfor %}
+    </tbody>
+  </table></div>
+  <p class="hint">{{ ui_keys_hint }}</p>
+
+  <h2>{{ ui_fb_title }}</h2>
+  <div class="fb-wrap">{{ fretboard }}</div>
+  <p class="hint">{{ ui_fb_hint }}</p>
+  <h2>{{ ui_tab_title }}</h2>
+  <pre class="tab">{{ tab }}</pre>
+  <p class="hint">{{ tab_caption }}</p>
+  <button class="play" type="button" data-play="{{ play_midi }}" data-inst="{{ instrument }}">▶ {{ ui_listen }}</button>
+
+  <h2>{{ ui_about }}</h2>
+  <div class="desc-block">{{ desc }}</div>
+  {% if char_text %}<p class="note-text" style="margin-top:12px">{{ char_text }}</p>{% endif %}
+
+  <h2>{{ ui_faq }}</h2>
+  <div class="faq">
+  {%- for q, a in faq %}
+  <h3>{{ q }}</h3>
+  <p>{{ a }}</p>
+  {%- endfor %}
+  </div>
+
+  <h2>{{ ui_practice_title }}</h2>
+  <ol class="practice">
+    {% for step in practice %}<li>{{ step }}</li>
+    {% endfor %}
+  </ol>
+
+  <div class="cta-block">
+    <p>{{ ui_cta_text }}</p>
+    <a class="cta-btn" href="{{ app_link }}">{{ ui_cta_btn }}</a>
+  </div>
+
+  <h2 style="margin-top:40px">{{ ui_related }}</h2>
+  <div class="page-nav related">
+    <a href="{{ other_href }}">{{ other_text }}</a>
+    {%- for r in related %}
+    <a href="{{ nav_base }}/{{ r.slug }}/">{{ r.label }}{% if r.same_notes %} <small>({{ ui_same_notes }})</small>{% endif %}</a>
+    {%- endfor %}
+  </div>
+</main>
+{% include '_footer.jinja2' %}
+</body>
+</html>

@@ -86,7 +86,7 @@
   <div class="scale-grid">
     {% for scale in scales if scale.group == gid %}
     <div class="scale-card">
-      <div class="name">{{ scale.label if fr else scale.label_en }}</div>
+      <div class="name"><a href="{{ hub_base }}/{{ scale_slug(scale.id) }}/">{{ scale.label if fr else scale.label_en }}</a></div>
       <div class="sub">{{ (scale.sub if fr else scale.sub_en) or ' ' }}</div>
       <div class="roots-row">
         {% for r in roots %}

@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-home="fr">
 <head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -13,6 +13,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2K9X05BCG"></script>
 
 <meta charset="UTF-8">
+<script data-sb-home>try{if(localStorage.getItem('sblang')==='en')location.replace('/en/');}catch(e){}</script>
 <link rel="icon" type="image/png" href="img/logoonglet.png">
 <link rel="apple-touch-icon" href="img/logoonglet.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +21,9 @@
 <meta name="description" content="Visualise n'importe quelle note sur tout le manche de basse 4, 5 ou 6 cordes. Accordages multiples, droitier ou gaucher, jusqu'à 24 cases.">
 <meta name="keywords" content="manche basse, notes manche basse, fretboard basse, notes basse électrique, basse 5 cordes, basse 6 cordes">
 <link rel="canonical" href="https://scalabass.com/">
+<link rel="alternate" hreflang="fr" href="https://scalabass.com/">
+<link rel="alternate" hreflang="en" href="https://scalabass.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://scalabass.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -394,7 +398,6 @@
 <meta property="og:site_name" content="ScalaBass">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Manche de basse interactif : toutes les notes | ScalaBass">
 <meta name="twitter:description" content="Visualise n'importe quelle note sur tout le manche de basse 4, 5 ou 6 cordes. Accordages multiples, droitier ou gaucher, jusqu'à 24 cases.">
@@ -409,7 +412,7 @@
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-  "inLanguage": ["fr", "en", "es"],
+  "inLanguage": "fr",
   "isAccessibleForFree": true,
   "audience": {"@type": "Audience", "audienceType": "Bassistes, musiciens"}
 }
@@ -462,8 +465,7 @@
     </div>
     <h1>Le <em>manche</em></h1>
     <p class="lede" data-i18n="lbl_manche_lede">Clique sur une note pour voir toutes ses positions sur le manche — une façon de mémoriser la géographie de ta basse.</p>
-    <p class="sb-fr-only" style="margin-top:10px;font-size:14px">Tu débutes à la basse ? <a href="/fr/guides/gammes-basse-debutant/" style="color:var(--brass);font-weight:600">Quelles gammes apprendre en premier →</a> · <a href="/fr/guides/" style="color:var(--brass)">tous les guides</a></p>
-    <p class="sb-en-only" style="display:none;margin-top:10px;font-size:14px">New to bass? <a href="/en/guides/bass-scales-for-beginners/" style="color:var(--brass);font-weight:600">Which scales to learn first →</a> · <a href="/en/guides/" style="color:var(--brass)">all guides</a></p>
+    <p style="margin-top:10px;font-size:14px">Tu débutes à la basse ? <a href="/fr/guides/gammes-basse-debutant/" style="color:var(--brass);font-weight:600">Quelles gammes apprendre en premier →</a> · <a href="/fr/guides/" style="color:var(--brass)">tous les guides</a></p>
   </header>
 
   <!-- Contrôles -->
@@ -552,7 +554,7 @@
   .sb-txt th,.sb-txt td{color:var(--cream);text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap;font-family:inherit}
   .sb-txt th{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none}
 </style>
-<section class="card sb-txt sb-fr-only">
+<section class="card sb-txt">
 <h2>Les notes du manche de basse, case par case</h2>
 <p>Une basse 4 cordes s’accorde en <strong>Mi – La – Ré – Sol</strong> (E – A – D – G), de la corde la plus grave à la plus aiguë. Chaque case monte d’un demi-ton. À la case 12, on retrouve la note de la corde à vide, une octave plus haut.</p>
 <div class="sb-scroll"><table><thead><tr><th scope="col">Case</th><th scope="col">corde de Mi</th><th scope="col">corde de La</th><th scope="col">corde de Ré</th><th scope="col">corde de Sol</th></tr></thead><tbody>
@@ -577,32 +579,6 @@
 <h3>Et sur une basse 5 ou 6 cordes ?</h3>
 <p>La 5 cordes ajoute en général un Si grave (Si – Mi – La – Ré – Sol). La 6 cordes ajoute aussi un Do aigu. Les autres cordes ne changent pas : choisis 4, 5 ou 6 cordes au-dessus du manche pour voir toutes les positions.</p>
 <p>Pour la suite : <a href="/gammes.html">les gammes sur le manche</a>, <a href="/arpeges-basse.html">les arpèges</a> et <a href="/accordeur.html">l’accordeur</a>.</p>
-</section>
-<section class="card sb-txt sb-en-only" lang="en" style="display:none">
-<h2>Bass fretboard notes, fret by fret</h2>
-<p>A 4-string bass is tuned <strong>E – A – D – G</strong>, from lowest to highest string. Each fret raises the note by a semitone. At fret 12 you get the open-string note again, one octave higher.</p>
-<div class="sb-scroll"><table><thead><tr><th scope="col">Fret</th><th scope="col">open E</th><th scope="col">open A</th><th scope="col">open D</th><th scope="col">open G</th></tr></thead><tbody>
-<tr><th scope="row">0</th><td>E</td><td>A</td><td>D</td><td>G</td></tr>
-<tr><th scope="row">1</th><td>F</td><td>A♯/B♭</td><td>D♯/E♭</td><td>G♯/A♭</td></tr>
-<tr><th scope="row">2</th><td>F♯/G♭</td><td>B</td><td>E</td><td>A</td></tr>
-<tr><th scope="row">3</th><td>G</td><td>C</td><td>F</td><td>A♯/B♭</td></tr>
-<tr><th scope="row">4</th><td>G♯/A♭</td><td>C♯/D♭</td><td>F♯/G♭</td><td>B</td></tr>
-<tr><th scope="row">5</th><td>A</td><td>D</td><td>G</td><td>C</td></tr>
-<tr><th scope="row">6</th><td>A♯/B♭</td><td>D♯/E♭</td><td>G♯/A♭</td><td>C♯/D♭</td></tr>
-<tr><th scope="row">7</th><td>B</td><td>E</td><td>A</td><td>D</td></tr>
-<tr><th scope="row">8</th><td>C</td><td>F</td><td>A♯/B♭</td><td>D♯/E♭</td></tr>
-<tr><th scope="row">9</th><td>C♯/D♭</td><td>F♯/G♭</td><td>B</td><td>E</td></tr>
-<tr><th scope="row">10</th><td>D</td><td>G</td><td>C</td><td>F</td></tr>
-<tr><th scope="row">11</th><td>D♯/E♭</td><td>G♯/A♭</td><td>C♯/D♭</td><td>F♯/G♭</td></tr>
-<tr><th scope="row">12</th><td>E</td><td>A</td><td>D</td><td>G</td></tr>
-</tbody></table></div>
-<h3>How do I memorize the bass fretboard?</h3>
-<p>Start with the natural notes on the E and A strings, where the root is played most often. Work out the other strings with the octave shape: two strings higher, two frets up. For example, A at fret 5 of the E string, then A at fret 7 of the D string. Then test yourself with the <a href="/en/fretboard-trainer/">fretboard trainer</a>.</p>
-<h3>Where else can I play the same note?</h3>
-<p>The same pitch is found on the next higher string, 5 frets lower. A at fret 5 of the E string is identical to the open A string.</p>
-<h3>What about 5- and 6-string basses?</h3>
-<p>A 5-string bass usually adds a low B (B – E – A – D – G). A 6-string also adds a high C. The other strings stay the same: pick 4, 5 or 6 strings above the fretboard to see every position.</p>
-<p>Next: <a href="/en/scales/">bass scales</a>, <a href="/en/arpeggios-bass/">bass arpeggios</a> and the <a href="/en/tuner/">tuner</a>.</p>
 </section>
 
 </div>

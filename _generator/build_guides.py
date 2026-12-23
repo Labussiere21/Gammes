@@ -7,22 +7,35 @@ HERE = os.path.dirname(__file__)
 TODAY = datetime.date.today().isoformat()
 GUIDES = [
     {"slug": "gammes-basse-debutant", "en": "bass-scales-for-beginners",
-     "title": "Gammes de basse pour débuter : lesquelles apprendre et dans quel ordre",
-     "h1": "Les gammes de basse pour débuter",
+     "title": "Quelles gammes apprendre en premier à la basse ?", "date": "2026-12-23",
+     "h1": "Quelles gammes apprendre en premier à la basse ?",
      "desc": "Quelles gammes apprendre en premier à la basse : pentatonique, majeure, mineure, blues, modes. L’ordre conseillé, les tablatures à écouter et comment les travailler."},
-    {"slug": "gamme-majeure-basse", "en": "major-scale-bass",
+    {"slug": "gamme-majeure-basse", "en": "major-scale-bass", "date": "2026-12-17",
      "title": "La gamme majeure à la basse : formule, doigté, tab et exercices",
      "h1": "La gamme majeure à la basse : le guide complet",
      "desc": "Tout pour jouer la gamme majeure à la basse : formule, doigté sur une octave, tablature à écouter, accords de la gamme, 5 exercices et erreurs à éviter. Gratuit."},
 ]
 GUIDES_EN = {
-    "bass-scales-for-beginners": {"title": "Bass Scales for Beginners: Which to Learn First (with Tabs & Audio)",
+    "bass-scales-for-beginners": {"date": "2026-12-17", "title": "Bass Scales for Beginners: Which to Learn First (with Tabs & Audio)",
         "h1": "Bass scales for beginners",
         "desc": "Which scales to learn first on bass: minor pentatonic, major, natural minor, blues, modes. The recommended order, tabs you can listen to and how to practise them. Free."},
-    "major-scale-bass": {"title": "The Major Scale on Bass: Formula, Fingering, Tab & Exercises",
+    "major-scale-bass": {"date": "2026-12-17", "title": "The Major Scale on Bass: Formula, Fingering, Tab & Exercises",
         "h1": "The major scale on bass: the complete guide",
         "desc": "Everything to play the major scale on bass: formula, one-octave fingering, tab with audio, the chords of the scale, 5 exercises and common mistakes. Free."},
 }
+# Guides publiés dans une seule langue (pas de hreflang)
+GUIDES_EN_ONLY = {
+    "5-string-bass-fretboard-notes": {"date": "2026-12-23",
+        "title": "5-String Bass Fretboard Notes: Full Chart, Frets 0–12",
+        "h1": "5-string bass fretboard notes",
+        "desc": "Every note on a 5-string bass (B – E – A – D – G), frets 0 to 12: full chart, what the low B adds, three shortcuts and how to learn the B string."},
+}
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+def byline(lang, d):
+    y, m, j = map(int, d.split("-"))
+    if lang == "fr":
+        return f'<p class="crumbs">Par ScalaBass · Mis à jour le <time datetime="{d}">{j} {MOIS[m-1]} {y}</time></p>'
+    return f'<p class="crumbs">By ScalaBass · Updated <time datetime="{d}">{datetime.date(y, m, j).strftime("%B")} {j}, {y}</time></p>'
 EXTRA_CSS = """
     .guide{max-width:760px}
     .guide h2{font-family:"Barlow",system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:36px 0 12px}
@@ -92,9 +105,10 @@ def build(lang, slug, meta, src, alt):
     url = f"{BASE}/{d['dir']}/{slug}/"
     content = open(src, encoding="utf-8").read().replace("{{FB_MAJOR}}", d["fb"])
     body = (f'<p class="crumbs"><a href="{BASE}/">ScalaBass</a> › <a href="{BASE}/{d["dir"]}/">Guides</a></p>\n'
-            f'<h1>{meta["h1"]}</h1>\n{content}')
+            f'<h1>{meta["h1"]}</h1>\n{byline(lang, meta["date"])}\n{content}')
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": meta["h1"], "description": meta["desc"],
-           "inLanguage": lang, "dateModified": TODAY, "mainEntityOfPage": url,
+           "inLanguage": lang, "dateModified": meta["date"],
+           "author": {"@type": "Organization", "name": "ScalaBass", "url": BASE + "/"}, "mainEntityOfPage": url,
            "publisher": {"@type": "Organization", "name": "ScalaBass", "url": BASE + "/"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": BASE + "/"},
@@ -111,6 +125,9 @@ for g in GUIDES:
     urls.append(build("fr", g["slug"], g, os.path.join(HERE, "guides", g["slug"] + ".html"), alt))
     urls.append(build("en", g["en"], GUIDES_EN[g["en"]], os.path.join(HERE, "guides", "en", g["en"] + ".html"), alt))
 
+for sl, m in GUIDES_EN_ONLY.items():
+    urls.append(build("en", sl, m, os.path.join(HERE, "guides", "en", sl + ".html"), {}))
+
 IDX = {"fr": ("Guides de basse", "Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.",
               "Guides de basse : gammes et théorie pas à pas | ScalaBass",
               "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.",
@@ -118,7 +135,7 @@ IDX = {"fr": ("Guides de basse", "Des guides pas à pas pour apprendre les gamme
        "en": ("Bass guides", "Step-by-step guides to learn scales and theory on bass, with tabs you can listen to.",
               "Bass Guides: Scales and Theory Step by Step | ScalaBass",
               "Free guides to learn bass: which scales to learn first, the major scale, fingerings, tabs and exercises.",
-              [(g["en"], GUIDES_EN[g["en"]]) for g in GUIDES])}
+              [(g["en"], GUIDES_EN[g["en"]]) for g in GUIDES] + list(GUIDES_EN_ONLY.items()))}
 alt_idx = {"fr": f"{BASE}/fr/guides/", "en": f"{BASE}/en/guides/"}
 for lang, (h1, lead, title, desc, items) in IDX.items():
     d = L[lang]; idx_url = f"{BASE}/{d['dir']}/"
