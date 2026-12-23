@@ -23,8 +23,9 @@
 <link rel="canonical" href="https://scalabass.com/gammes-guitare.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  button,input,select,textarea{font-family:inherit}
   :root{
     --bg:#0d0608; --bg-2:#130a0d; --panel:#1b0c13; --panel-2:#1f0e16;
     --line:#5c1a2e; --wood-a:#4a3320; --wood-b:#2c1d12;
@@ -50,7 +51,7 @@
       radial-gradient(800px 480px at -8% 105%, rgba(191,24,40,.05), transparent 52%),
       var(--bg);
     color:var(--cream);
-    font-family:"Hanken Grotesk", system-ui, sans-serif;
+    font-family:"Barlow", system-ui, sans-serif;
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
@@ -60,7 +61,7 @@
   header{margin-bottom:34px}
   /* ===== HEADER STABLE - pas de changement de taille ===== */
   .eyebrow{
-    font-family:"Space Mono",monospace;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;
     font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--brass);
     display:flex; align-items:center; gap:12px;
     height:40px;           /* hauteur fixe → pas de saut vertical */
@@ -77,7 +78,7 @@
     flex-shrink:0;          /* la nav ne rétrécit pas */
   }
   .nav-link{
-    font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
     color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:5px;
     transition:color .12s,background .12s; white-space:nowrap; font-weight:700;
     display:inline-block;   /* largeur stable */
@@ -85,13 +86,13 @@
   .nav-link:hover{color:var(--cream)}
   .nav-link.active{background:var(--brass); color:#fff}
   h1{
-    font-family:"Instrument Serif", serif;
-    font-weight:400;
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+    font-weight:700;text-transform:uppercase;
     font-size:clamp(44px, 8vw, 86px);
     line-height:.95; margin:.12em 0 .12em;
-    letter-spacing:.01em;
+    
   }
-  h1 em{font-style:italic; color:var(--brass)}
+  h1 em{font-style:normal; color:var(--brass)}
   .lede{color:var(--muted); max-width:60ch; font-size:clamp(15px,1.5vw,17px)}
 
   /* ---------- Bandeau de contrôle ---------- */
@@ -104,7 +105,7 @@
     box-shadow:0 24px 60px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.03);
   }
   .ctl-label{
-    font-family:"Space Mono", monospace; font-size:11px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px;
     letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2);
     margin-bottom:10px;
   }
@@ -149,7 +150,7 @@
   /* Boutons / sélecteurs */
   .seg{display:inline-flex; background:#0e0a07; border:1px solid var(--line); border-radius:9px; padding:3px; gap:2px}
   .seg button{
-    font-family:"Space Mono", monospace; font-size:13px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:13px;
     background:transparent; border:0; color:var(--muted); cursor:pointer;
     padding:7px 13px; border-radius:7px; transition:.12s;
   }
@@ -159,7 +160,7 @@
   .scale-types{display:flex; flex-wrap:wrap; gap:7px}
   .grp-hd{display:flex;align-items:center;gap:8px;cursor:pointer;flex-basis:100%;margin:10px 0 6px;padding:8px 12px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:8px;background:rgba(255,255,255,.03);user-select:none;transition:background .15s,border-color .15s}
   .grp-hd:hover{background:rgba(255,255,255,.07);border-color:var(--brass)}
-  .grp-hd .grp-name{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+  .grp-hd .grp-name{font-family:'Barlow',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
   .grp-hd .grp-count{font-size:11px;color:var(--muted-2)}
   .grp-hd .grp-act{margin-left:auto;font-size:11px;color:var(--brass)}
   .grp-hd .grp-arrow{font-size:12px;color:var(--brass);transition:transform .15s}
@@ -183,24 +184,24 @@
     box-shadow:0 24px 60px -44px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.03);
   }
   .card h2{
-    font-family:"Space Mono", monospace; font-weight:700; font-size:12px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:12px;
     letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2);
     margin:0 0 16px;
   }
 
-  .scale-name{font-family:"Instrument Serif", serif; font-size:clamp(30px,4vw,42px); line-height:1; margin-bottom:4px}
-  .scale-name b{color:var(--brass); font-weight:400}
+  .scale-name{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600; font-size:clamp(30px,4vw,42px); line-height:1; margin-bottom:4px}
+  .scale-name b{color:var(--brass); font-weight:700}
 
   /* Armure */
   .sig{display:flex; align-items:center; gap:10px; margin:14px 0 20px; flex-wrap:wrap}
   .sig-chip{
-    font-family:"Space Mono", monospace; font-size:14px; font-weight:700;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:14px; font-weight:700;
     padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:#0f0a07;
   }
   .sig-chip.sharp{color:#f2c14e}
   .sig-chip.flat{color:#88c6e6}
   .sig-chip.none{color:var(--muted)}
-  .sig-notes{font-family:"Space Mono", monospace; color:var(--muted); font-size:13px}
+  .sig-notes{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px}
 
   /* Description de la gamme */
   .scale-desc{
@@ -213,7 +214,7 @@
   /* Structure de la gamme (T / ½T) */
   .scale-struct{
     display:flex; align-items:center; flex-wrap:wrap;
-    gap:0; margin:0 0 18px; font-family:"Space Mono",monospace;
+    gap:0; margin:0 0 18px; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;
   }
   .struct-note{
     display:flex; flex-direction:column; align-items:center;
@@ -239,7 +240,7 @@
     background:#0f0a07; border:1px solid var(--line); position:relative;
     transition:background .1s, border-color .1s, transform .1s, box-shadow .1s;
   }
-  .note-pill .deg{font-family:"Space Mono", monospace; font-size:10px; color:var(--muted)}
+  .note-pill .deg{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; color:var(--muted)}
   .note-pill .nm{font-size:19px; font-weight:700}
   .note-pill .dot{position:absolute; top:7px; right:7px; width:9px; height:9px; border-radius:50%}
   .note-pill.root{border-color:var(--d1)}
@@ -248,22 +249,22 @@
   /* Tableau des degrés */
   table{width:100%; border-collapse:collapse; font-size:14px}
   thead th{
-    font-family:"Space Mono", monospace; font-weight:400; font-size:10px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:400; font-size:10px;
     letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2);
     text-align:left; padding:0 8px 10px; border-bottom:1px solid var(--line);
   }
   tbody td{padding:10px 8px; border-bottom:1px solid rgba(58,44,30,.5); vertical-align:middle}
   tbody tr:last-child td{border-bottom:0}
-  .deg-num{font-family:"Space Mono", monospace; font-weight:700; width:30px}
+  .deg-num{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; width:30px}
   .tt-note{font-weight:700; font-size:15px}
-  .rn{font-family:"Space Mono", monospace; font-weight:700; font-size:15px}
+  .rn{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:15px}
   .chord-sym{font-weight:700; cursor:pointer; border-bottom:1px solid var(--brass-dim); transition:.12s}
   .chord-sym:hover{color:var(--brass)}
   .chord-sym::after{content:' ♪'; font-size:9px; opacity:0.3; vertical-align:middle; transition:.12s}
   .chord-sym:hover::after{opacity:.9}
   .chord-sym.playing{color:var(--brass); border-bottom-color:var(--brass)}
   .chord-click-hint{font-size:11px;color:var(--muted);margin:6px 0 10px;opacity:.7;letter-spacing:.02em}
-  .chord-notes{font-family:"Space Mono", monospace; font-size:12px; color:var(--muted)}
+  .chord-notes{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:12px; color:var(--muted)}
   .interval{color:var(--muted); font-size:13px}
   .swatch{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:7px; vertical-align:middle; box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 
@@ -278,14 +279,14 @@
     transition:opacity .14s, transform .14s;
   }
   .chord-tooltip.show{opacity:1; transform:none}
-  .ct-title{font-family:"Instrument Serif",serif; font-size:22px; margin-bottom:8px}
+  .ct-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600; font-size:22px; margin-bottom:8px}
   .ct-title b{color:var(--brass)}
   .ct-row{display:flex; gap:8px; align-items:center; margin:4px 0; font-size:13px}
-  .ct-deg{font-family:"Space Mono",monospace; font-weight:700; min-width:30px}
+  .ct-deg{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; min-width:30px}
   .ct-note{font-weight:700; min-width:28px}
   .ct-interval{color:var(--muted); font-size:12px}
   .ct-formula{margin-top:10px; padding-top:10px; border-top:1px solid var(--line);
-    font-family:"Space Mono",monospace; font-size:13px; color:var(--brass); letter-spacing:.06em}
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:13px; color:var(--brass); letter-spacing:.06em}
   .ct-quality{font-size:11px; color:var(--muted); margin-top:3px; text-transform:uppercase; letter-spacing:.12em}
 
   /* ---- Piano redessiné ---- */
@@ -334,7 +335,7 @@
   }
   /* nom principal de la touche noire (gros) */
   .bkey .bname{
-    font-family:"Space Mono",monospace; font-weight:700; font-size:11px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:11px;
     color:#fff; white-space:nowrap;
   }
   .bkey.sel .bname{color:#fff}
@@ -372,7 +373,7 @@
   }
   .str-label{
     width:var(--label-w); flex:none; text-align:center; z-index:4;
-    font-family:"Space Mono", monospace; font-weight:700; font-size:13px; color:var(--muted);
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:13px; color:var(--muted);
   }
   .cell{width:var(--fret-w); flex:none; height:100%; display:flex; align-items:center; justify-content:center; position:relative; z-index:2;
     border-right:2px solid rgba(60,30,10,.85); box-shadow:inset -1px 0 0 rgba(255,255,255,.12)}
@@ -383,7 +384,7 @@
   .dot{
     width:34px; height:34px; border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    font-family:"Space Mono", monospace; font-weight:700; font-size:14px; color:#160f08;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:14px; color:#160f08;
     box-shadow:0 3px 8px rgba(0,0,0,.5); position:relative; z-index:3;
     animation:pop .18s ease both;
   }
@@ -410,7 +411,7 @@
   .fb-inlays .ic.open{width:var(--open-w)}
   .fb-inlays .inlay{width:8px; height:8px; border-radius:50%; background:var(--bone); opacity:.85}
   .fb-inlays .inlay.dbl{box-shadow:0 13px 0 var(--bone)}
-  .fb-inlays .fnum{font-family:"Space Mono", monospace; font-size:13px; color:var(--muted-2)}
+  .fb-inlays .fnum{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:13px; color:var(--muted-2)}
 
   /* Légende */
   .legend{display:flex; flex-wrap:wrap; gap:7px 16px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
@@ -421,10 +422,10 @@
   /* roadmap */
   .roadmap{margin-top:34px; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
   .roadmap .tag{
-    font-family:"Space Mono", monospace; font-size:11px; letter-spacing:.06em;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.06em;
     color:var(--muted-2); border:1px dashed var(--line); border-radius:999px; padding:6px 12px;
   }
-  .roadmap .lead{font-family:"Space Mono", monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-dim)}
+  .roadmap .lead{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-dim)}
 
   /* Texte SEO généré */
   .scale-text-section{
@@ -472,7 +473,7 @@
     border-radius:7px;padding:2px;gap:1px;flex-shrink:0;
   }
   .htool-seg button{
-    font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
     background:transparent;border:0;color:var(--muted);cursor:pointer;
     padding:5px 10px;border-radius:5px;
     transition:color .1s,background .1s;
@@ -492,7 +493,7 @@
     background:rgba(217,168,73,.12); border:1px solid var(--brass-dim);
     color:var(--brass); cursor:pointer; font-size:12px;
     transition:.12s; flex-shrink:0; vertical-align:middle;
-    font-family:"Space Mono",monospace; font-weight:700;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700;
   }
   .play-btn:hover{background:rgba(217,168,73,.25); transform:scale(1.08)}
   .play-btn.playing{background:rgba(217,168,73,.35); color:#160f08; background:var(--brass)}
@@ -505,16 +506,16 @@
     .piano-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   }
 .inst-bar{display:flex;gap:3px;margin-bottom:10px;background:#0e0a07;border:1px solid var(--line);border-radius:8px;padding:3px;width:fit-content}
-.inst-btn{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:5px;transition:.12s;white-space:nowrap}
+.inst-btn{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:5px;transition:.12s;white-space:nowrap}
 .inst-btn:hover{color:var(--cream)}
 .inst-btn.bass-btn.active{background:var(--brass);color:#160f08;font-weight:700}
 .inst-btn.guit-btn.active{background:#bf1828;color:#fff;font-weight:700}
-.tuning-sel{appearance:none;-webkit-appearance:none;background:#0a0406 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236f5f4c'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-family:"Space Mono",monospace;font-size:11px;font-weight:700;padding:6px 28px 6px 10px;cursor:pointer;transition:.12s}
+.tuning-sel{appearance:none;-webkit-appearance:none;background:#0a0406 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236f5f4c'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:700;padding:6px 28px 6px 10px;cursor:pointer;transition:.12s}
 .tuning-sel:hover{border-color:var(--brass);color:var(--cream)}
 .tuning-sel:focus{outline:2px solid var(--brass);outline-offset:1px}
 
   /* Footer */
-  .site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Space Mono",monospace;font-size:11px;color:var(--muted-2)}
+  .site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2)}
   .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .footer-copy{letter-spacing:.04em}
   .footer-links{display:flex;gap:14px;align-items:center}
@@ -535,7 +536,7 @@
   .mfield{display:flex;flex-direction:column;gap:6px}
   .mselect{
     -webkit-appearance:none;appearance:none;
-    font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;
+    font-family:"Barlow",system-ui,sans-serif;font-size:16px;font-weight:600;
     color:var(--cream);background:#100b07;
     border:1px solid var(--line);border-radius:10px;
     padding:13px 40px 13px 14px;width:100%;cursor:pointer;
@@ -554,12 +555,12 @@
   .fbv-corner{background:rgba(0,0,0,.28)}
   .fbv-str-label{
     height:32px;display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-weight:700;font-size:13px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;
     color:var(--bone);background:rgba(0,0,0,.28);
   }
   .fbv-fnum{
     display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-size:11px;color:var(--muted-2);
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2);
   }
   .fbv-fnum.mark{color:var(--brass-dim);font-weight:700}
   .fbv-cell{position:relative;height:48px}

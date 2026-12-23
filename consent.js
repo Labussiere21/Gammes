@@ -51,7 +51,7 @@
       'display:flex', 'flex-wrap:wrap', 'gap:14px', 'align-items:center',
       'justify-content:center', 'padding:14px clamp(12px,4vw,28px)',
       'background:#160f08', 'border-top:1px solid #3a2a18',
-      'font-family:"Hanken Grotesk",system-ui,sans-serif', 'font-size:13px',
+      'font-family:"Barlow",system-ui,sans-serif', 'font-size:13px',
       'color:#d8cbbb', 'line-height:1.5', 'box-shadow:0 -6px 24px rgba(0,0,0,.45)'
     ].join(';');
 

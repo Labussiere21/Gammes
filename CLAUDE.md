@@ -52,6 +52,7 @@ Each generator's `update_sitemap()` reads the existing sitemap, strips its own U
 - **Nav active state**: bass `color:#160f08` on gold; guitar `color:#fff` on red.
 - **Notation/lang persistence**: `localStorage` keys `sbnot` (`'en'`=ABC / `'fr'`=solfège) and `sblang` (`'fr'`/`'en'`).
 - **`style.css`**: shared base styles (eyebrow, nav-link at 11px/5px padding, inst-bar). Individual pages may load it via `<link>` or inline all CSS — be consistent with the file you edit.
+- **Polices** : `Barlow Condensed` (titres) et `Barlow` (tout le reste). Tablatures (`pre.tab`) en chasse fixe système. Pas d’italique dans les titres ; capitales réservées aux `<h1>` des applis, jamais aux titres contenant un nom d’accord (Cm7 ≠ CM7).
 - **Guitar instrument context on shared pages**: `cadences.html` is shared (no guitar equivalent). It uses `sessionStorage` key `sbinst` to detect guitar referrers and re-route the Tonalités nav link to `tonalites-guitare.html`.
 
 ### Output directories

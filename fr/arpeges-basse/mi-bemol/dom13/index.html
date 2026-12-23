@@ -33,7 +33,7 @@
   <meta name="twitter:image" content="https://scalabass.com/og-image.png">
   <meta name="theme-color" content="#15100c">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="/favicon.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": "https://scalabass.com/"}, {"@type": "ListItem", "position": 2, "name": "Tous les arpèges basse", "item": "https://scalabass.com/fr/arpeges-basse/"}, {"@type": "ListItem", "position": 3, "name": "Mib Dominant 13", "item": "https://scalabass.com/fr/arpeges-basse/mi-bemol/dom13/"}]}</script>
   <script type="application/ld+json">
@@ -68,13 +68,13 @@
     .sub-badge{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px;font-family:monospace}
     h2{font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
     .notes-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-    .note-pill{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-family:"Space Mono",monospace}
+    .note-pill{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-family:"Barlow",system-ui,sans-serif}
     .note-pill .nn{font-size:16px;font-weight:700;color:#c8c8d8}
     .note-pill .nr{font-size:10px;color:var(--muted);letter-spacing:.06em}
     .note-pill.root{border-color:var(--accent);background:rgba(0,0,0,.18)}
     .note-pill.root .nn{color:var(--accent)}
     .note-pill.root .nr{color:var(--accent);opacity:.7}
-    .iv-struct{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:"Space Mono",monospace;font-size:13px;margin-top:6px}
+    .iv-struct{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:"Barlow",system-ui,sans-serif;font-size:13px;margin-top:6px}
     .ivn{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
     .ivl{border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700}
     .ivl.st{background:rgba(232,80,58,.1);color:var(--red);border:1px solid rgba(232,80,58,.3)}
@@ -97,18 +97,18 @@
     .topnav .sep{flex:1}
     .topnav .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
     .topnav .tools span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-    .formula{display:flex;flex-wrap:wrap;gap:6px;font-family:"Space Mono",monospace}
+    .formula{display:flex;flex-wrap:wrap;gap:6px;font-family:"Barlow",system-ui,sans-serif}
     .formula b{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:14px;color:var(--text)}
     .hint{font-size:12px;color:var(--muted);margin-top:8px}
     .fb-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px 4px}
     .fb{display:block;min-width:640px;width:100%;height:auto}
     .fb-fret{stroke:#4a4a5c;stroke-width:1.5}.fb-nut{stroke:#c8c8d8;stroke-width:4}
     .fb-str{stroke:#8a8aa0}.fb-in{fill:#34343f}
-    .fb-num,.fb-sn{fill:var(--muted);font:11px "Space Mono",monospace;text-anchor:middle}.fb-sn{text-anchor:start}
+    .fb-num,.fb-sn{fill:var(--muted);font:11px "Barlow",system-ui,sans-serif;text-anchor:middle}.fb-sn{text-anchor:start}
     .fb-note circle{fill:#2d2d38;stroke:#9a9ab0;stroke-width:1.2}.fb-note text{fill:var(--text)}
     .fb-root circle{fill:var(--brass);stroke:var(--brass)}.fb-root text{fill:#1a1a20;font-weight:700}
     .fb-t,.fb-t3{font:10px "Segoe UI",system-ui,sans-serif;text-anchor:middle}.fb-t3{font-size:8px}
-    pre.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.45 "Space Mono",Consolas,monospace;color:var(--text);overflow-x:auto}
+    pre.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.45 Consolas,Menlo,"DejaVu Sans Mono",monospace;color:var(--text);overflow-x:auto}
     .play{margin-top:12px;background:none;border:1px solid var(--brass);color:var(--brass);border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
     .play:hover,.play.on{background:var(--brass);color:#1a1a20}
     .practice{padding-left:22px;color:#c8c8d8;font-size:14px}.practice li{margin-bottom:8px}
@@ -118,7 +118,7 @@
     .diagrams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
     .diagrams figure{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
     .diagrams figcaption{font-size:12px;color:var(--muted);margin-top:4px}
-    .diagrams figcaption code{display:block;font-family:"Space Mono",monospace;color:var(--text);font-size:12px}
+    .diagrams figcaption code{display:block;font-family:"Barlow",system-ui,sans-serif;color:var(--text);font-size:12px}
     .cd{width:100%;max-width:170px;height:auto}
     .cd-fret,.cd-str{stroke:#6a6a80;stroke-width:1.2}.cd-nut{stroke:#d8d8e4;stroke-width:4}
     .cd-dot{fill:#d8d8e4}.cd-dot.cd-r{fill:var(--brass)}
@@ -134,12 +134,13 @@
 :root{
       --bg:#15100c;--bg-2:#1d160f;--panel:#241a12;--panel-2:#2c2016;--line:#3a2c1e;--brass:#d9a849;--brass-dim:#9c7a3a;--accent:#d9a849;
       --text:#ece1cd;--cream:#ece1cd;--bone:#efe6d3;--muted:#9d8a72;--muted-2:#6f5f4c}
-    body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,var(--bg-2),var(--bg) 70%) fixed,var(--bg)}
-    h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(30px,5.5vw,52px);line-height:1.05}
-    h2{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--brass-dim);border-bottom-color:var(--line)}
+    button{font-family:inherit}
+    body{font-family:"Barlow",system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,var(--bg-2),var(--bg) 70%) fixed,var(--bg)}
+    h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(30px,5.5vw,52px);line-height:1.05}
+    h2{font-family:"Barlow",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--brass-dim);border-bottom-color:var(--line)}
     .topnav{background:rgba(0,0,0,.25);border-bottom:1px solid var(--line)}
-    .topnav .logo{font-family:"Space Mono",monospace;color:var(--brass)}
-    .topnav a{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+    .topnav .logo{font-family:"Barlow",system-ui,sans-serif;color:var(--brass)}
+    .topnav a{font-family:"Barlow",system-ui,sans-serif;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
     .topnav a:hover{color:var(--cream);text-decoration:none}
     .note-pill,.iv-note,.formula b,.scale-card,.see-also a,.fb-wrap,pre.tab,.diagrams figure,.jump a,.cta,.glist a{background:linear-gradient(180deg,var(--panel-2),var(--panel));border-color:var(--line)}
     .fb-fret{stroke:#5a4630}.fb-nut{stroke:var(--bone)}.fb-str{stroke:#a08a6c}.fb-in{fill:#3a2c1e}

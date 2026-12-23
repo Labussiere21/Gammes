@@ -29,8 +29,9 @@
 <meta name="description" content="Tous les accords de guitare sur le manche : triades, 7ème, 9ème, 11ème, 13ème, renversements, accords altérés. Diagrammes interactifs, audio, toutes les positions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  button,input,select,textarea{font-family:inherit}
 :root{
   --bg:#0e0608; --bg-2:#140a0e; --panel:#1c0c14; --panel-2:#220f18;
   --line:#5c1a2e; --wood-a:#6a1e30; --wood-b:#420d1c;
@@ -48,7 +49,7 @@ body{
     radial-gradient(1100px 550px at 80% -10%, rgba(196,16,44,.10), transparent 58%),
     radial-gradient(800px 480px at -8% 105%, rgba(191,24,40,.05), transparent 52%),
     var(--bg);
-  color:var(--cream); font-family:"Hanken Grotesk",system-ui,sans-serif;
+  color:var(--cream); font-family:"Barlow",system-ui,sans-serif;
   line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1180px; margin:0 auto; padding:clamp(16px,3vw,44px) clamp(14px,4vw,40px) 80px}
@@ -60,7 +61,7 @@ body{
   border-radius:8px; padding:3px; width:fit-content;
 }
 .inst-btn{
-  font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.12em;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.12em;
   text-transform:uppercase; color:var(--muted); text-decoration:none;
   padding:5px 14px; border-radius:5px; transition:.12s; white-space:nowrap;
 }
@@ -71,7 +72,7 @@ body{
 /* ===== HEADER ===== */
 header{margin-bottom:30px}
 .eyebrow{
-  font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.22em;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:12px; letter-spacing:.22em;
   text-transform:uppercase; color:var(--brass);
   display:flex; align-items:center; gap:12px; height:44px; flex-wrap:nowrap;
 }
@@ -81,15 +82,15 @@ header{margin-bottom:30px}
   border:1px solid var(--line); border-radius:8px; padding:3px; flex-shrink:0;
 }
 .nav-link{
-  font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
   color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:5px;
   transition:color .12s,background .12s; white-space:nowrap; font-weight:700; display:inline-block;
 }
 .nav-link:hover{color:var(--cream)}
 .nav-link.active{background:var(--cherry); color:#fff}
-h1{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(42px,7.5vw,82px);
-  line-height:.95; margin:.12em 0 .1em; letter-spacing:.01em;}
-h1 em{font-style:italic; color:var(--brass)}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:700;text-transform:uppercase; font-size:clamp(42px,7.5vw,82px);
+  line-height:.95; margin:.12em 0 .1em; }
+h1 em{font-style:normal; color:var(--brass)}
 .lede{color:var(--muted); max-width:64ch; font-size:clamp(14px,1.4vw,16px)}
 .header-tools{display:flex;gap:10px;align-items:center;flex-wrap:nowrap;flex-shrink:0;}
 .htool-seg{
@@ -97,7 +98,7 @@ h1 em{font-style:italic; color:var(--brass)}
   border-radius:7px;padding:2px;gap:1px;flex-shrink:0;
 }
 .htool-seg button{
-  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
   background:transparent;border:0;color:var(--muted);cursor:pointer;
   padding:5px 10px;border-radius:5px;transition:color .1s,background .1s;
   white-space:nowrap;font-weight:700;
@@ -115,7 +116,7 @@ h1 em{font-style:italic; color:var(--brass)}
   box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03);
 }
 .ctl-label{
-  font-family:"Space Mono",monospace; font-size:11px;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px;
   letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin-bottom:9px;
 }
 .ctl-row{display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start}
@@ -153,7 +154,7 @@ h1 em{font-style:italic; color:var(--brass)}
 .bkey:hover{background:linear-gradient(180deg,#2e1020,#0e0408)}
 .bkey:active{transform:translateY(2px)}
 .bkey.sel{background:linear-gradient(180deg,var(--brass),#8e0c1a 60%,#6e091a);}
-.bkey .bname{font-family:"Space Mono",monospace; font-weight:700; font-size:12px; color:#fff}
+.bkey .bname{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:12px; color:#fff}
 .bkey.sel .bname{color:#fff}
 .bkey .balt{font-size:10px; color:rgba(255,255,255,.55)}
 .bkey.sel .balt{color:rgba(255,255,255,.6)}
@@ -164,13 +165,13 @@ h1 em{font-style:italic; color:var(--brass)}
   gap:4px; padding:14px 20px; border-radius:12px; border:2px solid var(--brass);
   background:rgba(191,24,40,.08); min-width:90px; min-height:90px;
 }
-.root-display .rd-label{font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-dim)}
-.root-display .rd-name{font-family:"Instrument Serif",serif; font-size:clamp(36px,4vw,52px); line-height:1; color:var(--brass)}
+.root-display .rd-label{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-dim)}
+.root-display .rd-name{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600; font-size:clamp(36px,4vw,52px); line-height:1; color:var(--brass)}
 
 /* Chord name display */
 .chord-badge{
   display:flex; align-items:baseline; gap:8px; margin-top:16px;
-  font-family:"Instrument Serif",serif; font-size:clamp(28px,3.5vw,44px); line-height:1;
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600; font-size:clamp(28px,3.5vw,44px); line-height:1;
 }
 .chord-badge .root-part{color:var(--brass)}
 .chord-badge .sym-part{color:var(--cherry); font-size:.7em}
@@ -178,7 +179,7 @@ h1 em{font-style:italic; color:var(--brass)}
 /* Segment control */
 .seg{display:inline-flex; background:#0a0406; border:1px solid var(--line); border-radius:9px; padding:3px; gap:2px}
 .seg button{
-  font-family:"Space Mono",monospace; font-size:13px;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:13px;
   background:transparent; border:0; color:var(--muted); cursor:pointer;
   padding:7px 13px; border-radius:7px; transition:.12s;
 }
@@ -193,7 +194,7 @@ h1 em{font-style:italic; color:var(--brass)}
   padding:3px; width:fit-content;
 }
 .group-tab{
-  font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.05em; text-transform:uppercase;
   background:transparent; border:0; color:var(--muted); cursor:pointer;
   padding:5px 10px; border-radius:6px; transition:.12s; white-space:nowrap; font-weight:700;
 }
@@ -201,7 +202,7 @@ h1 em{font-style:italic; color:var(--brass)}
 .group-tab.on{background:var(--cherry); color:#fff}
 .chord-btns{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
 .chord-btn{
-  font-family:"Space Mono",monospace; font-size:12px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:12px; font-weight:700;
   background:var(--panel-2); border:1px solid var(--line); color:var(--muted);
   padding:6px 13px; border-radius:8px; cursor:pointer; transition:.12s;
 }
@@ -210,7 +211,7 @@ h1 em{font-style:italic; color:var(--brass)}
 
 /* ===== INVERSIONS ===== */
 .inv-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.inv-btn{font-family:"Space Mono",monospace;font-size:11px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);cursor:pointer;padding:4px 11px;border-radius:6px;transition:.12s;font-weight:700}
+.inv-btn{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);cursor:pointer;padding:4px 11px;border-radius:6px;transition:.12s;font-weight:700}
 .inv-btn:hover{color:var(--cream);border-color:var(--muted-2)}
 .inv-btn.on{background:var(--cherry);color:#fff;border-color:var(--cherry)}
 
@@ -219,7 +220,7 @@ h1 em{font-style:italic; color:var(--brass)}
   display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:14px;
 }
 .iv-pill{
-  font-family:"Space Mono",monospace; font-size:12px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:12px; font-weight:700;
   padding:4px 10px; border-radius:6px; border:1px solid;
 }
 
@@ -239,7 +240,7 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 .mode-seg button{
   background:none; border:none; padding:5px 11px;
-  font-family:"Space Mono",monospace; font-size:11px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; font-weight:700;
   color:var(--muted-2); cursor:pointer; transition:.12s; letter-spacing:.05em;
 }
 .mode-seg button.on{background:rgba(196,16,44,.18); color:var(--cherry);}
@@ -248,16 +249,16 @@ h1 em{font-style:italic; color:var(--brass)}
 .pos-nav button{ width:32px; height:32px; border-radius:7px; border:1px solid var(--line); background:transparent; color:var(--cream); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.12s; }
 .pos-nav button:hover:not(:disabled){ border-color:var(--cherry-dim); color:var(--cherry); }
 .pos-nav button:disabled{ opacity:.28; cursor:default; }
-.pos-counter{ font-family:"Space Mono",monospace; font-size:11px; font-weight:700; color:var(--muted); min-width:52px; text-align:center; }
+.pos-counter{ font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; color:var(--muted); min-width:52px; text-align:center; }
 .diagrams-head h2{
-  font-family:"Space Mono",monospace; font-weight:700; font-size:12px;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:12px;
   letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin:0;
 }
 .play-btn{
   display:inline-flex; align-items:center; justify-content:center;
   padding:6px 14px; border-radius:7px; gap:6px;
   background:rgba(196,16,44,.15); border:1px solid var(--cherry-dim);
-  color:var(--cherry); cursor:pointer; font-size:12px; font-family:"Space Mono",monospace; font-weight:700;
+  color:var(--cherry); cursor:pointer; font-size:12px; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700;
   transition:.12s; flex-shrink:0;
 }
 .play-btn:hover{background:rgba(196,16,44,.3)}
@@ -273,17 +274,17 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 .diagram-card.highlight{border-color:var(--brass)55; background:rgba(191,24,40,.06);}
 .diagram-pos{
-  font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.12em;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.12em;
   text-transform:uppercase; color:var(--muted-2);
 }
 .diagram-fingers{
-  font-family:"Space Mono",monospace; font-size:11px; color:var(--muted);
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; color:var(--muted);
   margin-top:4px; letter-spacing:.06em;
 }
 .diagram-play{
   display:inline-flex; align-items:center; gap:4px;
   background:rgba(196,16,44,.1); border:1px solid var(--cherry-dim);
-  color:var(--cherry); cursor:pointer; font-size:10px; font-family:"Space Mono",monospace; font-weight:700;
+  color:var(--cherry); cursor:pointer; font-size:10px; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700;
   padding:3px 10px; border-radius:5px; transition:.12s; margin-top:2px;
 }
 .diagram-play:hover{background:rgba(196,16,44,.25)}
@@ -297,7 +298,7 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 .voicing-subsection{ margin-bottom:28px; }
 .voicing-sublabel{
-  font-family:"Space Mono",monospace; font-size:10px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; font-weight:700;
   letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2);
   border-bottom:1px solid var(--line); padding-bottom:7px; margin-bottom:16px;
 }
@@ -314,7 +315,7 @@ h1 em{font-style:italic; color:var(--brass)}
 .chord-stack{ display:flex; flex-direction:column; gap:5px; }
 .stack-row{ display:flex; align-items:stretch; gap:8px; min-height:40px; }
 .stack-cat{
-  font-family:"Space Mono",monospace; font-size:9px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:9px; font-weight:700;
   letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
   width:68px; flex-shrink:0; display:flex; align-items:center;
   justify-content:flex-end; padding-right:10px;
@@ -328,7 +329,7 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 .stack-block .sbn{
   font-size:20px; font-weight:700; line-height:1;
-  font-family:"Space Mono",monospace;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;
 }
 .stack-block .sbi{
   font-size:10px; font-weight:700; letter-spacing:.06em;
@@ -340,7 +341,7 @@ h1 em{font-style:italic; color:var(--brass)}
   display:grid; grid-template-columns:repeat(4, 44px); gap:3px;
 }
 .iv-cell{
-  font-family:"Space Mono",monospace; font-size:10px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; font-weight:700;
   height:27px; border-radius:6px;
   display:flex; align-items:center; justify-content:center;
   color:var(--muted-2); letter-spacing:.03em; transition:.1s;
@@ -361,7 +362,7 @@ h1 em{font-style:italic; color:var(--brass)}
   margin-top:24px; display:flex; flex-wrap:wrap; gap:8px 16px;
   padding-top:16px; border-top:1px solid var(--line);
 }
-.legend-item{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); font-family:"Space Mono",monospace;}
+.legend-item{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;}
 .leg-dot{width:12px; height:12px; border-radius:50%; flex-shrink:0;}
 
 @media(max-width:760px){
@@ -384,7 +385,7 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 .fb-head{display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:16px}
 .fb-head h2{
-  font-family:"Space Mono",monospace; font-weight:700; font-size:12px;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:12px;
   letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin:0;
 }
 .fb-tools{display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end}
@@ -403,7 +404,7 @@ h1 em{font-style:italic; color:var(--brass)}
   background:linear-gradient(180deg,rgba(255,255,255,.45),var(--brass-dim) 45%,rgba(0,0,0,.4));
   z-index:1; pointer-events:none;
 }
-.str-label{width:var(--label-w); flex:none; text-align:center; z-index:4; font-family:"Space Mono",monospace; font-weight:700; font-size:11px; color:var(--muted)}
+.str-label{width:var(--label-w); flex:none; text-align:center; z-index:4; font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:11px; color:var(--muted)}
 .cell{
   width:var(--fret-w); flex:none; height:100%; display:flex; align-items:center; justify-content:center;
   position:relative; z-index:2; border-right:2px solid rgba(20,12,5,.9); box-shadow:inset -1px 0 0 rgba(255,255,255,.08)
@@ -416,7 +417,7 @@ h1 em{font-style:italic; color:var(--brass)}
 .dot{
   width:32px; height:32px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
-  font-family:"Space Mono",monospace; font-weight:700; font-size:11px; color:#100608;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:11px; color:#100608;
   box-shadow:0 3px 8px rgba(0,0,0,.5); position:relative; z-index:3;
   animation:fbpop .16s ease both;
 }
@@ -427,7 +428,7 @@ h1 em{font-style:italic; color:var(--brass)}
 .fb-inlays .ic{width:var(--fret-w); flex:none; display:flex; flex-direction:column; align-items:center; gap:4px}
 .fb-inlays .ic.open{width:var(--open-w)}
 .fb-inlays .inlay{width:7px; height:7px; border-radius:50%; background:var(--bone); opacity:.7}
-.fb-inlays .fnum{font-family:"Space Mono",monospace; font-size:10px; color:var(--muted-2)}
+.fb-inlays .fnum{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:10px; color:var(--muted-2)}
 .fretboard.lefty .fb-row{flex-direction:row-reverse}
 .fretboard.lefty .fb-inlays{flex-direction:row-reverse}
 .fretboard.lefty .cell.nut-after::after{right:auto;left:-1px;background:linear-gradient(270deg,#efe6d3,#c8bb9c)}
@@ -445,7 +446,7 @@ h1 em{font-style:italic; color:var(--brass)}
   box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03);
 }
 .caged-shape-label{
-  font-family:"Space Mono",monospace; font-size:12px; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:12px; font-weight:700;
   letter-spacing:.1em; text-transform:uppercase; color:var(--brass);
   text-align:center; margin-bottom:2px;
 }
@@ -455,7 +456,7 @@ h1 em{font-style:italic; color:var(--brass)}
 }
 
   /* Footer */
-  .site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Space Mono",monospace;font-size:11px;color:var(--muted-2)}
+  .site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2)}
   .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .footer-copy{letter-spacing:.04em}
   .footer-links{display:flex;gap:14px;align-items:center}
@@ -470,7 +471,7 @@ h1 em{font-style:italic; color:var(--brass)}
 /* ===== CAPO ===== */
 .capo-section{margin-top:30px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px clamp(14px,2.4vw,24px);box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03);}
 .capo-intro{color:var(--muted);font-size:13px;max-width:70ch;margin:0 0 18px;font-style:italic;}
-.capo-shape-tag{font-family:"Space Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b08060;background:rgba(176,128,96,.15);border:1px solid rgba(176,128,96,.3);padding:2px 6px;border-radius:4px;}
+.capo-shape-tag{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b08060;background:rgba(176,128,96,.15);border:1px solid rgba(176,128,96,.3);padding:2px 6px;border-radius:4px;}
 #scroll-to-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border-radius:50%;background:var(--brass);color:#1a1008;border:none;font-size:20px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9999;display:flex;align-items:center;justify-content:center}
 #scroll-to-top:hover{background:#e8b855}
 
@@ -481,7 +482,7 @@ h1 em{font-style:italic; color:var(--brass)}
   .mfield{display:flex;flex-direction:column;gap:6px}
   .mselect{
     -webkit-appearance:none;appearance:none;
-    font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;font-weight:600;
+    font-family:"Barlow",system-ui,sans-serif;font-size:16px;font-weight:600;
     color:var(--cream);background:#100b07;
     border:1px solid var(--line);border-radius:10px;
     padding:13px 40px 13px 14px;width:100%;cursor:pointer;
@@ -500,12 +501,12 @@ h1 em{font-style:italic; color:var(--brass)}
   .fbv-corner{background:rgba(0,0,0,.28)}
   .fbv-str-label{
     height:32px;display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-weight:700;font-size:13px;
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;
     color:var(--bone);background:rgba(0,0,0,.28);
   }
   .fbv-fnum{
     display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-size:11px;color:var(--muted-2);
+    font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2);
   }
   .fbv-fnum.mark{color:var(--brass-dim);font-weight:700}
   .fbv-cell{position:relative;height:48px}
@@ -1556,14 +1557,14 @@ function makeSVG(voicing, fingering, mode, capoPos=0) {
     if (showNut && f === 0) {
       if(capoPos>0){svg+=`<rect x="${PL-6}" y="${y-6}" width="${5*S+12}" height="12" rx="4" fill="#b08060" stroke="#7a5840" stroke-width="1.5"/>`;}
       else{svg+=`<line x1="${PL}" y1="${y}" x2="${PL+5*S}" y2="${y}" stroke="#ece1cd" stroke-width="5" stroke-linecap="round"/>`;}
-      if(capoPos>0){svg+=`<text x="${PL+2.5*S}" y="${PT}" font-family="Space Mono,monospace" font-size="9" fill="#1a0e08" text-anchor="middle" font-weight="700" dominant-baseline="middle" letter-spacing="1">CAPO ${capoPos}</text>`;}
+      if(capoPos>0){svg+=`<text x="${PL+2.5*S}" y="${PT}" font-family="Barlow,system-ui,sans-serif" font-size="9" fill="#1a0e08" text-anchor="middle" font-weight="700" dominant-baseline="middle" letter-spacing="1">CAPO ${capoPos}</text>`;}
     } else {
       svg += `<line x1="${PL}" y1="${y}" x2="${PL+5*S}" y2="${y}" stroke="#4a1525" stroke-width="1"/>`;
     }
   }
   // Fret number — right side of diagram, in the added right-padding zone
   if (!showNut) {
-    svg += `<text x="${PL+5*S+22}" y="${PT+F*.5}" font-family="Space Mono,monospace" font-size="13" fill="#9d8a72" text-anchor="start" dominant-baseline="central">${startFret+1}</text>`;
+    svg += `<text x="${PL+5*S+22}" y="${PT+F*.5}" font-family="Barlow,system-ui,sans-serif" font-size="13" fill="#9d8a72" text-anchor="start" dominant-baseline="central">${startFret+1}</text>`;
   }
   // Inlay dots
   const INLAYS = [3,5,7,9,12,15,17,19];
@@ -1600,7 +1601,7 @@ function makeSVG(voicing, fingering, mode, capoPos=0) {
         fs0 = lbl0 && lbl0.length > 2 ? 7 : 8;
       }
       svg += `<circle cx="${x}" cy="${PT-17}" r="8" fill="${col0}"/>`;
-      svg += `<text x="${x}" y="${PT-17}" font-family="Space Mono,monospace" font-size="${fs0}" fill="${tc0}" text-anchor="middle" font-weight="700" dominant-baseline="central">${lbl0}</text>`;
+      svg += `<text x="${x}" y="${PT-17}" font-family="Barlow,system-ui,sans-serif" font-size="${fs0}" fill="${tc0}" text-anchor="middle" font-weight="700" dominant-baseline="central">${lbl0}</text>`;
     } else {
       const rel = v.f - startFret;
       const cy = PT + (rel - 0.5) * F;
@@ -1618,7 +1619,7 @@ function makeSVG(voicing, fingering, mode, capoPos=0) {
         lbl = IV_LABEL[v.iv] || '?';
         fs = lbl.length > 2 ? 9 : 10;
       }
-      svg += `<text x="${x}" y="${cy}" font-family="Space Mono,monospace" font-size="${fs}" fill="#160f08" text-anchor="middle" font-weight="700" dominant-baseline="central">${lbl}</text>`;
+      svg += `<text x="${x}" y="${cy}" font-family="Barlow,system-ui,sans-serif" font-size="${fs}" fill="#160f08" text-anchor="middle" font-weight="700" dominant-baseline="central">${lbl}</text>`;
     }
   }
   svg += '</svg>';

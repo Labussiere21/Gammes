@@ -25,7 +25,7 @@ body{
     radial-gradient(1100px 550px at 80% -10%, rgba(217,168,73,.09), transparent 58%),
     radial-gradient(800px 480px at -8% 105%, rgba(217,168,73,.06), transparent 52%),
     var(--bg);
-  color:var(--cream); font-family:"Hanken Grotesk",system-ui,sans-serif;
+  color:var(--cream); font-family:"Barlow",system-ui,sans-serif;
   line-height:1.5; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1180px; margin:0 auto; padding:clamp(20px,4vw,52px) clamp(16px,4vw,40px) 80px}
@@ -33,7 +33,7 @@ body{
 /* ===== HEADER & NAVIGATION ===== */
 header{margin-bottom:30px}
 .eyebrow{
-  font-family:"Space Mono",monospace;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;
   font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--brass);
   display:flex; align-items:center; gap:12px;
   height:44px; flex-wrap:nowrap;
@@ -48,7 +48,7 @@ header{margin-bottom:30px}
   border:1px solid var(--line); border-radius:8px; padding:3px; flex-shrink:0;
 }
 .nav-link{
-  font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
   color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:5px;
   transition:color .12s,background .12s; white-space:nowrap; font-weight:700;
   display:inline-block;
@@ -62,7 +62,7 @@ header{margin-bottom:30px}
 
 /* ===== SÉLECTEUR INSTRUMENT (Basse / Guitare) ===== */
 .inst-bar{display:flex;gap:3px;margin-bottom:10px;background:#0e0a07;border:1px solid var(--line);border-radius:8px;padding:3px;width:fit-content}
-.inst-btn{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:5px;transition:.12s;white-space:nowrap}
+.inst-btn{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:5px;transition:.12s;white-space:nowrap}
 .inst-btn:hover{color:var(--cream)}
 .inst-btn.bass-btn.active{background:var(--brass);color:#160f08;font-weight:700}
 .inst-btn.guit-btn.active{background:#bf1828;color:#fff;font-weight:700}
@@ -71,7 +71,7 @@ header{margin-bottom:30px}
 .header-tools{display:flex;gap:10px;align-items:center;flex-wrap:nowrap;flex-shrink:0}
 .htool-seg{display:inline-flex;background:#0e0a07;border:1px solid var(--line);border-radius:7px;padding:2px;gap:1px;flex-shrink:0}
 .htool-seg button{
-  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
   background:transparent;border:0;color:var(--muted);cursor:pointer;
   padding:5px 10px;border-radius:5px;transition:color .1s,background .1s;
   white-space:nowrap;font-weight:700;
@@ -82,8 +82,8 @@ header{margin-bottom:30px}
 .htool-divider{width:1px;height:16px;background:var(--line);margin:0 2px;flex-shrink:0;align-self:center}
 
 /* ===== TYPOGRAPHIE ===== */
-h1{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(42px,7.5vw,82px); line-height:.95; margin:.12em 0 .1em;}
-h1 em{font-style:italic; color:var(--brass)}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:700;text-transform:uppercase; font-size:clamp(42px,7.5vw,82px); line-height:.95; margin:.12em 0 .1em;}
+h1 em,h1 i{font-style:normal; color:var(--brass)}
 .lede{color:var(--muted); max-width:64ch; font-size:clamp(14px,1.4vw,16px)}
 
 /* ===== BANDEAU DE CONTRÔLES ===== */
@@ -94,7 +94,7 @@ h1 em{font-style:italic; color:var(--brass)}
   padding:20px clamp(14px,2.4vw,24px);
   box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.03);
 }
-.ctl-label{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin-bottom:9px;}
+.ctl-label{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin-bottom:9px;}
 .ctl-row{display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start}
 
 /* ===== PIANO ===== */
@@ -109,14 +109,14 @@ h1 em{font-style:italic; color:var(--brass)}
 .bkey:hover{background:linear-gradient(180deg,#2e2010,#100b06)}
 .bkey:active{transform:translateY(2px)}
 .bkey.sel{background:linear-gradient(180deg,var(--brass),#9c7520 60%,#7a5d18); box-shadow:2px 4px 8px rgba(0,0,0,.6),0 0 10px rgba(217,168,73,.35);}
-.bkey .bname{font-family:"Space Mono",monospace; font-weight:700; font-size:13px; color:#fff}
+.bkey .bname{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700; font-size:13px; color:#fff}
 .bkey.sel .bname{color:#160f08}
 .bkey .balt{font-size:10px; color:rgba(255,255,255,.55)}
 .bkey.sel .balt{color:rgba(22,15,8,.6)}
 
 /* ===== BOUTONS SEGMENT ===== */
 .seg{display:inline-flex; background:#0e0a07; border:1px solid var(--line); border-radius:9px; padding:3px; gap:2px}
-.seg button{font-family:"Space Mono",monospace; font-size:13px; background:transparent; border:0; color:var(--muted); cursor:pointer; padding:7px 13px; border-radius:7px; transition:.12s;}
+.seg button{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-size:13px; background:transparent; border:0; color:var(--muted); cursor:pointer; padding:7px 13px; border-radius:7px; transition:.12s;}
 .seg button:hover{color:var(--cream)}
 .seg button.on{background:var(--brass); color:#160f08; font-weight:700}
 
@@ -127,7 +127,7 @@ h1 em{font-style:italic; color:var(--brass)}
   background:rgba(217,168,73,.12); border:1px solid var(--brass-dim);
   color:var(--brass); cursor:pointer; font-size:12px;
   transition:.12s; flex-shrink:0; vertical-align:middle;
-  font-family:"Space Mono",monospace; font-weight:700;
+  font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums; font-weight:700;
 }
 .play-btn:hover{background:rgba(217,168,73,.25); transform:scale(1.08)}
 .play-btn.playing{background:var(--brass); color:#160f08}
@@ -136,7 +136,7 @@ h1 em{font-style:italic; color:var(--brass)}
 :focus-visible{outline:2px solid var(--brass); outline-offset:2px; border-radius:4px}
 
 /* ===== FOOTER ===== */
-.site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Space Mono",monospace;font-size:11px;color:var(--muted-2)}
+.site-footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,40px) 28px;max-width:1180px;margin:0 auto;font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-copy{letter-spacing:.04em}
 .footer-links{display:flex;gap:14px;align-items:center}

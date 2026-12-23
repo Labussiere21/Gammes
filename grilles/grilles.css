@@ -10,8 +10,8 @@
   --sheet:#150f0a; --grid-a:rgba(var(--glow),.16); --grid-b:rgba(var(--glow),.07);
   --cell:#221810; --cell-line:rgba(236,225,205,.78);
   --marker:var(--brass); --danger:#e2574a;
-  --f-ui:"Hanken Grotesk",system-ui,sans-serif; --f-chord:"Hanken Grotesk",system-ui,sans-serif;
-  --f-mono:"Space Mono",monospace;
+  --f-ui:"Barlow",system-ui,sans-serif; --f-chord:"Barlow",system-ui,sans-serif;
+  --f-mono:"Barlow",system-ui,sans-serif;
   color:var(--ink); font-family:var(--f-ui); font-size:15px;
 }
 html[data-inst="guitar"] .gm{--sheet:#130a0c;--cell:#241217}
@@ -59,7 +59,7 @@ html[data-inst="guitar"] .gm{--sheet:#130a0c;--cell:#241217}
 }
 .gm .song{flex:1 1 460px;min-width:0}
 .gm .song-title{
-  display:block;width:100%;font-family:"Instrument Serif",serif!important;font-weight:400;
+  display:block;width:100%;font-family:"Barlow Condensed","Arial Narrow",sans-serif!important;font-weight:600;
   font-size:clamp(34px,5vw,54px)!important;line-height:1.05;letter-spacing:0;
   border:0!important;background:transparent!important;padding:0!important;color:var(--cream)!important;
 }
@@ -168,7 +168,7 @@ html[data-inst="guitar"] .gm{--sheet:#130a0c;--cell:#241217}
 .gm .cell .times-badge{right:-6px;top:-20px}
 
 .gm .side{flex:0 1 230px;min-width:190px;display:flex;flex-direction:column;gap:10px}
-.gm .meas{font:400 64px/0.9 "Instrument Serif",serif;color:var(--cream);display:flex;align-items:baseline;gap:8px}
+.gm .meas{font:600 64px/0.9 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--cream);display:flex;align-items:baseline;gap:8px}
 .gm .meas small{font:700 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
 .gm .check{font-size:13px;color:var(--muted)}
 .gm .stack{display:flex;flex-direction:column;gap:4px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
@@ -205,7 +205,7 @@ html[data-inst="guitar"] .gm{--sheet:#130a0c;--cell:#241217}
 .gm .empty{color:var(--muted);margin:0}
 .gm .struct-side{padding:16px;display:flex;flex-direction:column;gap:16px}
 .gm .card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,.18);box-shadow:none}
-.gm .card h3{margin:0;font:400 24px "Instrument Serif",serif;color:var(--cream)}
+.gm .card h3{margin:0;font:600 24px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--cream)}
 .gm .inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .gm .inline.end{justify-content:flex-end}
 .gm .hint{font-size:13px;color:var(--muted);margin:0}
@@ -216,14 +216,14 @@ html[data-inst="guitar"] .gm{--sheet:#130a0c;--cell:#241217}
 .gm .library{padding:20px 24px 28px}
 .gm .lib-search input{width:min(420px,100%);padding:9px 12px}
 .gm .lib-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:18px}
-.gm .lib-col h2{margin:0 0 4px;font:400 28px "Instrument Serif",serif;color:var(--cream);text-transform:none;letter-spacing:0;display:block}
+.gm .lib-col h2{margin:0 0 4px;font:600 28px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--cream);text-transform:none;letter-spacing:0;display:block}
 .gm .lib-col .hint{margin:0 0 12px}
 .gm .lib-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .gm .lib-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 4px;border-bottom:1px solid var(--line)}
 .gm .lib-list li.current{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);padding-left:10px}
 .gm .lib-list li.none{color:var(--muted);font-size:14px}
 .gm .lib-list .info{display:flex;flex-direction:column;min-width:0}
-.gm .lib-list .info strong{font:400 24px/1.15 "Instrument Serif",serif;color:var(--cream)}
+.gm .lib-list .info strong{font:600 24px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--cream)}
 .gm .lib-list .info span{font-size:13px;color:var(--muted)}
 .gm .lib-list .acts{display:flex;align-items:center;gap:12px}
 .gm code{font-family:var(--f-mono);font-size:12px;background:#0e0a07;border-radius:4px;padding:0 4px}

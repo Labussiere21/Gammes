@@ -25,8 +25,8 @@ GUIDES_EN = {
 }
 EXTRA_CSS = """
     .guide{max-width:760px}
-    .guide h2{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:36px 0 12px}
-    .guide h3{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;margin:20px 0 6px}
+    .guide h2{font-family:"Barlow",system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:36px 0 12px}
+    .guide h3{font-family:"Barlow",system-ui,sans-serif;font-size:16px;margin:20px 0 6px}
     .guide p{margin-bottom:12px;color:#d0d0dc}
     .guide .lead{font-size:16px;color:var(--text)}
     .guide .formula{margin:10px 0 14px}
@@ -76,7 +76,7 @@ def page(lang, url, title, desc, body, ld, alt):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#15100c">
   <link rel="icon" href="/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   {style}
 </head>
