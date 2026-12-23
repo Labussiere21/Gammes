@@ -298,12 +298,12 @@ h1 em{font-style:normal; color:var(--brass)}
     <span class="site-name">ScalaBass</span>
           <nav class="site-nav">
         <a href="index.html"         class="nav-link">Manche</a>
+        <a href="analyse.html"       class="nav-link">Décodeur</a>
         <a href="gammes.html"        class="nav-link">Gammes</a>
         <a href="arpeges-basse.html" class="nav-link">Arpèges</a>
         <a href="accords-basse.html" class="nav-link">Accords</a>
         <a href="intervalles.html"   class="nav-link">Intervalles</a>
         <a href="cadences.html"      class="nav-link">Cadences</a>
-        <a href="analyse.html"       class="nav-link">Analyse</a>
         <a href="quintes.html"       class="nav-link active">Tonalités</a>
       
         <div class="nav-drop"><a href="metronome.html" class="nav-link">Outils</a><div class="nav-menu"><a href="metronome.html" class="nav-link">Métronome</a><a href="accordeur.html" class="nav-link">Accordeur</a><a href="grilles.html" class="nav-link">Grilles</a><a href="notes-manche.html" class="nav-link">Notes du manche</a><a href="oreille.html" class="nav-link">Oreille</a><a href="/fr/guides/" class="nav-link">Guides</a></div></div>
@@ -727,8 +727,8 @@ function updateI18n(){
   if(typeof currentLang!=='function') return;
   const lang=currentLang();
   const NAV={
-    fr:{'gammes.html':'Gammes','arpeges-basse.html':'Arpèges','intervalles.html':'Intervalles','index.html':'Manche','cadences.html':'Cadences','analyse.html':'Analyse','quintes.html':'Tonalités'},
-    en:{'gammes.html':'Scales','arpeges-basse.html':'Arpeggios','intervalles.html':'Intervals','index.html':'Fretboard','cadences.html':'Cadences','analyse.html':'Analyse','quintes.html':'Key Index'},
+    fr:{'gammes.html':'Gammes','arpeges-basse.html':'Arpèges','intervalles.html':'Intervalles','index.html':'Manche','cadences.html':'Cadences','analyse.html':'Décodeur','quintes.html':'Tonalités'},
+    en:{'gammes.html':'Scales','arpeges-basse.html':'Arpeggios','intervalles.html':'Intervals','index.html':'Fretboard','cadences.html':'Cadences','analyse.html':'Decoder','quintes.html':'Key Index'},
   };
   const nm=NAV[lang]||NAV.fr;
   document.querySelectorAll('.nav-link').forEach(a=>{const h=a.getAttribute('href');if(nm[h])a.textContent=nm[h];});

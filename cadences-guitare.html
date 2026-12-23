@@ -438,12 +438,12 @@
       <span class="site-name">ScalaSix</span>
             <nav class="site-nav">
         <a href="manche-guitare.html" class="nav-link">Manche</a>
+        <a href="analyse-guitare.html"     class="nav-link">Décodeur</a>
         <a href="gammes-guitare.html"      class="nav-link">Gammes</a>
         <a href="arpeges-guitare.html"     class="nav-link">Arpèges</a>
         <a href="accords-guitare.html"     class="nav-link">Accords</a>
         <a href="intervalles-guitare.html" class="nav-link">Intervalles</a>
         <a href="cadences-guitare.html"    class="nav-link active">Cadences</a>
-        <a href="analyse-guitare.html"     class="nav-link">Analyse</a>
         <a href="tonalites-guitare.html"   class="nav-link">Tonalités</a>
       
         <div class="nav-drop"><a href="metronome.html?inst=guitar" class="nav-link">Outils</a><div class="nav-menu"><a href="metronome.html?inst=guitar" class="nav-link">Métronome</a><a href="accordeur.html?inst=guitar" class="nav-link">Accordeur</a><a href="grilles.html?inst=guitar" class="nav-link">Grilles</a><a href="notes-manche.html?inst=guitar" class="nav-link">Notes du manche</a><a href="oreille.html?inst=guitar" class="nav-link">Oreille</a><a href="/fr/guides/" class="nav-link">Guides</a></div></div>
@@ -1504,8 +1504,8 @@ function updateI18n(){
   if(typeof currentLang!=='function') return;
   const lang=currentLang();
   const NAV={
-    fr:{'manche-guitare.html':'Manche','gammes-guitare.html':'Gammes','arpeges-guitare.html':'Arpèges','intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse','tonalites-guitare.html':'Tonalités','accords-guitare.html':'Accords'},
-    en:{'manche-guitare.html':'Fretboard','gammes-guitare.html':'Scales','arpeges-guitare.html':'Arpeggios','intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse','tonalites-guitare.html':'Key Index','accords-guitare.html':'Chords'},
+    fr:{'manche-guitare.html':'Manche','gammes-guitare.html':'Gammes','arpeges-guitare.html':'Arpèges','intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Décodeur','tonalites-guitare.html':'Tonalités','accords-guitare.html':'Accords'},
+    en:{'manche-guitare.html':'Fretboard','gammes-guitare.html':'Scales','arpeges-guitare.html':'Arpeggios','intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Decoder','tonalites-guitare.html':'Key Index','accords-guitare.html':'Chords'},
   };
   const nm=NAV[lang]||NAV.fr;
   document.querySelectorAll('.nav-link').forEach(a=>{const h=a.getAttribute('href');if(nm[h])a.textContent=nm[h];});

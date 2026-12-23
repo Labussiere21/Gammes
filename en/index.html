@@ -179,6 +179,8 @@
     background:rgba(217,168,73,.12); border:1px solid var(--brass-dim); color:var(--brass);
     border-radius:8px; padding:6px 14px;
   }
+  .decode-btn{background:var(--brass);color:#160f08;font-weight:700;font-size:14px;text-decoration:none;padding:9px 18px;border-radius:8px;white-space:nowrap}
+  .decode-btn:hover{filter:brightness(1.1)}
   .pos-detail{font-size:13px; color:var(--muted)}
   .pos-detail b{color:var(--cream)}
 
@@ -436,12 +438,12 @@
       <span class="site-name">ScalaBass</span>
             <nav class="site-nav">
         <a href="/en/"         class="nav-link active">Fretboard</a>
+        <a href="/en/decoder/"       class="nav-link">Decoder</a>
         <a href="gammes.html"        class="nav-link">Scales</a>
         <a href="arpeges-basse.html" class="nav-link">Arpeggios</a>
         <a href="accords-basse.html" class="nav-link">Chords</a>
         <a href="intervalles.html"   class="nav-link">Intervals</a>
         <a href="cadences.html"      class="nav-link">Cadences</a>
-        <a href="analyse.html"       class="nav-link">Analyse</a>
         <a href="quintes.html"       class="nav-link">Key Index</a>
       
         <div class="nav-drop"><a href="/en/metronome/" class="nav-link">Tools</a><div class="nav-menu"><a href="/en/metronome/" class="nav-link">Metronome</a><a href="/en/tuner/" class="nav-link">Tuner</a><a href="/en/chord-charts/" class="nav-link">Chord charts</a><a href="/en/fretboard-trainer/" class="nav-link">Fretboard trainer</a><a href="/en/ear-training/" class="nav-link">Ear training</a><a href="/en/guides/" class="nav-link">Guides</a></div></div>
@@ -854,8 +856,8 @@ function updateI18n(){
   if(typeof currentLang!=='function') return;
   const lang=currentLang();
   const NAV={
-    fr:{'gammes.html':'Gammes','arpeges-basse.html':'Arpèges','intervalles.html':'Intervalles','index.html':'Manche','cadences.html':'Cadences','analyse.html':'Analyse','quintes.html':'Tonalités'},
-    en:{'gammes.html':'Scales','arpeges-basse.html':'Arpeggios','intervalles.html':'Intervals','index.html':'Fretboard','cadences.html':'Cadences','analyse.html':'Analyse','quintes.html':'Key Index'},
+    fr:{'gammes.html':'Gammes','arpeges-basse.html':'Arpèges','intervalles.html':'Intervalles','index.html':'Manche','cadences.html':'Cadences','analyse.html':'Décodeur','quintes.html':'Tonalités'},
+    en:{'gammes.html':'Scales','arpeges-basse.html':'Arpeggios','intervalles.html':'Intervals','index.html':'Fretboard','cadences.html':'Cadences','analyse.html':'Decoder','quintes.html':'Key Index'},
   };
   const nm=NAV[lang]||NAV.fr;
   document.querySelectorAll('.nav-link').forEach(a=>{const h=a.getAttribute('href');if(nm[h])a.textContent=nm[h];});
@@ -868,6 +870,17 @@ function updateI18n(){
 
 // 1ère, 2ème… / 1st, 2nd…
 function octLabel(n){return currentLang()==='en'?n+(['th','st','nd','rd'][n]||'th')+' oct.':n+(n===1?'ère':'ème')+' oct.';}
+
+/* Dès 2 notes : passerelle vers le Décodeur, notes déjà posées (fondamentale en premier) */
+function decodeLink(){
+  const inf=document.getElementById('positions-info'); if(state.selectedNotes.size<2) return;
+  const en=currentLang()==='en', RAW=['c','db','d','eb','e','f','gb','g','ab','a','bb','b'], root=getCurrentRoot();
+  const pcs=[root,...[...state.selectedNotes.keys()].filter(p=>p!==root)];
+  const a=document.createElement('a'); a.className='decode-btn';
+  a.href=(en?'/en/decoder/':'analyse.html')+'?notes='+pcs.map(p=>RAW[p]).join(',');
+  a.textContent=en?'Decode these notes →':'Décoder ces notes →';
+  inf.appendChild(a);
+}
 
 function render(){
 
@@ -934,6 +947,7 @@ function render(){
   }
 
   // Manche
+  decodeLink();
   renderFretboard(strings, frets);
 
   // Tableau des positions

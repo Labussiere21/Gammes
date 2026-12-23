@@ -12,12 +12,14 @@
     var en = lang() === 'en';
     document.querySelectorAll('.sb-fr-only').forEach(function (el) { el.style.display = en ? 'none' : ''; });
     document.querySelectorAll('.sb-en-only').forEach(function (el) { el.style.display = en ? '' : 'none'; });
-    // Accueil : / en français, /en/ en anglais
-    document.querySelectorAll('.site-nav > a, .inst-bar .bass-btn').forEach(function (a) {
-      var h = a.getAttribute('href');
-      if (h !== 'index.html' && h !== '/' && h !== '/en/') return;
-      a.setAttribute('href', en ? '/en/' : 'index.html');
-      if (a.classList.contains('nav-link')) a.textContent = en ? 'Fretboard' : 'Manche';
+    // Pages qui ont une URL par langue
+    [['index.html', '/en/', 'Manche', 'Fretboard'], ['analyse.html', '/en/decoder/', 'Décodeur', 'Decoder']].forEach(function (p) {
+      document.querySelectorAll('.site-nav > a, .inst-bar .bass-btn').forEach(function (a) {
+        var h = a.getAttribute('href');
+        if (h !== p[0] && h !== p[1]) return;
+        a.setAttribute('href', en ? p[1] : p[0]);
+        if (a.classList.contains('nav-link')) a.textContent = en ? p[3] : p[2];
+      });
     });
     document.querySelectorAll('.nav-drop a').forEach(function (a) {
       PAIRS.forEach(function (p) { if (a.textContent === p[en ? 0 : 1]) a.textContent = p[en ? 1 : 0]; });
@@ -50,9 +52,9 @@
     }
     if (e.target.closest && e.target.closest('#lang-seg')) {
       setTimeout(translate, 0);
-      // L'accueil a une URL par langue : le bouton FR/EN change de page
-      var b = e.target.closest('button[data-lang]'), home = document.documentElement.getAttribute('data-home');
-      if (b && home && b.dataset.lang !== home) location.href = b.dataset.lang === 'en' ? '/en/' : '/';
+      // Accueil et Décodeur : une URL par langue, le bouton FR/EN change de page
+      var b = e.target.closest('button[data-lang]'), d = document.documentElement.dataset;
+      if (b && d.home && b.dataset.lang !== d.home) location.href = (d.alt || (d.home === 'fr' ? '/en/' : '/')) + location.search;
     }
   });
   window.addEventListener('resize', function () { document.querySelectorAll('.nav-drop.open').forEach(place); });

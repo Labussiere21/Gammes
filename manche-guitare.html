@@ -102,6 +102,8 @@
   .dl-deg{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10px;color:var(--muted-2);white-space:nowrap}
   .positions-info{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .pos-chip{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;background:rgba(191,24,40,.12);border:1px solid var(--brass-dim);color:var(--brass);border-radius:8px;padding:6px 14px}
+  .decode-btn{background:var(--brass);color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:9px 18px;border-radius:8px;white-space:nowrap}
+  .decode-btn:hover{filter:brightness(1.1)}
   .pos-detail{font-size:13px;color:var(--muted)}
   .pos-detail b{color:var(--cream)}
 
@@ -260,12 +262,12 @@
       <span class="site-name">ScalaSix</span>
       <nav class="site-nav">
         <a href="manche-guitare.html"  class="nav-link active">Manche</a>
+        <a href="analyse-guitare.html" class="nav-link">Décodeur</a>
         <a href="gammes-guitare.html"  class="nav-link">Gammes</a>
         <a href="arpeges-guitare.html" class="nav-link">Arpèges</a>
         <a href="accords-guitare.html" class="nav-link">Accords</a>
         <a href="intervalles-guitare.html" class="nav-link">Intervalles</a>
         <a href="cadences-guitare.html" class="nav-link">Cadences</a>
-        <a href="analyse-guitare.html" class="nav-link">Analyse</a>
         <a href="tonalites-guitare.html" class="nav-link">Tonalités</a>
       
         <div class="nav-drop"><a href="metronome.html?inst=guitar" class="nav-link">Outils</a><div class="nav-menu"><a href="metronome.html?inst=guitar" class="nav-link">Métronome</a><a href="accordeur.html?inst=guitar" class="nav-link">Accordeur</a><a href="grilles.html?inst=guitar" class="nav-link">Grilles</a><a href="notes-manche.html?inst=guitar" class="nav-link">Notes du manche</a><a href="oreille.html?inst=guitar" class="nav-link">Oreille</a><a href="/fr/guides/" class="nav-link">Guides</a></div></div>
@@ -404,8 +406,8 @@ function t(k){return(_TR[currentLang()]||_TR.fr)[k]||k;}
 function updateI18n(){
   const lang=currentLang();
   const NAV={
-    fr:{'manche-guitare.html':'Manche','gammes-guitare.html':'Gammes','arpeges-guitare.html':'Arpèges','accords-guitare.html':'Accords','intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse'},
-    en:{'manche-guitare.html':'Fretboard','gammes-guitare.html':'Scales','arpeges-guitare.html':'Arpeggios','accords-guitare.html':'Chords','intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse'},
+    fr:{'manche-guitare.html':'Manche','gammes-guitare.html':'Gammes','arpeges-guitare.html':'Arpèges','accords-guitare.html':'Accords','intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Décodeur'},
+    en:{'manche-guitare.html':'Fretboard','gammes-guitare.html':'Scales','arpeges-guitare.html':'Arpeggios','accords-guitare.html':'Chords','intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Decoder'},
   };
   const nm=NAV[lang]||NAV.fr;
   document.querySelectorAll('.nav-link').forEach(a=>{const h=a.getAttribute('href');if(nm[h])a.textContent=nm[h];});
@@ -519,6 +521,17 @@ function buildNoteGrid(containerId){
 // 1ère, 2ème… / 1st, 2nd…
 function octLabel(n){return currentLang()==='en'?n+(['th','st','nd','rd'][n]||'th')+' oct.':n+(n===1?'ère':'ème')+' oct.';}
 
+/* Dès 2 notes : passerelle vers le Décodeur, notes déjà posées (fondamentale en premier) */
+function decodeLink(){
+  const inf=document.getElementById('positions-info'); if(state.selectedNotes.size<2) return;
+  const en=currentLang()==='en', RAW=['c','db','d','eb','e','f','gb','g','ab','a','bb','b'], root=getCurrentRoot();
+  const pcs=[root,...[...state.selectedNotes.keys()].filter(p=>p!==root)];
+  const a=document.createElement('a'); a.className='decode-btn';
+  a.href='analyse-guitare.html'+'?notes='+pcs.map(p=>RAW[p]).join(',');
+  a.textContent=en?'Decode these notes →':'Décoder ces notes →';
+  inf.appendChild(a);
+}
+
 function render(){
   updateI18n();
   buildPiano();
@@ -557,6 +570,7 @@ function render(){
       <button onclick="state.selectedNotes.clear();render();" style="background:#100506;border:1px solid var(--line);color:var(--muted);font-family:'Barlow',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;padding:5px 12px;border-radius:7px;cursor:pointer;margin-left:6px">${t('lbl_effacer')}</button>`;
   }
 
+  decodeLink();
   renderFretboard(strings,frets);
 
   const tb=document.getElementById('pos-tbody');tb.innerHTML='';

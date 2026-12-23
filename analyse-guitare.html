@@ -16,10 +16,9 @@
 <link rel="icon" type="image/png" href="img/logoonglet.png">
 <link rel="apple-touch-icon" href="img/logoonglet.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analyseur de notes et accords pour guitare | ScalaSix</title>
+<title>Trouver l’accord et la gamme à partir des notes (guitare) | ScalaSix</title>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Clique des notes sur le manche ou le piano et découvre l'accord, la gamme et les cadences correspondantes pour guitare. Partage ton analyse par URL.">
-<meta name="keywords" content="analyseur accords guitare, trouver accord notes guitare, identifier gamme guitare, analyse harmonique guitare, reconnaissance accord">
+<meta name="description" content="Entre des notes sur le manche de guitare ou le clavier : le Décodeur trouve l’accord, l’arpège, la gamme et les cadences qui vont avec. Gratuit, partage par lien.">
 <link rel="canonical" href="https://scalabass.com/analyse-guitare.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,6 +95,11 @@
   @keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
   .note-pill .rm{font-size:11px; opacity:.6}
   .note-pill:hover .rm{opacity:1}
+  .examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+  .examples .ctl-label{margin:0 4px 0 0}
+  .examples button{background:#100b07;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .examples button:hover,.examples button:focus-visible{border-color:var(--brass)}
+  .examples[hidden]{display:none}
   .empty-hint{color:var(--muted-2); font-size:13px; font-style:italic}
 
   .action-bar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
@@ -332,8 +336,8 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Analyseur de notes et accords pour guitare | ScalaSix">
-<meta property="og:description" content="Clique des notes sur le manche ou le piano et découvre l'accord, la gamme et les cadences correspondantes pour guitare. Partage ton analyse par URL.">
+<meta property="og:title" content="Trouver l’accord et la gamme à partir des notes (guitare) | ScalaSix">
+<meta property="og:description" content="Entre des notes sur le manche de guitare ou le clavier : le Décodeur trouve l’accord, l’arpège, la gamme et les cadences qui vont avec. Gratuit, partage par lien.">
 <meta property="og:url" content="https://scalabass.com/analyse-guitare.html">
 <meta property="og:image" content="https://scalabass.com/og-image.png">
 <meta property="og:site_name" content="ScalaSix">
@@ -342,8 +346,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "ScalaSix — Analyseur Guitare",
-  "description": "Clique des notes sur le manche ou le piano et découvre l'accord, la gamme et les cadences correspondantes pour guitare. Partage ton analyse par URL.",
+  "name": "ScalaSix — Le Décodeur",
+  "description": "Entre des notes sur le manche de guitare ou le clavier : le Décodeur trouve l’accord, l’arpège, la gamme et les cadences qui vont avec. Gratuit, partage par lien.",
   "url": "https://scalabass.com/analyse-guitare.html",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web",
@@ -372,12 +376,12 @@
     <span class="site-name">ScalaSix</span>
     <nav class="site-nav">
       <a href="manche-guitare.html"    class="nav-link">Manche</a>
+      <a href="analyse-guitare.html"    class="nav-link active">Décodeur</a>
       <a href="gammes-guitare.html"    class="nav-link">Gammes</a>
       <a href="arpeges-guitare.html"   class="nav-link">Arpèges</a>
       <a href="accords-guitare.html"   class="nav-link">Accords</a>
       <a href="intervalles-guitare.html" class="nav-link">Intervalles</a>
       <a href="cadences-guitare.html"   class="nav-link">Cadences</a>
-      <a href="analyse-guitare.html"    class="nav-link active">Analyse</a>
       <a href="tonalites-guitare.html"  class="nav-link">Tonalités</a>
     
       <div class="nav-drop"><a href="metronome.html?inst=guitar" class="nav-link">Outils</a><div class="nav-menu"><a href="metronome.html?inst=guitar" class="nav-link">Métronome</a><a href="accordeur.html?inst=guitar" class="nav-link">Accordeur</a><a href="grilles.html?inst=guitar" class="nav-link">Grilles</a><a href="notes-manche.html?inst=guitar" class="nav-link">Notes du manche</a><a href="oreille.html?inst=guitar" class="nav-link">Oreille</a><a href="/fr/guides/" class="nav-link">Guides</a></div></div>
@@ -399,8 +403,8 @@
       </div>
     </div>
   </div>
-  <h1>Ana<em>lyse</em></h1>
-  <p class="lede" data-i18n="lbl_ana_lede">Entre n'importe quelles notes sur le piano ou le manche — détecte instantanément les <strong style="color:var(--brass)">accords</strong>, <strong style="color:var(--brass)">gammes</strong> et <strong style="color:var(--brass)">cadences</strong> correspondants. Construis tes voicings note par note.</p>
+  <h1>Le <em>Décodeur</em></h1>
+  <p class="lede" data-i18n="lbl_ana_lede">Entre tes notes sur le clavier ou le manche : il trouve les accords, les arpèges, les gammes et les cadences qui vont avec.</p>
 </header>
 
 <!-- Zone de saisie -->
@@ -420,6 +424,14 @@
         <button class="btn btn-add" id="ci-add" data-i18n="lbl_add_btn">+ Ajouter ses notes</button>
       </div>
     </div>
+  </div>
+
+  <div class="examples" id="examples">
+    <span class="ctl-label" data-i18n="lbl_try">Essaie avec</span>
+    <button type="button" data-notes="C,E,G,Bb">C E G B♭</button>
+    <button type="button" data-notes="A,C,E,G">A C E G</button>
+    <button type="button" data-notes="E,G,A,Bb,B,D">E G A B♭ B D</button>
+    <button type="button" data-notes="B,D,F,Ab">B D F A♭</button>
   </div>
 
   <!-- Grille de notes (mobile) -->
@@ -485,6 +497,43 @@
   <div id="tab-cadences" class="results-grid" style="display:none"></div>
 </div>
 
+<style>
+  .card.sb-txt{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:32px}
+  .sb-txt{color:var(--muted);font-size:15px;line-height:1.75}
+  .sb-txt h2{font-family:inherit;font-size:20px;letter-spacing:0;text-transform:none;color:var(--cream);margin:0 0 10px;font-weight:600}
+  .sb-txt h3{font-size:16px;color:var(--cream);margin:22px 0 4px;font-weight:600}
+  .sb-txt p{max-width:75ch;margin:0 0 10px}
+  .sb-txt a{color:var(--brass)}
+  .sb-txt strong{color:var(--cream)}
+  .sb-txt .sb-scroll{overflow-x:auto;margin:14px 0}
+  .sb-txt table{border-collapse:collapse;width:100%;font-size:14px}
+  .sb-txt th,.sb-txt td{color:var(--cream);text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap;font-family:inherit}
+  .sb-txt th{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none}
+</style>
+<section class="card sb-txt sb-fr-only">
+<h2>Trouver l’accord et la gamme à partir des notes</h2>
+<p>Entre au moins <strong>deux notes</strong> sur le clavier ou le manche. Le Décodeur les compare aux accords, aux gammes et aux cadences dans les 12 tonalités. Les réponses qui partent de ta fondamentale arrivent en premier.</p>
+<h3>Comment trouver un accord à partir de ses notes ?</h3>
+<p>Pars de la fondamentale, puis compte les demi-tons jusqu’aux autres notes. Do – Mi – Sol donne 4 et 7 demi-tons : c’est un accord majeur. Do – Mi♭ – Sol donne 3 et 7 : c’est un accord mineur. Le Décodeur fait ce calcul pour chaque fondamentale possible.</p>
+<h3>Pourquoi y a-t-il plusieurs réponses ?</h3>
+<p>Les mêmes notes peuvent porter plusieurs noms. La – Do – Mi – Sol, c’est à la fois Lam7 et Do6. C’est la note de basse et le morceau qui tranchent. Clique sur une des notes sélectionnées pour en faire la fondamentale : les réponses se reclassent.</p>
+<h3>Que veut dire le pourcentage ?</h3>
+<p>C’est la part des notes de l’accord que tu as entrées. À 100 %, elles y sont toutes. « Hors accord » compte les notes que tu as ajoutées et qui n’en font pas partie.</p>
+<h3>Comment décoder une ligne de basse ?</h3>
+<p>Entre les notes jouées sur les temps forts, choisis la note de repos comme fondamentale, puis ouvre l’onglet Gammes. Les gammes en tête de liste sont celles qui contiennent tes notes : tu peux y piocher pour varier la ligne.</p>
+</section>
+<section class="card sb-txt sb-en-only" lang="en" style="display:none">
+<h2>Find the chord and the scale from the notes</h2>
+<p>Enter at least <strong>two notes</strong> on the keyboard or the fretboard. The Decoder compares them with chords, scales and cadences in all 12 keys. Answers built on your root come first.</p>
+<h3>How do I find a chord from its notes?</h3>
+<p>Start from the root and count the semitones up to the other notes. C – E – G gives 4 and 7 semitones: a major chord. C – E♭ – G gives 3 and 7: a minor chord. The Decoder does this for every possible root.</p>
+<h3>Why are there several answers?</h3>
+<p>The same notes can have several names. A – C – E – G is both Am7 and C6. The bass note and the song decide. Click one of the selected notes to make it the root: the answers are ranked again.</p>
+<h3>What does the percentage mean?</h3>
+<p>It is the share of the chord’s notes that you entered. At 100%, they are all there. Notes outside the chord are counted separately.</p>
+<h3>How do I decode a bass line?</h3>
+<p>Enter the notes played on the strong beats, pick the note where the line rests as the root, then open the Scales tab. The scales at the top of the list contain your notes, so you can use them to vary the line.</p>
+</section>
 </div><!-- /wrap -->
 
 <script>
@@ -516,7 +565,7 @@ function prettyNote(noteEN){
 
 const _TR={
   fr:{
-    lbl_ana_lede:'Entre n\'importe quelles notes sur le piano ou le manche — détecte instantanément les accords, gammes et cadences correspondants. Construis tes voicings note par note.',
+    lbl_ana_lede:'Entre tes notes sur le clavier ou le manche : il trouve les accords, les arpèges, les gammes et les cadences qui vont avec.',lbl_try:'Essaie avec',
     lbl_notes_sel:'Notes sélectionnées',lbl_alteration:'Altération',lbl_clavier:'Clavier',lbl_manche_label:'Manche',
     lbl_clear_all:'✕ Effacer tout',lbl_share_analysis:'🔗 Partager l\'analyse',
     lbl_no_chord:'Aucun accord reconnu',lbl_no_scale:'Aucune gamme reconnue',
@@ -530,10 +579,10 @@ const _TR={
     lbl_grp2:'Modes dérivés & jazz',lbl_grp3:'Gammes exotiques',
     lbl_link_copied:'✓ Lien copié !',
     lbl_droitier:'🤜 Droitier',lbl_gaucher:'Gaucher 🤛',lbl_note_btn:'Notes',lbl_degre_btn:'Degrés',
-    doc_title:'Analyse musicale guitare — ScalaSix',
+    doc_title:'Trouver l’accord et la gamme à partir des notes (guitare) | ScalaSix',
   },
   en:{
-    lbl_ana_lede:'Enter any notes on the piano or fretboard — instantly detects matching chords, scales and cadences. Build your voicings note by note.',
+    lbl_ana_lede:'Enter your notes on the keyboard or the fretboard: it finds the chords, arpeggios, scales and cadences that go with them.',lbl_try:'Try with',
     lbl_notes_sel:'Selected notes',lbl_alteration:'Accidental',lbl_clavier:'Keyboard',lbl_manche_label:'Fretboard',
     lbl_clear_all:'✕ Clear all',lbl_share_analysis:'🔗 Share analysis',
     lbl_no_chord:'No chord recognized',lbl_no_scale:'No scale recognized',
@@ -547,7 +596,7 @@ const _TR={
     lbl_grp2:'Derived modes & jazz',lbl_grp3:'Exotic scales',
     lbl_link_copied:'✓ Link copied!',
     lbl_droitier:'🤜 Right-handed',lbl_gaucher:'Left-handed 🤛',lbl_note_btn:'Notes',lbl_degre_btn:'Degrees',
-    doc_title:'Guitar Music Analysis — ScalaSix',
+    doc_title:'Chord & Scale Decoder: Find the Chord from Its Notes (Guitar)',
   },
 };
 function t(key){return (_TR[currentLang()]||_TR.fr)[key]||(_TR.fr[key]||key);}
@@ -1280,6 +1329,19 @@ function shareAnalysis(){
   }).catch(()=>{ prompt(t('lbl_link_copied'), url); });
 }
 
+/* Exemples cliquables, visibles tant qu'aucune note n'est choisie */
+const EX_PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function renderExamples(){
+  const box=document.getElementById('examples'); box.hidden=getPcsForAnalysis().size>0;
+  box.querySelectorAll('button').forEach(b=>{b.textContent=b.dataset.notes.split(',').map(prettyNote).join(' ');});
+}
+document.getElementById('examples').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  state.selectedPcs.clear(); state.selectedPositions.clear(); state.rootPc=null;
+  b.dataset.notes.split(',').forEach(n=>state.selectedPcs.set((EX_PC[n[0]]+(n[1]==='b'?11:0))%12,true));
+  render();
+});
+
 function readUrlParams(){
   const p=new URLSearchParams(location.search);
   const notesStr=p.get('notes');
@@ -1344,24 +1406,26 @@ function updateI18n(){
     fr:{
       'manche-guitare.html':'Manche','gammes-guitare.html':'Gammes',
       'arpeges-guitare.html':'Arpèges','accords-guitare.html':'Accords',
-      'intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse','tonalites-guitare.html':'Tonalités'
+      'intervalles-guitare.html':'Intervalles','cadences-guitare.html':'Cadences','analyse-guitare.html':'Décodeur','tonalites-guitare.html':'Tonalités'
     },
     en:{
       'manche-guitare.html':'Fretboard','gammes-guitare.html':'Scales',
       'arpeges-guitare.html':'Arpeggios','accords-guitare.html':'Chords',
-      'intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Analyse','tonalites-guitare.html':'Key Index'
+      'intervalles-guitare.html':'Intervals','cadences-guitare.html':'Cadences','analyse-guitare.html':'Decoder','tonalites-guitare.html':'Key Index'
     },
   };
   const nm=NAV[lang]||NAV.fr;
   document.querySelectorAll('.nav-link').forEach(a=>{const h=a.getAttribute('href');if(nm[h])a.textContent=nm[h];});
   if(typeof t==='function') document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(v&&v!==el.dataset.i18n)el.innerHTML=v;});
   /* Le titre SEO de la page reste en place en français ; il n'est remplacé qu'en anglais. */ (function(){window.__sbT=window.__sbT||document.title;var en=false;try{en=localStorage.getItem('sblang')==='en';}catch(e){}document.title=(en&&typeof t==='function')?t('doc_title'):window.__sbT;})();
+  const h1=document.querySelector('h1'); if(h1) h1.innerHTML=lang==='en'?'The <em>Decoder</em>':'Le <em>Décodeur</em>';
 }
 
 function render(){
   buildPiano();
   updateI18n();
   renderSelectedNotes();
+  renderExamples();
   syncPiano();
   syncMobileNoteGrid();
   renderFretboard();

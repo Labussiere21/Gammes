@@ -529,7 +529,7 @@ def main():
         {"url": f"{BASE_URL}/arpeges-basse.html", "label": "Arpèges"},
         {"url": f"{BASE_URL}/intervalles.html",   "label": "Intervalles"},
         {"url": f"{BASE_URL}/cadences.html",      "label": "Cadences"},
-        {"url": f"{BASE_URL}/analyse.html",       "label": "Analyse"},
+        {"url": f"{BASE_URL}/analyse.html",       "label": "Décodeur"},
         {"url": f"{BASE_URL}/quintes.html",       "label": "Tonalités"},
     ]
     nav_bass_en = [
@@ -538,7 +538,7 @@ def main():
         {"url": f"{BASE_URL}/arpeges-basse.html", "label": "Arpeggios"},
         {"url": f"{BASE_URL}/intervalles.html",   "label": "Intervals"},
         {"url": f"{BASE_URL}/cadences.html",      "label": "Cadences"},
-        {"url": f"{BASE_URL}/analyse.html",       "label": "Analyse"},
+        {"url": f"{BASE_URL}/analyse.html",       "label": "Decoder"},
         {"url": f"{BASE_URL}/quintes.html",       "label": "Keys"},
     ]
 

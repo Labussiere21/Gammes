@@ -12,19 +12,19 @@
 
   const NAV = {
     bass: [
-      ['index.html', 'Manche'], ['gammes.html', 'Gammes'], ['arpeges-basse.html', 'Arpèges'],
+      ['index.html', 'Manche'], ['analyse.html', 'Décodeur'], ['gammes.html', 'Gammes'], ['arpeges-basse.html', 'Arpèges'],
       ['accords-basse.html', 'Accords'], ['intervalles.html', 'Intervalles'], ['cadences.html', 'Cadences'],
-      ['analyse.html', 'Analyse'], ['quintes.html', 'Tonalités'],
+      ['quintes.html', 'Tonalités'],
     ],
     guitar: [
-      ['manche-guitare.html', 'Manche'], ['gammes-guitare.html', 'Gammes'], ['arpeges-guitare.html', 'Arpèges'],
+      ['manche-guitare.html', 'Manche'], ['analyse-guitare.html', 'Décodeur'], ['gammes-guitare.html', 'Gammes'], ['arpeges-guitare.html', 'Arpèges'],
       ['accords-guitare.html', 'Accords'], ['intervalles-guitare.html', 'Intervalles'], ['cadences-guitare.html', 'Cadences'],
-      ['analyse-guitare.html', 'Analyse'], ['tonalites-guitare.html', 'Tonalités'],
+      ['tonalites-guitare.html', 'Tonalités'],
     ],
   };
   const EN = {
     'Manche': 'Fretboard', 'Gammes': 'Scales', 'Arpèges': 'Arpeggios', 'Accords': 'Chords', 'Intervalles': 'Intervals',
-    'Cadences': 'Cadences', 'Analyse': 'Analyse', 'Tonalités': 'Key Index',
+    'Cadences': 'Cadences', 'Décodeur': 'Decoder', 'Tonalités': 'Key Index',
     'Outils': 'Tools', 'Métronome': 'Metronome', 'Accordeur': 'Tuner', 'Grilles': 'Chord charts', 'Notes du manche': 'Fretboard trainer', 'Oreille': 'Ear training',
   };
   const TOOLS = [['metronome.html', 'Métronome', '/en/metronome/', 'metronome'], ['accordeur.html', 'Accordeur', '/en/tuner/', 'accordeur'], ['grilles.html', 'Grilles', '/en/chord-charts/', 'grilles'],
@@ -51,7 +51,7 @@
     const nav = document.getElementById('site-nav'); if (!nav) return;
     nav.innerHTML = '';
     NAV[inst].forEach(([href, label]) => {
-      const a = document.createElement('a'); a.href = (href === 'index.html' && lang() === 'en') ? '/en/' : href; a.className = 'nav-link'; a.textContent = tr(label);
+      const a = document.createElement('a'); a.href = (lang() === 'en' && { 'index.html': '/en/', 'analyse.html': '/en/decoder/' }[href]) || href; a.className = 'nav-link'; a.textContent = tr(label);
       nav.appendChild(a);
     });
     const drop = document.createElement('div'); drop.className = 'nav-drop';
