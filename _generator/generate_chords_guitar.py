@@ -473,6 +473,11 @@ def _gen_page(tpl, chord, group, root, cslug, lang, out_root, pages_list,
     ctx["instrument"] = "guitar"
     ctx.update(sb_common.site_nav(lang, "guitar"))
     ctx.update(sb_common.chord_extras(root, chord, lang, chord_name_full))
+    if chord["id"] == "7alt":
+        import chord_alt, generate as _g
+        _alt = next(s for s in _g.SCALE_DEFS if s["id"] == "altered")
+        ctx["alt_scale_notes"] = _g.build_scale(_rn, _alt["ls"], _alt["iv"])
+        ctx.update(chord_alt.alt_extras(root, chord, lang, ctx))
     _hub = f"{BASE_URL}/{'fr/accords-guitare' if lang == 'fr' else 'en/chords-guitar'}/"
     ctx["breadcrumb_ld"] = sb_common.breadcrumb_ld([
         ("ScalaBass", BASE_URL + "/"),

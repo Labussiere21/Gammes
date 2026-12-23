@@ -89,7 +89,14 @@
     .related-chords .rc-list{display:flex;flex-wrap:wrap;gap:6px}
     .related-chords .rc-list a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:13px;color:var(--muted);font-family:monospace}
     .related-chords .rc-list a:hover{color:var(--text);text-decoration:none}
-{% include '_css_common.jinja2' %}  </style>
+{% if special %}    .answer{font-size:16px;margin:14px 0 6px;max-width:72ch}
+    .roles{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    .alt-tab{width:100%;border-collapse:collapse;font-size:14px}
+    .alt-tab th,.alt-tab td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+    .faq h3{font-size:16px;margin:18px 0 4px}.faq p{max-width:72ch;color:#d0c6b4}
+{% endif %}{% include '_css_common.jinja2' %}
+    .cd-fg{fill:#15100c}.cd-r + .cd-fg{fill:#fff}
+  </style>
 </head>
 <body>
 
@@ -103,6 +110,21 @@
 </div>
 
 <main>
+{%- set diag_html -%}
+  {% if diagrams %}
+  <h2>{{ ui_diag_title }}</h2>
+  <div class="diagrams">
+    {% for d in diagrams %}
+    <figure>{{ d.svg }}
+      <figcaption>{{ d.kind }}<code>{{ d.code }}</code>{% if d.roles %}<span class="roles">{{ d.roles }}</span>{% endif %}
+        <button class="play sm" type="button" data-play="{{ d.midi }}" data-mode="chord">▶ {{ ui_listen }}</button>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <p class="hint">{{ ui_diag_hint }}</p>
+  {% endif %}
+{%- endset %}
   <h1>{{ ui_h1 }}</h1>
   <div class="sub">
     <span class="sub-badge">{{ root.name }}{{ chord.sym }}</span>
@@ -111,6 +133,22 @@
     <span>{{ n_notes }} note{{ 's' if n_notes > 1 else '' }}</span>
     {% if chord.sym %}<span>·</span><span>{{ ui_symbol }} : <strong>{{ chord.sym }}</strong></span>{% endif %}
   </div>
+
+  {%- if special %}
+  <p class="answer">{{ answer }}</p>
+  {{ diag_html }}
+  <h2>{{ ui_choice }}</h2>
+  <div style="overflow-x:auto"><table class="alt-tab">
+    <thead><tr>{% for h in th %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for a, b, c in rows %}<tr><th scope="row">{{ a }}</th><td><strong>{{ b }}</strong></td><td>{{ c }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <h2>{{ ui_faq }}</h2>
+  <div class="faq">{% for q, a in faq %}
+  <h3>{{ q }}</h3>
+  <p>{{ a }}</p>{% endfor %}
+  </div>
+  <div class="see-also" style="margin-top:16px">{% for h, t in links %}<a href="{{ h }}">{{ t }}</a>{% endfor %}</div>
+  {%- endif %}
 
   <h2>{{ ui_notes }}</h2>
   <div class="notes-row">
@@ -141,19 +179,7 @@
     {% endfor %}
   </div>
 
-  {% if diagrams %}
-  <h2>{{ ui_diag_title }}</h2>
-  <div class="diagrams">
-    {% for d in diagrams %}
-    <figure>{{ d.svg }}
-      <figcaption>{{ d.kind }}<code>{{ d.code }}</code>
-        <button class="play sm" type="button" data-play="{{ d.midi }}" data-mode="chord">▶ {{ ui_listen }}</button>
-      </figcaption>
-    </figure>
-    {% endfor %}
-  </div>
-  <p class="hint">{{ ui_diag_hint }}</p>
-  {% endif %}
+  {% if not special %}{{ diag_html }}{% endif %}
 
   <h2>{{ ui_about }}</h2>
   <div class="desc-block">{{ desc }}</div>
