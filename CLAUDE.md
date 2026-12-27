@@ -122,7 +122,9 @@ Règles à respecter :
 
 ## Pages par gamme, accueil anglais, guides (déc. 2026)
 
-- `_generator/scale_types.py` : une page par gamme toutes tonalités confondues (`fr/gammes/hijaz/`, `en/scales/hijaz/`, idem guitare). À relancer **après** `generate.py` et `generate_guitar.py`, qui réécrivent leur partie du sitemap.
+- Liens vers les applis : toujours `gammes.html#root=A%23&scale=…` (fragment `#`, dièse encodé `%23`), jamais `?root=…` : Google explorerait chaque combinaison comme une page. Les applis lisent encore les anciens liens en `?`.
+- Sitemap : `_generator/sitemap_dates.py`, appelé à la fin de chaque générateur, ne change la date `lastmod` d'une page que si son contenu visible change (empreintes dans `sitemap_dates.json`, à versionner).
+- `_generator/scale_types.py` : une page par gamme toutes tonalités confondues (`fr/gammes/hijaz/`, `en/scales/hijaz/`, idem guitare).
 - `_generator/build_home_en.py` : génère `en/index.html` (depuis `index.html` + `_generator/home_en.html`) et `en/decoder/` (depuis `analyse.html` + `_generator/decoder_en.html`). À relancer après toute modification de ces pages.
 - **Le Décodeur** = `analyse.html` / `analyse-guitare.html` (adresses inchangées). `?notes=c,e,g` pré-remplit les notes, la première est la fondamentale. Bouton « Décoder ces notes » sur les pages Manche (`decodeLink`).
 - `_generator/build_guides.py` : à relancer après `generate.py`. Mettre à jour le champ `date` d'un guide quand son contenu change vraiment. `GUIDES_EN_ONLY` : guides sans version française.

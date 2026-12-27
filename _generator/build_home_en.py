@@ -82,3 +82,4 @@ def build(c):
 
 for c in PAGES:
     build(c)
+import sitemap_dates; sitemap_dates.refresh()

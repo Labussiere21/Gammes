@@ -815,13 +815,13 @@ const SCALE_NAMES_EN={
 };
 function scaleName(s){ return (currentLang()==='en'?(SCALE_NAMES_EN[s]||SCALE_NAMES[s]||s):(SCALE_NAMES[s]||s)); }
 const SCALE_LINKS={
-  major:'gammes.html?scale=major',minor:'gammes.html?scale=minor',
-  harmonic:'gammes.html?scale=harmonic',melodic:'gammes.html?scale=melodic',
-  dorian:'gammes.html?scale=dorian',phrygian:'gammes.html?scale=phrygian',
-  lydian:'gammes.html?scale=lydian',mixolydian:'gammes.html?scale=mixolydian',
-  penta_min:'gammes.html?scale=penta_min',penta_maj:'gammes.html?scale=penta_maj',
-  blues_min:'gammes.html?scale=blues_min',blues_maj:'gammes.html?scale=blues_maj',
-  dim:'gammes.html?scale=dim',
+  major:'gammes.html#scale=major',minor:'gammes.html#scale=minor',
+  harmonic:'gammes.html#scale=harmonic',melodic:'gammes.html#scale=melodic',
+  dorian:'gammes.html#scale=dorian',phrygian:'gammes.html#scale=phrygian',
+  lydian:'gammes.html#scale=lydian',mixolydian:'gammes.html#scale=mixolydian',
+  penta_min:'gammes.html#scale=penta_min',penta_maj:'gammes.html#scale=penta_maj',
+  blues_min:'gammes.html#scale=blues_min',blues_maj:'gammes.html#scale=blues_maj',
+  dim:'gammes.html#scale=dim',
 };
 
 /* ===================== 192 CADENCES ===================== */
@@ -1332,7 +1332,7 @@ function renderResult(){
     const rootNote=spellNote(state.rootPc,state.accPref);
     const rn=rootNote[0].toUpperCase()+rootNote.slice(1);
     scalesEl.innerHTML=`<span style="color:var(--muted-2);font-family:'Barlow',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:.14em;text-transform:uppercase">${t('lbl_gammes_imp_label')} </span>`
-      +cad.scales.map(s=>`<a href="${(SCALE_LINKS[s]||'gammes.html')}&root=${FLAT_SPELL[state.rootPc].toLowerCase()}" style="font-family:\'Barlow\',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:700;color:var(--brass);text-decoration:none;background:rgba(217,168,73,.1);border:1px solid rgba(217,168,73,.3);padding:3px 9px;border-radius:6px;white-space:nowrap">${rn} ${scaleName(s)}</a>`).join('');
+      +cad.scales.map(s=>`<a href="${(SCALE_LINKS[s]||'gammes.html#')}&root=${FLAT_SPELL[state.rootPc].toLowerCase()}" style="font-family:\'Barlow\',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:700;color:var(--brass);text-decoration:none;background:rgba(217,168,73,.1);border:1px solid rgba(217,168,73,.3);padding:3px 9px;border-radius:6px;white-space:nowrap">${rn} ${scaleName(s)}</a>`).join('');
   }
   // Grille d'accords
   renderChart(cad);

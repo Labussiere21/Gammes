@@ -623,3 +623,4 @@ def update_sitemap(pages_fr, pages_en):
 
 if __name__ == "__main__":
     main()
+    import sitemap_dates; sitemap_dates.refresh()

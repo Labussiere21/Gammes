@@ -151,3 +151,4 @@ sm = "\n".join(l for l in sm.split("\n") if "/fr/guides/" not in l and "/en/guid
 sm = sm.replace("</urlset>", "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>")
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
 print(len(urls), "pages guides")
+import sitemap_dates; sitemap_dates.refresh()

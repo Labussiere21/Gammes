@@ -2332,7 +2332,7 @@ function buildTuningButtons(){
 }
 
 /* ============================================================
-   ROUTING PAR URL  (?root=la&scale=penta_min)
+   ROUTING PAR URL  (#root=la&scale=penta_min, ou ? pour les anciens liens)
    ============================================================ */
 const NOTE_TO_PC = {
   // Notation française (solfège)
@@ -2404,7 +2404,8 @@ const SCALE_LABELS_FR = {
 
 // Lecture des paramètres URL au chargement
 function readUrlParams(){
-  const p = new URLSearchParams(window.location.search);
+  // ?root=… (anciens liens) ou #root=… (liens actuels : Google n'y voit qu'une seule page)
+  const p = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
   const rootStr = p.get('root');
   const scaleStr = p.get('scale');
   if(rootStr){
@@ -2430,7 +2431,7 @@ function updateUrl(){
   const PC_EN_SHARP = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
   const noteName = (accPref==='#' ? PC_EN_SHARP : PC_EN_FLAT)[state.rootPc];
   const params = new URLSearchParams({ root: noteName, scale: state.scaleId });
-  const newUrl = window.location.pathname + '?' + params.toString();
+  const newUrl = window.location.pathname + (window.__sbHadParams ? '?' : '#') + params.toString();
   try{ window.history.replaceState(null, '', newUrl); }catch(e){ /* aperçu intégré (iframe) : URL non modifiable */ }
   updateMeta();
 }
@@ -2524,6 +2525,7 @@ buildTuningButtons();
 
 // Lire l'URL avant le premier render
 readUrlParams();
+window.addEventListener('hashchange',()=>{ readUrlParams(); state.position='all'; render(); });
 buildPiano(); // reconstruire le piano avec le bon accPref
 buildScaleTypes(); // reconstruire avec le bon scaleId
 

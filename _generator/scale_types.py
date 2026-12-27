@@ -122,7 +122,7 @@ def ctx(scale, lang, inst):
         ui_cta_text=("Change de tonique, de nombre de cordes et d'accordage dans l'appli interactive." if fr
                      else "Change the root, number of strings and tuning in the interactive app."),
         ui_cta_btn="Ouvrir dans l'appli →" if fr else "Open in the app →",
-        app_link=f"{BASE}/{'gammes' if bass else 'gammes-guitare'}.html?root={ex}&scale={scale['id']}",
+        app_link=f"{BASE}/{'gammes' if bass else 'gammes-guitare'}.html#root={ex.replace('#', '%23')}&scale={scale['id']}",
         other_href=f"{BASE}/{sb.SECTION[(oi, lang)][0]}/{slug}/",
         other_text=(f"{N} {'à la guitare' if bass else 'à la basse'}" if fr else f"{N} {'on guitar' if bass else 'on bass'}"))
     return sec, slug, url, c
@@ -153,3 +153,4 @@ def main(only=None):
 
 if __name__ == "__main__":
     main(set(sys.argv[1:]))
+    import sitemap_dates; sitemap_dates.refresh()

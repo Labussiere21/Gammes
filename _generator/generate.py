@@ -628,7 +628,7 @@ def main():
             notes_en  = [pretty(n)  for n in notes_raw]
             ivstr     = interval_str(scale["iv"])
             n_notes   = len(scale["iv"])
-            app_link  = f"{APP_URL}?root={root['name']}&scale={scale['id']}"
+            app_link  = f"{APP_URL}#root={root['name'].replace('#', '%23')}&scale={scale['id']}"
 
             page_url_fr = f"{BASE_URL}/fr/gammes/{root['slug']}/{slug_s}/"
             page_url_en = f"{BASE_URL}/en/scales/{root['slug_en']}/{slug_s}/"
@@ -747,7 +747,7 @@ def main():
             notes_en  = [pretty(n)  for n in notes_raw]
             ivstr     = interval_str(scale["iv"])
             n_notes   = len(scale["iv"])
-            app_link  = f"{APP_URL}?root={eroot['name']}&scale={scale['id']}"
+            app_link  = f"{APP_URL}#root={eroot['name'].replace('#', '%23')}&scale={scale['id']}"
 
             page_url_fr      = f"{BASE_URL}/fr/gammes/{eroot['slug']}/{slug_s}/"
             canonical_url_fr = f"{BASE_URL}/fr/gammes/{eroot['canonical_slug']}/{slug_s}/"
@@ -901,7 +901,8 @@ def write_sitemap(pages_fr, pages_en):
     if sitemap_path.exists():
         content = sitemap_path.read_text(encoding="utf-8")
         existing = re.findall(r'<loc>(.*?)</loc>', content)
-    kept = [u for u in existing if "/fr/gammes/" not in u and "/en/scales/" not in u]
+    kept = [u for u in existing if ("/fr/gammes/" not in u and "/en/scales/" not in u)
+            or u.count("/") == 6]  # pages « toutes tonalités » : gérées par scale_types.py
     all_urls = kept + pages_fr + pages_en
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -912,3 +913,4 @@ def write_sitemap(pages_fr, pages_en):
 
 if __name__ == "__main__":
     main()
+    import sitemap_dates; sitemap_dates.refresh()

@@ -1429,13 +1429,15 @@ window.addEventListener('resize',()=>{ const m=isMobileFB(); if(m!==_wasMobileFB
 
 initNotationLang();
 initHandSeg();
-(()=>{
-  const p=new URLSearchParams(location.search);
+function readUrlParams(){
+  const p=new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1));
   const rootStr=p.get('root');
   const arpStr=p.get('arp');
   if(rootStr!==null){const v=parseInt(rootStr);if(!isNaN(v)&&v>=0&&v<12)state.rootPc=v;}
   if(arpStr&&ALL_ARPS.find(a=>a.id===arpStr))state.arpId=arpStr;
-})();
+}
+readUrlParams();
+window.addEventListener('hashchange',()=>{ readUrlParams(); render(); });
 render();
 updateI18n();
 </script>

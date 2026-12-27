@@ -747,7 +747,7 @@ function renderModes(notes){
     const rootRaw = FLAT_RAW[rootPc];
     const card = document.createElement('a');
     card.className='mode-card';
-    card.href=`gammes-guitare.html?root=${rootRaw}&scale=${modeScaleId(i)}`;
+    card.href=`gammes-guitare.html#root=${rootRaw}&scale=${modeScaleId(i)}`;
     card.innerHTML=`
       <div class="mc-deg" style="color:${col}">${mode.symb} — ${t('lbl_degre')} ${mode.deg}</div>
       <div class="mc-name">${rootNote} ${(currentLang()==='en'&&mode.name_en)?mode.name_en:mode.name}</div>
@@ -803,8 +803,8 @@ function renderRelatives(entry, name){
 
   const _maj=t('lbl_word_maj'), _min=t('lbl_word_min');
   const items=[
-    {label:t('lbl_rel_min'),  name:relMinName+' '+_min,   href:`gammes-guitare.html?root=${relMinRaw}&scale=minor`, col:'var(--d6)'},
-    {label:t('lbl_par_min'),  name:parallelName+' '+_min, href:`gammes-guitare.html?root=${parallelRaw}&scale=minor`, col:'var(--d3)'},
+    {label:t('lbl_rel_min'),  name:relMinName+' '+_min,   href:`gammes-guitare.html#root=${relMinRaw}&scale=minor`, col:'var(--d6)'},
+    {label:t('lbl_par_min'),  name:parallelName+' '+_min, href:`gammes-guitare.html#root=${parallelRaw}&scale=minor`, col:'var(--d3)'},
     {label:t('lbl_sdom'),     name:ivName+' '+_maj,       href:`tonalites-guitare.html#${ivRaw}`, col:'var(--d4)'},
     {label:t('lbl_dom'),      name:vName+' '+_maj,        href:`tonalites-guitare.html#${vRaw}`, col:'var(--d5)'},
   ];

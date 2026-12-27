@@ -1247,7 +1247,7 @@ function renderChordCards(chords,userPcs){
     const nameFull=spell(r.root)+' '+_tl+(_inv?' / '+_inv.slash:'');
     const noteChips=r.chordPcs.map(pc=>{const deg=(pc-r.root+12)%12;const col=DEGREE_COLORS[deg];return userSet.has(pc)?`<span class="rc-note in" style="color:${col};border-color:${col}55;background:${col}12">${spell(pc)}</span>`:`<span class="rc-note out">${spell(pc)}</span>`;}).join('');
     const extraNote=r.extra>0?`<span style="font-size:11px;color:var(--muted-2)"> +${r.extra} ${t('lbl_out_chord')}</span>`:'';
-    const link=`<a class="rc-link" href="accords-guitare.html?root=${r.root}&chord=${r.type.id}">${t('lbl_see_acc')}</a>`;
+    const link=`<a class="rc-link" href="accords-guitare.html#root=${r.root}&chord=${r.type.id}">${t('lbl_see_acc')}</a>`;
     const card=document.createElement('div');
     card.className=`result-card ${exactClass(pct)}`;
     card.innerHTML=`
@@ -1277,7 +1277,7 @@ function renderScaleCards(scales,userPcs){
     const nameFull=`${rootNote} ${_sl}${_ss?` (${_ss})`:''}`;
     const noteChips=r.scalePcs.map(pc=>{const deg=(pc-r.root+12)%12;const col=DEGREE_COLORS[deg];return userSet.has(pc)?`<span class="rc-note in" style="color:${col};border-color:${col}55;background:${col}12">${spell(pc)}</span>`:`<span class="rc-note out">${spell(pc)}</span>`;}).join('');
     const rootRaw=FLAT_RAW[r.root].toLowerCase();
-    const link=`<a class="rc-link" href="gammes-guitare.html?root=${rootRaw}&scale=${r.def.id}">${t('lbl_see_fb')}</a>`;
+    const link=`<a class="rc-link" href="gammes-guitare.html#root=${rootRaw}&scale=${r.def.id}">${t('lbl_see_fb')}</a>`;
     const card=document.createElement('div');
     card.className=`result-card ${exactClass(pct)}`;
     card.innerHTML=`

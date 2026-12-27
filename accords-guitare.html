@@ -2703,8 +2703,8 @@ document.getElementById('diag-hand-seg').addEventListener('click',e=>{
 
 
 // Lecture des paramètres URL (depuis analyse-guitare)
-(()=>{
-  const p=new URLSearchParams(location.search);
+function readUrlParams(){
+  const p=new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1));
   const rootStr=p.get('root');
   let chordStr=p.get('chord');
   if(rootStr!==null){const v=parseInt(rootStr);if(!isNaN(v)&&v>=0&&v<12)state.rootPc=v;}
@@ -2713,7 +2713,9 @@ document.getElementById('diag-hand-seg').addEventListener('click',e=>{
     if(ID_MAP[chordStr])chordStr=ID_MAP[chordStr];
     for(const g of CHORD_GROUPS){const c=g.chords.find(x=>x.id===chordStr);if(c){state.chordGroup=g.id;state.chordId=chordStr;break;}}
   }
-})();
+}
+readUrlParams();
+window.addEventListener('hashchange',()=>{ readUrlParams(); state.invBassIv=0; render(); });
 
 // Dropdowns mobiles
 document.getElementById('m-root').addEventListener('change',e=>{ state.rootPc=+e.target.value; render(); });
