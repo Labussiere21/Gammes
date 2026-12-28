@@ -14,13 +14,13 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Arpèges de basse : notes, manche et tablatures | ScalaBass</title>
-  <meta name="description" content="Arpèges de basse électrique : majeur, mineur, 7, maj7, dominante, diminué, augmenté et extensions. Positions sur le manche, intervalles, appli interactive.">
+  <title>Arpèges de basse pour débutant : tablatures et exercices | ScalaBass</title>
+  <meta name="description" content="Arpèges à la basse pour débutant : majeur, mineur et septième en tablature, avec écoute, une grille à jouer et des exercices. Puis 27 types d'arpèges.">
   <link rel="canonical" href="https://scalabass.com/fr/arpeges-basse/">
   <link rel="alternate" hreflang="fr" href="https://scalabass.com/fr/arpeges-basse/">
   <link rel="alternate" hreflang="en" href="https://scalabass.com/en/arpeggios-bass/">
   <meta property="og:title" content="Arpèges de basse">
-  <meta property="og:description" content="Arpèges de basse électrique : majeur, mineur, 7, maj7, dominante, diminué, augmenté et extensions. Positions sur le manche, intervalles, appli interactive.">
+  <meta property="og:description" content="Arpèges à la basse pour débutant : majeur, mineur et septième en tablature, avec écoute, une grille à jouer et des exercices. Puis 27 types d'arpèges.">
   <meta property="og:url" content="https://scalabass.com/fr/arpeges-basse/">
   <meta property="og:image" content="https://scalabass.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,6 +45,15 @@
     .cta{margin-top:40px;padding:20px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
     .cta-btn{background:var(--accent);color:#fff;font-weight:700;padding:10px 20px;border-radius:8px;font-size:14px}
     .cta-btn:hover{text-decoration:none;opacity:.9}
+    .intro{max-width:760px;margin-bottom:36px}
+    .intro .lead{font-size:16px;margin-bottom:12px}
+    .intro p{margin-bottom:10px}
+    .intro h3{font-size:16px;margin:22px 0 8px}
+    .intro .hint{font-size:13px;color:var(--muted);margin-top:8px}
+    .intro ol{padding-left:22px}.intro li{margin-bottom:8px}
+    .intro pre.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.45 Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow-x:auto}
+    .intro .play{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+    .intro .play:hover,.intro .play.on{background:var(--accent);color:#160f08}
   </style>
 </head>
 <body>
@@ -60,15 +69,64 @@
 </nav>
 <main>
   <h1>Arpèges de basse</h1>
-  <p class="sub">27 types d'arpèges × 12 toniques — positions, intervalles, appli interactive</p>
+  <p class="sub">Débuter avec trois formes, puis explorer 27 types d'arpèges dans les 12 toniques</p>
+<section class="intro">
+  <p class="lead">Un arpège, ce sont les notes d’un accord jouées l’une après l’autre. À la basse, commence par trois formes : <strong>majeur (1 – 3 – 5)</strong>, <strong>mineur (1 – ♭3 – 5)</strong> et <strong>septième (1 – 3 – 5 – ♭7)</strong>. Avec elles, tu peux déjà accompagner beaucoup de morceaux.</p>
+  <h2>Trois arpèges pour débuter</h2>
+  <p>Les trois exemples partent du La, case 5 de la corde de Mi. Le 8 est la fondamentale, une octave plus haut.</p>
+  <h3>Arpège majeur : La – Do♯ – Mi</h3>
+  <pre class="tab">G|---------|
+D|-------7-|
+A|---4-7---|
+E|-5-------|</pre>
+  <p class="hint">Degrés : 1 – 3 – 5 – 8. Médius case 5, index case 4, auriculaire case 7.</p>
+  <button class="play" type="button" data-play="33,37,40,45" data-inst="bass">▶ Écouter l’arpège majeur</button>
+  <h3>Arpège mineur : La – Do – Mi</h3>
+  <pre class="tab">G|---------|
+D|-------7-|
+A|-----7---|
+E|-5-8-----|</pre>
+  <p class="hint">Degrés : 1 – ♭3 – 5 – 8. Index case 5, auriculaire case 8, annulaire case 7. Une seule note change : la tierce descend d’une case.</p>
+  <button class="play" type="button" data-play="33,36,40,45" data-inst="bass">▶ Écouter l’arpège mineur</button>
+  <h3>Arpège de septième (La7) : La – Do♯ – Mi – Sol</h3>
+  <pre class="tab">G|-----------|
+D|-------5-7-|
+A|---4-7-----|
+E|-5---------|</pre>
+  <p class="hint">Degrés : 1 – 3 – 5 – ♭7 – 8. C’est l’arpège majeur avec une note en plus, très courant en blues et en funk.</p>
+  <button class="play" type="button" data-play="33,37,40,43,45" data-inst="bass">▶ Écouter l’arpège de La7</button>
+  <p style="margin-top:14px">Ces formes se déplacent telles quelles : pars de la case 3 pour jouer en Sol, de la case 8 pour jouer en Do.</p>
+  <h2>Les utiliser sur une grille</h2>
+  <p>Voici une mesure par accord, une note par temps : Do – Lam – Fa – Sol7. Tout tient entre les cordes à vide et la case 5.</p>
+  <pre class="tab">   Do        Lam       Fa        Sol7
+G|-------5-|-------2-|---------|---------|
+D|---2-5---|-----2---|-------3-|-------3-|
+A|-3-------|-0-3-----|---0-3---|---2-5---|
+E|---------|---------|-1-------|-3-------|</pre>
+  <p class="hint">Chaque mesure commence par la fondamentale de l’accord. Sur Sol7, la dernière note est la septième, Fa.</p>
+  <h2>Comment les travailler</h2>
+  <ol>
+    <li>Joue chaque forme en montant puis en descendant, au <a href="/metronome.html">métronome</a> à 60, une note par temps.</li>
+    <li>Dis le rôle de chaque note : fondamentale, tierce, quinte, septième.</li>
+    <li>Joue la grille ci-dessus en boucle, sans t’arrêter entre les accords.</li>
+    <li>Ne garde ensuite que la fondamentale et la quinte, puis ajoute la tierce quand tu en as envie : tu construis déjà une ligne de basse.</li>
+  </ol>
+  <h2>Questions fréquentes</h2>
+  <h3>Quelle différence entre une gamme et un arpège ?</h3>
+  <p>L’arpège ne garde que les notes de l’accord. La gamme de La majeur a 7 notes ; l’arpège de La majeur en garde 3 : La, Do♯ et Mi.</p>
+  <h3>Faut-il apprendre les gammes ou les arpèges en premier ?</h3>
+  <p>Les deux se complètent. Les arpèges aident à suivre les accords ; les gammes donnent les notes pour les relier. Tu peux commencer par <a href="/fr/gammes/penta-min/">les 5 positions de la pentatonique mineure</a>.</p>
+</section>
+<h2 class="all">Tous les arpèges</h2>
   <h2>Choisir une tonique</h2>
   <div class="note-links"><a href="https://scalabass.com/fr/arpeges-basse/do/maj/">Do</a><a href="https://scalabass.com/fr/arpeges-basse/re-bemol/maj/">Réb</a><a href="https://scalabass.com/fr/arpeges-basse/re/maj/">Ré</a><a href="https://scalabass.com/fr/arpeges-basse/mi-bemol/maj/">Mib</a><a href="https://scalabass.com/fr/arpeges-basse/mi/maj/">Mi</a><a href="https://scalabass.com/fr/arpeges-basse/fa/maj/">Fa</a><a href="https://scalabass.com/fr/arpeges-basse/fa-diese/maj/">Fa#</a><a href="https://scalabass.com/fr/arpeges-basse/sol/maj/">Sol</a><a href="https://scalabass.com/fr/arpeges-basse/la-bemol/maj/">Lab</a><a href="https://scalabass.com/fr/arpeges-basse/la/maj/">La</a><a href="https://scalabass.com/fr/arpeges-basse/si-bemol/maj/">Sib</a><a href="https://scalabass.com/fr/arpeges-basse/si/maj/">Si</a></div>
   <div class="hub-group"><h2>Tierce Majeure</h2><div class="arp-links"><a href="https://scalabass.com/fr/arpeges-basse/do/maj/">Majeur</a><a href="https://scalabass.com/fr/arpeges-basse/do/maj7/">Majeur 7 <small style="opacity:.6">maj7</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/maj9/">Majeur 9 <small style="opacity:.6">maj9</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/maj7sharp11/">Maj7♯11 <small style="opacity:.6">maj7♯11</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/maj13/">Majeur 13 <small style="opacity:.6">maj13</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom7/">Dominant 7 <small style="opacity:.6">7</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom9/">Dominant 9 <small style="opacity:.6">9</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom11/">Dominant 11 <small style="opacity:.6">11</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom13/">Dominant 13 <small style="opacity:.6">13</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/maj6/">Majeur 6 <small style="opacity:.6">6</small></a></div></div><div class="hub-group"><h2>Tierce mineure</h2><div class="arp-links"><a href="https://scalabass.com/fr/arpeges-basse/do/min/">Mineur <small style="opacity:.6">m</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/min7/">Mineur 7 <small style="opacity:.6">m7</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/min9/">Mineur 9 <small style="opacity:.6">m9</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/min11/">Mineur 11 <small style="opacity:.6">m11</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/min13/">Mineur 13 <small style="opacity:.6">m13</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/min6/">Mineur 6 <small style="opacity:.6">m6</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/minmaj7/">Mineur Maj7 <small style="opacity:.6">mMaj7</small></a></div></div><div class="hub-group"><h2>Sans tierce</h2><div class="arp-links"><a href="https://scalabass.com/fr/arpeges-basse/do/p5/">Power 5 <small style="opacity:.6">5</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/sus2/">Sus2 <small style="opacity:.6">sus2</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/sus4/">Sus4 <small style="opacity:.6">sus4</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom7sus4/">7sus4 <small style="opacity:.6">7sus4</small></a></div></div><div class="hub-group"><h2>Quinte augmentée</h2><div class="arp-links"><a href="https://scalabass.com/fr/arpeges-basse/do/aug/">Augmenté <small style="opacity:.6">aug</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/aug7/">7 Augmenté <small style="opacity:.6">7aug</small></a></div></div><div class="hub-group"><h2>Quinte diminuée</h2><div class="arp-links"><a href="https://scalabass.com/fr/arpeges-basse/do/dim/">Diminué <small style="opacity:.6">dim</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/halfdim/">Demi-diminué <small style="opacity:.6">m7♭5</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dim7/">7 Diminué <small style="opacity:.6">dim7</small></a><a href="https://scalabass.com/fr/arpeges-basse/do/dom7b5/">7 ♭5 <small style="opacity:.6">7♭5</small></a></div></div>
   <div class="cta">
-    <p style="color:var(--muted);font-size:14px">Arpèges de basse électrique : majeur, mineur, 7, maj7, dominante, diminué, augmenté et extensions. Positions sur le manche, intervalles, appli interactive.</p>
+    <p style="color:var(--muted);font-size:14px">Arpèges à la basse pour débutant : majeur, mineur et septième en tablature, avec écoute, une grille à jouer et des exercices. Puis 27 types d'arpèges.</p>
     <a class="cta-btn" href="https://scalabass.com/arpeges-basse.html">Lancer ScalaBass →</a>
   </div>
 </main>
 <script src="/consent.js" defer></script>
+<script src="/seo-play.js" defer></script>
 </body>
 </html>

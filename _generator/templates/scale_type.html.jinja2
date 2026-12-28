@@ -92,7 +92,9 @@
     .answer{font-size:16px;color:var(--text);margin-bottom:12px}
     .faq h3{font-size:16px;margin:18px 0 4px;color:var(--text)}
     .faq p{color:#d0c6b4;max-width:72ch}
-    .keys-wrap{overflow-x:auto}
+    .keys-wrap{overflow-x:auto}{% if positions_html %}
+    .positions p{margin:10px 0}.positions h3{font-size:16px;margin:22px 0 8px;color:var(--text)}
+    .keys.pos td{width:auto}{% endif %}
   </style>
 </head>
 <body>
@@ -106,6 +108,9 @@
   <p class="answer">{{ answer }}</p>
   <div class="formula">{% for d in formula %}<b>{{ d }}</b>{% endfor %}</div>
   <p class="hint">{{ ui_formula_hint }}</p>
+  {%- if positions_html %}
+{{ positions_html|safe }}
+  {%- endif %}
 
   <h2>{{ ui_keys_title }}</h2>
   <div class="keys-wrap"><table class="keys">
@@ -121,10 +126,12 @@
   <h2>{{ ui_fb_title }}</h2>
   <div class="fb-wrap">{{ fretboard }}</div>
   <p class="hint">{{ ui_fb_hint }}</p>
+  {%- if not positions_html %}
   <h2>{{ ui_tab_title }}</h2>
   <pre class="tab">{{ tab }}</pre>
   <p class="hint">{{ tab_caption }}</p>
   <button class="play" type="button" data-play="{{ play_midi }}" data-inst="{{ instrument }}">▶ {{ ui_listen }}</button>
+  {%- endif %}
 
   <h2>{{ ui_about }}</h2>
   <div class="desc-block">{{ desc }}</div>

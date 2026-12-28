@@ -384,8 +384,21 @@ def _gen_one(tpl, inst, lang_code, out_root, base_url_path, app_url,
 # ---------------------------------------------------------------------------
 # HUB
 # ---------------------------------------------------------------------------
+INTRO_CSS = """
+    .intro{max-width:760px;margin-bottom:36px}
+    .intro .lead{font-size:16px;margin-bottom:12px}
+    .intro p{margin-bottom:10px}
+    .intro h3{font-size:16px;margin:22px 0 8px}
+    .intro .hint{font-size:13px;color:var(--muted);margin-top:8px}
+    .intro ol{padding-left:22px}.intro li{margin-bottom:8px}
+    .intro pre.tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.45 Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow-x:auto}
+    .intro .play{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+    .intro .play:hover,.intro .play.on{background:var(--accent);color:#160f08}"""
+
+
 def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
-            brand, h1, sub, desc_meta, nav_lnks):
+            brand, h1, sub, desc_meta, nav_lnks, title=None, intro=None):
+    """intro : fichier de _generator/extras/ affiché au-dessus de l'index (contenu pour débutant)."""
     out_root.mkdir(parents=True, exist_ok=True)
     hub_url  = f"{BASE_URL}/{base_url_path}/"
     hub_base = f"{BASE_URL}/{base_url_path}"
@@ -413,6 +426,11 @@ def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
     launch_btn = "Lancer ScalaBass →" if lang_code == 'fr' else "Launch ScalaBass →"
     keys_head  = "Choisir une tonique" if lang_code == 'fr' else "Choose a key"
 
+    title = title or f"{h1}{' : notes, manche et tablatures' if lang_code == 'fr' else ': notes, fretboard and tabs'} | {brand}"
+    intro_html = (Path(__file__).parent / "extras" / intro).read_text(encoding="utf-8") if intro else ""
+    intro_css = INTRO_CSS if intro else ""
+    intro_js = '\n<script src="/seo-play.js" defer></script>' if intro else ""
+
     html = f"""<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
@@ -429,7 +447,7 @@ def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{h1}{" : notes, manche et tablatures" if lang_code == 'fr' else ": notes, fretboard and tabs"} | {brand}</title>
+  <title>{title}</title>
   <meta name="description" content="{desc_meta}">
   <link rel="canonical" href="{hub_url}">
   <link rel="alternate" hreflang="fr" href="{BASE_URL}/{base_url_path.replace("en/", "fr/").replace("arpeggios-bass", "arpeges-basse").replace("arpeggios-guitar", "arpeges-guitare")}/">
@@ -459,7 +477,7 @@ def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
     .note-links a{{background:var(--panel);border:1px solid rgba(200,100,30,.3);border-radius:6px;padding:5px 14px;font-size:13px;color:var(--accent);font-weight:700}}
     .cta{{margin-top:40px;padding:20px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}}
     .cta-btn{{background:var(--accent);color:#fff;font-weight:700;padding:10px 20px;border-radius:8px;font-size:14px}}
-    .cta-btn:hover{{text-decoration:none;opacity:.9}}
+    .cta-btn:hover{{text-decoration:none;opacity:.9}}{intro_css}
   </style>
 </head>
 <body>
@@ -470,7 +488,7 @@ def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
 <main>
   <h1>{h1}</h1>
   <p class="sub">{sub}</p>
-  <h2>{keys_head}</h2>
+{intro_html}  <h2>{keys_head}</h2>
   <div class="note-links">{"".join(note_links)}</div>
   {"".join(rows)}
   <div class="cta">
@@ -478,7 +496,7 @@ def gen_hub(out_root, lang_code, pages_list, base_url_path, app_url, accent,
     <a class="cta-btn" href="{app_url}">{launch_btn}</a>
   </div>
 </main>
-<script src="/consent.js" defer></script>
+<script src="/consent.js" defer></script>{intro_js}
 </body>
 </html>"""
 
@@ -587,9 +605,10 @@ def main():
     print("Hubs basse …")
     gen_hub(out_bass_fr, 'fr', pages_bass_fr, "fr/arpeges-basse", app_bass, accent_bass,
             brand_bass,
-            "Arpèges de basse", "27 types d'arpèges × 12 toniques — positions, intervalles, appli interactive",
-            "Arpèges de basse électrique : majeur, mineur, 7, maj7, dominante, diminué, augmenté et extensions. Positions sur le manche, intervalles, appli interactive.",
-            nav_bass_fr)
+            "Arpèges de basse", "Débuter avec trois formes, puis explorer 27 types d'arpèges dans les 12 toniques",
+            "Arpèges à la basse pour débutant : majeur, mineur et septième en tablature, avec écoute, une grille à jouer et des exercices. Puis 27 types d'arpèges.",
+            nav_bass_fr, title="Arpèges de basse pour débutant : tablatures et exercices | ScalaBass",
+            intro="arpeges-basse-debutant.html")
     gen_hub(out_bass_en, 'en', pages_bass_en, "en/arpeggios-bass", app_bass, accent_bass,
             brand_bass,
             "Bass Arpeggios", "27 arpeggio types × 12 keys — positions, intervals, interactive app",

@@ -128,6 +128,11 @@ for g in GUIDES:
 for sl, m in GUIDES_EN_ONLY.items():
     urls.append(build("en", sl, m, os.path.join(HERE, "guides", "en", sl + ".html"), {}))
 
+# Pages hors /fr/guides/ mises en avant dans l'index français
+MORE_FR = [("/fr/gammes/penta-min/", "Les 5 positions de la pentatonique mineure à la basse",
+            "Les cases de chaque position, cinq tablatures à écouter et un exercice pour les enchaîner."),
+           ("/fr/arpeges-basse/", "Les arpèges à la basse pour débutant",
+            "Trois formes en tablature, une grille simple à accompagner et des exercices.")]
 IDX = {"fr": ("Guides de basse", "Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.",
               "Guides de basse : gammes et théorie pas à pas | ScalaBass",
               "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.",
@@ -140,6 +145,8 @@ alt_idx = {"fr": f"{BASE}/fr/guides/", "en": f"{BASE}/en/guides/"}
 for lang, (h1, lead, title, desc, items) in IDX.items():
     d = L[lang]; idx_url = f"{BASE}/{d['dir']}/"
     li = "".join(f'<a href="{idx_url}{sl}/">{m["h1"]}<small>{m["desc"]}</small></a>' for sl, m in items)
+    if lang == "fr":
+        li += "".join(f'<a href="{BASE}{u}">{t}<small>{x}</small></a>' for u, t, x in MORE_FR)
     body = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n<div class="glist">{li}</div>'
     os.makedirs(d["dir"], exist_ok=True)
     open(f"{d['dir']}/index.html", "w", encoding="utf-8").write(page(lang, idx_url, title, desc, body,

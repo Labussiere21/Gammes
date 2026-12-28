@@ -27,6 +27,32 @@ MODE_WORDS = ("Dorien", "Phrygien", "Lydien", "Mixolydien", "Locrien", "Ionien",
 PROPER = ("Hijaz", "Bayati", "Nahawand", "Rast", "Nikriz", "Saba", "Kurd", "Hirajoshi", "Insen", "Kumoi", "Iwato", "Yo",
           "Bhairav", "Todi", "Kafi", "Kalyan", "Purvi", "Marwa", "Pelog", "Prometheus", "Man Gong", "Rock")
 
+# Position -> cases par corde (Mi, La, Ré, Sol), La mineur pentatonique, basse 4 cordes
+PENTA_MIN = {1: ((5, 8), (5, 7), (5, 7), (5, 7)), 2: ((8, 10), (7, 10), (7, 10), (7, 9)),
+             3: ((10, 12), (10, 12), (10, 12), (9, 12)), 4: ((12, 15), (12, 15), (12, 14), (12, 14)),
+             5: ((15, 17), (15, 17), (14, 17), (14, 17))}
+OPEN = (28, 33, 38, 43)
+
+def penta_min_positions():
+    """Les 5 positions de la pentatonique mineure (page basse FR) : tableau, tablatures et sons calculés."""
+    cordes, rows, tabs = ("Mi", "La", "Ré", "Sol"), "", ""
+    for p, shape in PENTA_MIN.items():
+        midi = [o + f for o, fr in zip(OPEN, shape) for f in fr]
+        assert all(m % 12 in (9, 0, 2, 4, 7) for m in midi) and midi == sorted(midi)
+        roots = ", ".join(f"{c} case {f}" for c, o, fr in zip(cordes, OPEN, shape) for f in fr if (o + f) % 12 == 9)
+        rows += (f'<tr><th scope="row"><a href="#position-{p}">{p}</a></th>'
+                 + "".join(f"<td>{a} - {b}</td>" for a, b in shape) + f"<td>{roots}</td></tr>\n")
+        lines = ["", "", "", ""]
+        for i, fr in enumerate(shape):
+            for f in fr:
+                for j in range(4):
+                    lines[j] += "-" + (str(f) if i == j else "-" * len(str(f)))
+        tab = "\n".join(f"{n}|{lines[j]}-|" for n, j in (("G", 3), ("D", 2), ("A", 1), ("E", 0)))
+        tabs += (f'<h3 id="position-{p}">Position {p}</h3>\n<pre class="tab">{tab}</pre>\n'
+                 f'<button class="play sm" type="button" data-play="{",".join(map(str, midi))}" data-inst="bass">▶ Écouter la position {p}</button>\n')
+    src = (g.REPO_ROOT / "_generator" / "extras" / "penta-min-positions.html").read_text(encoding="utf-8")
+    return src.replace("{{ROWS}}", rows).replace("{{TABS}}", tabs)
+
 def noun(scale, lang):
     """« gamme majeure », « mode dorien », « gamme Hijaz » / « major scale », « Dorian mode »."""
     if lang == "fr":
@@ -125,6 +151,20 @@ def ctx(scale, lang, inst):
         app_link=f"{BASE}/{'gammes' if bass else 'gammes-guitare'}.html#root={ex.replace('#', '%23')}&scale={scale['id']}",
         other_href=f"{BASE}/{sb.SECTION[(oi, lang)][0]}/{slug}/",
         other_text=(f"{N} {'à la guitare' if bass else 'à la basse'}" if fr else f"{N} {'on guitar' if bass else 'on bass'}"))
+    if (scale["id"], inst, lang) == ("penta_min", "bass", "fr"):
+        t = "Gamme pentatonique mineure à la basse : les 5 positions"
+        m = "Les 5 positions de la gamme pentatonique mineure à la basse : cases, tablatures à écouter, fondamentales et exercice. Exemple en La, puis dans les 12 tonalités."
+        c.update(ui_title=t, ui_og_title=t, ui_h1=t, ui_schema_head=t, ui_meta_desc=m, ui_og_desc=m, ui_schema_desc=m,
+            answer="La gamme pentatonique mineure se joue en cinq positions qui couvrent tout le manche. En La, ses notes sont "
+                   "La, Do, Ré, Mi et Sol. Commence par la position 1, cases 5 à 8 : sa première note est la fondamentale, La, sur la corde de Mi.",
+            positions_html=penta_min_positions(),
+            faq=faq + [
+                ("Faut-il connaître les cinq positions pour débuter ?",
+                 "Non. La position 1 suffit pour commencer ; ajoute la 2 quand tu joues la première sans regarder."),
+                ("Quelle différence avec la gamme blues ?",
+                 "La gamme blues mineure ajoute une note, la quinte diminuée : Mi♭ en La, par exemple case 6 de la corde de La."),
+                ("La numérotation des positions est-elle toujours la même ?",
+                 "Non, elle peut varier selon les méthodes. Ici, la position 1 commence sur la fondamentale.")])
     return sec, slug, url, c
 
 def main(only=None):
