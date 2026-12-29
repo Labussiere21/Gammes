@@ -28,3 +28,8 @@
   header .eyebrow{flex-wrap:wrap;height:auto;min-height:44px;row-gap:8px}
   header .eyebrow .site-nav{flex-wrap:wrap;flex-shrink:1}
 }
+/* Petits téléphones : les réglages tiennent sur une ligne */
+@media(max-width:400px){
+  header .header-tools{gap:4px;justify-content:space-between}
+  header .htool-divider{display:none}
+}
