@@ -14,6 +14,10 @@ GUIDES = [
      "title": "La gamme majeure à la basse : formule, doigté, tab et exercices",
      "h1": "La gamme majeure à la basse : le guide complet",
      "desc": "Tout pour jouer la gamme majeure à la basse : formule, doigté sur une octave, tablature à écouter, accords de la gamme, 5 exercices et erreurs à éviter. Gratuit."},
+    {"slug": "gamme-accord-m7-basse", "en": "scales-over-minor-7-chord-bass", "date": "2026-12-29",
+     "title": "Quelle gamme jouer sur un accord m7 à la basse ?",
+     "h1": "Quelle gamme jouer sur un accord m7 à la basse ?",
+     "desc": "Pentatonique mineure, dorien, mineure naturelle ou phrygien : quelle gamme jouer sur un accord m7 à la basse, avec tablatures à écouter et une méthode pour choisir."},
 ]
 GUIDES_EN = {
     "bass-scales-for-beginners": {"date": "2026-12-17", "title": "Bass Scales for Beginners: Which to Learn First (with Tabs & Audio)",
@@ -22,6 +26,9 @@ GUIDES_EN = {
     "major-scale-bass": {"date": "2026-12-17", "title": "The Major Scale on Bass: Formula, Fingering, Tab & Exercises",
         "h1": "The major scale on bass: the complete guide",
         "desc": "Everything to play the major scale on bass: formula, one-octave fingering, tab with audio, the chords of the scale, 5 exercises and common mistakes. Free."},
+    "scales-over-minor-7-chord-bass": {"date": "2026-12-29", "title": "What Scale to Play Over a Minor 7 Chord on Bass",
+        "h1": "What scale to play over a minor 7 chord on bass",
+        "desc": "Minor pentatonic, Dorian, natural minor or Phrygian: which scale fits a minor 7 chord on bass, with tabs you can listen to and a simple way to choose."},
 }
 # Guides publiés dans une seule langue (pas de hreflang)
 GUIDES_EN_ONLY = {
