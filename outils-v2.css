@@ -154,3 +154,5 @@ header .header-tools{order:1;width:auto;flex:0 0 auto}
 header .logo-bar{order:2}header>h1{order:3}header>.lede{order:4}
 @media(max-width:760px){.feelline{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto!important}.feelline .sel{min-width:0!important;width:100%}.tempo{min-width:0}.gm .tab{padding:10px 10px;font-size:16px!important}}
 @media(max-width:400px){header .header-tools{gap:3px}.inst-btn,.htool-seg button{font-size:13px;padding:8px 7px}}
+/* le manche pleine largeur (100vw) compte la barre de défilement : on coupe ce qui dépasse */
+body{overflow-x:clip}
