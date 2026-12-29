@@ -180,7 +180,7 @@
     if (!song.structure.length) return;
     const total = song.structure.reduce((a, it) => a + M.itemMeasures(song, it), 0);
     p.font("bold", 10); p.ink(ACCENT);
-    p.text(`STRUCTURE  -  ${total} mesures`, x0, yTop - 10);
+    p.text(`STRUCTURE  -  ${M.meas(total)}`, x0, yTop - 10);
     let y = yTop - 0.55 * CM, x = x0;
     const bs = boxes(p, song), h = 0.62 * CM;
     bs.forEach((b, i) => {
@@ -201,10 +201,10 @@
   function header(p, song, pw) {
     const y = p.ph - MARGIN;
     p.font("bold", 20); p.ink(INK);
-    p.text(song.title.trim() || "Sans titre", MARGIN, y - 18);
+    p.text(song.title.trim() || M.T("Sans titre"), MARGIN, y - 18);
     const info = [song.artist.trim()];
-    if ((song.key || "").trim()) info.push(`Tonalité : ${song.key.trim()}`);
-    if ((song.tempo || "").trim()) info.push(`Tempo : ${song.tempo.trim()}`);
+    if ((song.key || "").trim()) info.push(M.F("Tonalité : {0}", song.key.trim()));
+    if ((song.tempo || "").trim()) info.push(M.F("Tempo : {0}", song.tempo.trim()));
     p.font("normal", 10); p.ink(GREY);
     p.text(info.filter(Boolean).join("   ·   "), pw - MARGIN, y - 16, "right");
     p.stroke(ACCENT); p.lw(1.5); p.line(MARGIN, y - 26, pw - MARGIN, y - 26);

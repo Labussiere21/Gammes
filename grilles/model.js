@@ -8,6 +8,19 @@
 
   const uid = () => Math.random().toString(16).slice(2, 10);
 
+  // ------------------------------------------------------------- langue
+  // Clé = texte français. grilles.js complète ce dictionnaire avec les textes de l'interface.
+  const EN = {
+    "Intro": "Intro", "Couplet": "Verse", "Pré-refrain": "Pre-chorus", "Refrain": "Chorus", "Pont": "Bridge",
+    "Solo": "Solo", "Interlude": "Interlude", "Break": "Break", "Outro": "Outro", "Coda": "Coda",
+    "{0} mesure": "{0} bar", "{0} mesures": "{0} bars", "Sans titre": "Untitled", "grille": "chart",
+    "paysage": "landscape", "portrait": "portrait", "Tonalité : {0}": "Key: {0}", "Tempo : {0}": "Tempo: {0}"
+  };
+  const lang = () => { try { return localStorage.getItem("sblang") === "en" ? "en" : "fr"; } catch (e) { return "fr"; } };
+  const T = s => (lang() === "en" && EN[s]) || s;
+  const F = (s, ...a) => T(s).replace(/\{(\d)\}/g, (_, i) => a[i]);
+  const meas = n => F(Math.abs(n) > 1 || (n === 0 && lang() === "en") ? "{0} mesures" : "{0} mesure", n);
+
   // ------------------------------------------------------------- cellules
   const newCell = (chord = "") => ({ chord, start: false, end: false, times: 2, volta: "", note: "" });
 
@@ -24,7 +37,7 @@
     };
   }
 
-  const sectionName = s => (s.label || "").trim() || (s.num ? `${s.type} ${s.num}` : s.type);
+  const sectionName = s => (s.label || "").trim() || (s.num ? `${T(s.type)} ${s.num}` : T(s.type));
 
   function resizeSection(s, cols, rows) {
     if (cols != null) {
@@ -73,7 +86,7 @@
   const newItem = (type, num, grid = "") =>
     ({ type, num, label: "", grid, measures_auto: true, measures: 0, note: "" });
 
-  const itemName = it => (it.label || "").trim() || (it.num ? `${it.type} ${it.num}` : it.type);
+  const itemName = it => (it.label || "").trim() || (it.num ? `${T(it.type)} ${it.num}` : T(it.type));
 
   const findSection = (song, id) => song.sections.find(s => s.id === id) || null;
 
@@ -169,6 +182,7 @@
   }
 
   G.Model = {
+    EN, T, F, lang, meas,
     SECTION_TYPES, UNNUMBERED, newCell, cellIsEmpty, splitChords, newSection, sectionName,
     resizeSection, usedRows, computeMeasures, sectionMeasures, newItem, itemName, findSection,
     itemMeasures, nextNum, bestGridFor, generateStructure, renumber, newSong, defaultSong,
