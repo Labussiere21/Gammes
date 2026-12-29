@@ -881,8 +881,8 @@ def site_nav(lang, instrument):
     return {"nav_main": main, "nav_tools": tools, "nav_sections": sections,
             "ui_tools": "Outils" if fr else "Tools",
             "ui_brand": "ScalaSix" if g else "ScalaBass",
-            "ui_footer": ("Gratuit, sans inscription. Théorie musicale pour bassistes et guitaristes."
-                          if fr else "Free, no sign-up. Music theory for bass players and guitarists."),
+            "ui_footer": ("Théorie musicale pour bassistes et guitaristes."
+                          if fr else "Music theory for bass players and guitarists."),
             "og_image": f"{B}/og-image.png"}
 
 

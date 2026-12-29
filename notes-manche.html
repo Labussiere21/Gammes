@@ -47,41 +47,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="nav-tools.css">
 <link rel="stylesheet" href="outils.css">
-<style>
-  button,input,select,textarea{font-family:inherit}
-.quiz{display:grid;gap:16px}
-.prompt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(28px,5vw,44px);line-height:1.1;color:var(--cream);text-align:center;min-height:1.2em}
-.prompt b{color:var(--brass);font-weight:700}
-.fbx{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0a0705;padding:10px 6px 2px}
-.fbx svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.fbx .fret{stroke:#4a3a2a;stroke-width:2}.fbx .nut{stroke:#d9cdb8;stroke-width:5}
-.fbx .str{stroke:#a89a84}.fbx .inlay{fill:#241a12}
-.fbx .num,.fbx .sn{fill:var(--muted);font:11px "Barlow",system-ui,sans-serif;text-anchor:middle}
-.fbx .cell{fill:transparent;cursor:pointer}
-.fbx .cell:hover{fill:rgba(var(--glow),.14)}
-.fbx.locked .cell{cursor:default}.fbx.locked .cell:hover{fill:transparent}
-.fbx .dot circle{fill:var(--brass);stroke:var(--brass)}
-.fbx .dot text{fill:#160f08;font:700 11px "Barlow",sans-serif;text-anchor:middle}
-html[data-inst="guitar"] .fbx .dot text{fill:#fff}
-.fbx .dot.ok circle{fill:var(--ok);stroke:var(--ok)}.fbx .dot.ko circle{fill:var(--bad);stroke:var(--bad)}
-.fbx .dot.ask circle{fill:var(--brass)}.fbx .srow{stroke:var(--brass);stroke-width:3;opacity:.9}
-.answers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.answers button{min-width:64px;padding:12px 10px;border-radius:12px;border:1.5px solid var(--line);background:#0e0a07;color:var(--cream);font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
-.answers button:hover{border-color:var(--brass)}
-.answers button.ok{background:var(--ok);border-color:var(--ok);color:#06210a}
-.answers button.ko{background:var(--bad);border-color:var(--bad);color:#fff}
-.answers button.off{opacity:.35}
-.score{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
-.score b{color:var(--cream);font-size:18px;margin-left:6px}
-.fb-msg{text-align:center;min-height:1.5em;font-size:15px;color:var(--muted)}
-.fb-msg.ok{color:var(--ok)}.fb-msg.ko{color:var(--bad)}
-.fields{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#0e0a07;color:var(--muted);font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:12px;cursor:pointer}
-.chips button.on{border-color:var(--brass);color:var(--cream);background:rgba(var(--glow),.16)}
-.review{font-size:13px;color:var(--muted);text-align:center}
-.bigplay{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-</style>
+<link rel="stylesheet" href="outils-v2.css">
 </head>
 <body data-tool="notes-manche">
 <div class="wrap">
@@ -119,39 +85,50 @@ html[data-inst="guitar"] .fbx .dot text{fill:#fff}
     </div>
   </div>
   <h1 data-en="Fretboard <em>note trainer</em>">Les notes <em>du manche</em></h1>
-  <p class="lede" data-en="A trainer to memorise every note on the bass or guitar fretboard: find the note you are asked for, or name the one that lights up, string by string, with score and timer.">Un entraîneur pour connaître par cœur toutes les notes du manche de basse ou de guitare : trouve la note demandée ou nomme celle qui s'allume, corde par corde, avec score et chrono.</p>
+  <p class="lede" data-en="A trainer to memorise every note on the bass or guitar fretboard: find it, name it, or play it on your own instrument. The map remembers what you already know and focuses on the rest.">Un entraîneur pour connaître par cœur toutes les notes du manche de basse ou de guitare : trouve-la, nomme-la ou joue-la sur ton instrument. La carte retient ce que tu sais déjà et insiste sur le reste.</p>
 </header>
 
 <div class="tool-wrap">
-<section class="card" aria-label="Réglages">
-  <div class="fields">
-    <div class="field"><span data-en="Exercise">Exercice</span>
-      <div class="seg" id="mode"><button data-m="find" class="on" data-en="Find the note">Trouver la note</button><button data-m="name" data-en="Name the note">Nommer la note</button></div></div>
-    <div class="field"><span data-en="Frets">Cases</span>
-      <div class="seg" id="range"><button data-r="5" class="on">0 – 5</button><button data-r="9">0 – 9</button><button data-r="12">0 – 12</button></div></div>
-    <div class="field"><span data-en="Notes">Notes</span>
-      <div class="seg" id="acc"><button data-a="nat" class="on" data-en="Naturals">Naturelles</button><button data-a="all" data-en="All 12">Les 12</button></div></div>
-    <div class="field"><span data-en="Strings">Cordes</span><div class="chips" id="strings"></div></div>
-    <div class="field"><span data-en="Session">Séance</span>
-      <div class="seg" id="timer"><button data-t="0" class="on" data-en="Free">Libre</button><button data-t="60">60 s</button></div></div>
-    <div class="field"><span>&nbsp;</span><button type="button" class="btn primary" id="start" data-en="Start">Démarrer</button></div>
+<section class="card quiz" aria-label="Exercice">
+  <div class="qtop">
+    <div class="prompt" id="prompt" aria-live="polite">Prêt ?</div>
+    <div class="go"><button type="button" class="btn primary big" id="start" data-en="Start">Commencer</button></div>
   </div>
-</section>
-
-<section class="card quiz" aria-live="polite">
-  <div class="prompt" id="prompt" data-en="Press Start">Appuie sur Démarrer</div>
-  <div class="fbx locked" id="fbx"></div>
+  <div class="timebar" id="tb" hidden><i id="tbi"></i></div>
+  <div class="neckbox" id="fbx"></div>
+  <div class="heard" id="heard" hidden><span data-en="I hear">J'entends</span><b id="h-note">–</b><span class="lv" aria-hidden="true"><i id="h-lv"></i></span></div>
   <div class="answers" id="answers" hidden></div>
-  <div class="fb-msg" id="msg"></div>
+  <div class="fb-msg" id="msg" aria-live="polite"></div>
   <div class="score">
     <span><span data-en="Correct">Justes</span><b id="s-ok">0</b></span>
     <span><span data-en="Errors">Erreurs</span><b id="s-ko">0</b></span>
     <span><span data-en="Streak">Série</span><b id="s-streak">0</b></span>
     <span><span data-en="Avg. time">Temps moyen</span><b id="s-time">–</b></span>
     <span><span data-en="Best (60 s)">Record (60 s)</span><b id="s-best">–</b></span>
-    <span id="s-left-w" hidden><span data-en="Time left">Reste</span><b id="s-left">60</b></span>
   </div>
-  <div class="review" id="review"></div>
+</section>
+
+<section class="card stage" aria-label="Réglages">
+  <div class="fields">
+    <div class="field"><span data-en="Exercise">Exercice</span>
+      <div class="seg" id="mode"><button data-m="find" class="on" data-en="Find it">Trouver</button><button data-m="name" data-en="Name it">Nommer</button><button data-m="play" data-en="Play it (mic)">Jouer au micro</button></div></div>
+    <div class="field"><span data-en="Frets">Cases</span>
+      <div class="seg" id="range"><button data-r="5" class="on">0 – 5</button><button data-r="9">0 – 9</button><button data-r="12">0 – 12</button></div></div>
+    <div class="field"><span data-en="Notes">Notes</span>
+      <div class="seg" id="acc"><button data-a="nat" class="on" data-en="Naturals">Naturelles</button><button data-a="all" data-en="All 12">Les 12</button></div></div>
+    <div class="field" id="f-five"><span data-en="Bass">Basse</span>
+      <div class="seg" id="five"><button data-n="4" class="on" data-en="4 strings">4 cordes</button><button data-n="5" data-en="5 strings">5 cordes</button></div></div>
+    <div class="field"><span data-en="Strings to practise">Cordes à travailler</span><div class="chips" id="strings"></div></div>
+    <div class="field"><span data-en="Session">Séance</span>
+      <div class="seg" id="timer"><button data-t="0" class="on" data-en="Free">Libre</button><button data-t="60">60 s</button></div></div>
+  </div>
+</section>
+
+<section class="card" aria-label="Carte des progrès">
+  <div class="maphead"><h2 data-en="Your fretboard map">Ta carte du manche</h2><button type="button" class="linkbtn" id="reset" data-en="Reset the map">Effacer la carte</button></div>
+  <p class="hint" id="map-sum" style="margin-bottom:14px"></p>
+  <div class="neckbox" id="map"></div>
+  <p class="keys"><span><i style="background:var(--well);border:1px solid var(--line)"></i><span data-en="not seen yet">pas encore vue</span></span><span><i style="background:#ef7a66"></i><span data-en="needs work">à revoir</span></span><span><i style="background:#e9c46a"></i><span data-en="getting there">en progrès</span></span><span><i style="background:#8fcf86"></i><span data-en="known">acquise</span></span></p>
 </section>
 
 <section class="card"><div class="prose">
@@ -187,17 +164,17 @@ html[data-inst="guitar"] .fbx .dot text{fill:#fff}
 <tr><th scope="row">3</th><td>Cases 0 à 12, naturelles, en alternant Trouver et Nommer</td><td>Utiliser la case 12 comme repère</td></tr>
 <tr><th scope="row">4</th><td>Les 12 notes, cases 0 à 12, séances de 60 secondes</td><td>Battre ton record</td></tr>
 </tbody></table></div>
-<h2>Questions fréquentes</h2>
-<h3>Cet entraîneur est-il gratuit ?</h3>
-<p>Oui, entièrement : pas de compte, pas d'application à installer. Il fonctionne dans le navigateur, sur ordinateur, tablette et téléphone.</p>
+<h2>Bon à savoir</h2>
 <h3>Marche-t-il pour la basse et pour la guitare ?</h3>
-<p>Oui. Le bouton Basse / Guitare en haut de la page change d'instrument : basse 4 cordes ou guitare 6 cordes, en accordage standard.</p>
+<p>Oui. Le bouton Basse / Guitare en haut de la page change d'instrument : basse 4 ou 5 cordes, ou guitare 6 cordes, en accordage standard.</p>
 <h3>Combien de temps faut-il pour connaître le manche ?</h3>
 <p>Cela dépend de toi et de ta régularité. Quelques minutes par jour, une corde à la fois, donnent de meilleurs résultats qu'une longue séance isolée.</p>
 <h3>Vaut-il mieux trouver la note ou la nommer ?</h3>
 <p>Les deux. Trouver une note sert quand tu lis une grille ; nommer une position sert quand tu veux comprendre ce que tu joues.</p>
 <h3>Mes erreurs sont-elles prises en compte ?</h3>
-<p>Pendant la séance, l'outil affiche les notes que tu rates le plus, pour savoir quoi retravailler. Ton record de 60 secondes reste dans ton navigateur.</p>
+<p>Oui. La carte du manche garde ton niveau pour chaque note, et celles que tu rates reviennent plus souvent. Tout reste dans ton navigateur.</p>
+<h3>Comment marche le mode « Jouer au micro » ?</h3>
+<p>L'outil demande une note, tu la joues sur ta basse ou ta guitare et il la reconnaît. Il vérifie la note, pas la corde : à toi de rester sur celle qui est demandée. Le son est analysé sur ton appareil, rien n'est envoyé.</p>
 <h2>Pour continuer</h2>
 <p><a href="/index.html">Le manche interactif</a> montre toutes les positions d'une note. Ensuite, passe aux <a href="/fr/guides/gammes-basse-debutant/">premières gammes à apprendre</a> ou aux <a href="/fr/arpeges-basse/">arpèges de basse</a>.</p>
 </div></section>
@@ -254,181 +231,9 @@ html[data-inst="guitar"] .fbx .dot text{fill:#fff}
 <script src="music-core.js"></script>
 <script src="sb-tools.js"></script>
 <script src="nav-tools.js" defer></script>
-<script>
-(function(){
-'use strict';
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const EN=document.documentElement.lang==='en';
-const T=(fr,en)=>EN?en:fr;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-const TUN={bass:[28,33,38,43],guitar:[40,45,50,55,59,64]};
-const L_EN=['C','D','E','F','G','A','B'], L_FR=['Do','Ré','Mi','Fa','Sol','La','Si'];
-const NAT=[0,2,4,5,7,9,11];
-const fr=()=>{try{return (localStorage.getItem('sbnot')||'en')==='fr';}catch(e){return false;}};
-function names(pc){ // toutes les écritures d'une hauteur
-  const L=fr()?L_FR:L_EN, i=NAT.indexOf(pc);
-  if(i>=0) return [L[i]];
-  return [L[NAT.indexOf(pc-1)]+'♯', L[NAT.indexOf(pc+1)]+'♭'];
-}
-const label=pc=>names(pc).join(' / ');
-const strName=s=>{const pc=open()[s]%12;return names(pc)[0];};
-let inst='bass', st={mode:'find',range:5,acc:'nat',timer:0,strings:null};
-let run=false, q=null, t0=0, ok=0, ko=0, streak=0, times=[], left=0, tick=null, miss={};
-const open=()=>TUN[inst];
-const nStr=()=>open().length;
-
-/* ---------- audio ---------- */
-let ac=null;
-function beep(m){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-    if(!ac) ac=new AC(); if(ac.state==='suspended') ac.resume();
-    const t=ac.currentTime+0.01, o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter(), mx=ac.createGain();
-    const hz=440*Math.pow(2,(m-69)/12);
-    o.type='triangle'; o2.type='sawtooth'; o.frequency.value=hz; o2.frequency.value=hz; mx.gain.value=inst==='bass'?0.14:0.2;
-    f.type='lowpass'; f.frequency.setValueAtTime(inst==='bass'?1100:2600,t); f.frequency.exponentialRampToValueAtTime(400,t+0.7);
-    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);
-    o.connect(f); o2.connect(mx); mx.connect(f); f.connect(g); g.connect(ac.destination);
-    o.start(t); o2.start(t); o.stop(t+0.85); o2.stop(t+0.85);
-  }catch(e){}
-}
-
-/* ---------- manche ---------- */
-const NS='http://www.w3.org/2000/svg';
-const G={L:44,T:20,FW:56,SH:30};
-const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
-const yS=s=>G.T+(nStr()-1-s)*G.SH, xF=f=>f===0?G.L-16:G.L+f*G.FW-G.FW/2;
-function draw(){
-  const n=nStr(), N=st.range, W=G.L+N*G.FW+14, H=G.T+(n-1)*G.SH+32;
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':T('Manche','Fretboard'),style:`max-width:${Math.round(W*1.7)}px;min-width:${Math.min(620,Math.round(W*0.9))}px;margin:0 auto`});
-  [3,5,7,9].filter(f=>f<=N).forEach(f=>svg.appendChild(el('circle',{cx:G.L+f*G.FW-G.FW/2,cy:G.T+(n-1)*G.SH/2,r:6,class:'inlay'})));
-  if(N>=12){[-1,1].forEach(d=>svg.appendChild(el('circle',{cx:G.L+12*G.FW-G.FW/2,cy:G.T+(n-1)*G.SH/2+d*G.SH,r:6,class:'inlay'})));}
-  for(let f=0;f<=N;f++){
-    svg.appendChild(el('line',{x1:G.L+f*G.FW,y1:G.T,x2:G.L+f*G.FW,y2:G.T+(n-1)*G.SH,class:f?'fret':'nut'}));
-    if(f) svg.appendChild(el('text',{x:G.L+f*G.FW-G.FW/2,y:H-6,class:'num'},f));
-  }
-  for(let s=0;s<n;s++){
-    svg.appendChild(el('line',{x1:G.L,y1:yS(s),x2:G.L+N*G.FW,y2:yS(s),class:'str','stroke-width':1+(n-1-s)*0.4,'data-row':s}));
-    svg.appendChild(el('text',{x:10,y:yS(s)+4,class:'sn'},strName(s)));
-  }
-  const layer=el('g',{id:'dots'}); svg.appendChild(layer);
-  for(let s=0;s<n;s++) for(let f=0;f<=N;f++){
-    const x=f===0?G.L-30:G.L+(f-1)*G.FW, w=f===0?28:G.FW;
-    svg.appendChild(el('rect',{x:x,y:yS(s)-G.SH/2,width:w,height:G.SH,class:'cell','data-s':s,'data-f':f}));
-  }
-  const box=$('#fbx'); box.innerHTML=''; box.appendChild(svg);
-}
-function dot(s,f,cls,txt){
-  const g=el('g',{class:'dot '+(cls||'')});
-  g.appendChild(el('circle',{cx:xF(f),cy:yS(s),r:12}));
-  if(txt) g.appendChild(el('text',{x:xF(f),y:yS(s)+4},txt));
-  $('#dots').appendChild(g);
-}
-function clearDots(){const d=$('#dots'); if(d) d.innerHTML=''; $$('#fbx .str').forEach(l=>l.classList.remove('srow'));}
-
-/* ---------- questions ---------- */
-function pool(){
-  const out=[];
-  st.strings.forEach((on,s)=>{ if(!on) return;
-    for(let f=0;f<=st.range;f++){const pc=(open()[s]+f)%12; if(st.acc==='all'||NAT.includes(pc)) out.push({s,f,pc});}});
-  return out;
-}
-function next(){
-  const p=pool(); if(!p.length){ $('#prompt').textContent=T('Choisis au moins une corde','Pick at least one string'); return; }
-  let c; do{ c=p[Math.floor(Math.random()*p.length)]; }while(p.length>3 && q && c.s===q.s && c.f===q.f);
-  q=c; q.done=false; t0=performance.now();
-  clearDots(); $('#msg').textContent=''; $('#msg').className='fb-msg';
-  const nm=names(q.pc), shown=nm[Math.floor(Math.random()*nm.length)];
-  if(st.mode==='find'){
-    q.shown=shown;
-    $('#prompt').innerHTML=T(`Trouve <b>${shown}</b> sur la corde de <b>${strName(q.s)}</b>`,`Find <b>${shown}</b> on the <b>${strName(q.s)}</b> string`);
-    const row=$(`#fbx .str[data-row="${q.s}"]`); if(row) row.classList.add('srow');
-    $('#fbx').classList.remove('locked');
-  }else{
-    $('#prompt').textContent=T('Quelle est cette note ?','What is this note?');
-    dot(q.s,q.f,'ask','?'); $('#fbx').classList.add('locked');
-    $$('#answers button').forEach(b=>b.className='');
-  }
-}
-function answer(good, s, f){
-  if(!run||!q||q.done) return;
-  q.done=true;
-  const dt=(performance.now()-t0)/1000;
-  beep(open()[q.s]+q.f);
-  clearDots();
-  dot(q.s,q.f,'ok',names(q.pc)[0]);
-  if(good){ ok++; streak++; times.push(dt); $('#msg').className='fb-msg ok';
-    $('#msg').textContent=T('Juste !','Correct!')+' '+label(q.pc)+T(' — corde de ',' — ')+strName(q.s)+T(', case ',EN?' string, fret ':'')+q.f; }
-  else{ ko++; streak=0; const k=label(q.pc); miss[k]=(miss[k]||0)+1;
-    if(s!=null) dot(s,f,'ko',names((open()[s]+f)%12)[0]);
-    $('#msg').className='fb-msg ko';
-    $('#msg').textContent=T('Non : ','No: ')+label(q.pc)+T(' est case ',' is at fret ')+q.f+T(' sur la corde de ',' on the ')+strName(q.s)+(EN?' string':''); }
-  stats();
-  setTimeout(()=>{ if(run) next(); }, good?520:1500);
-}
-function stats(){
-  $('#s-ok').textContent=ok; $('#s-ko').textContent=ko; $('#s-streak').textContent=streak;
-  $('#s-time').textContent=times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)+' s':'–';
-  const b=store.get('sb_notes_best_'+inst,0); $('#s-best').textContent=b||'–';
-  const m=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);
-  $('#review').textContent=m.length?T('À revoir : ','To review: ')+m.join(', '):'';
-}
-function stop(done){
-  run=false; clearInterval(tick); $('#start').textContent=T('Démarrer','Start'); $('#fbx').classList.add('locked');
-  if(done){
-    const b=store.get('sb_notes_best_'+inst,0);
-    if(ok>b) store.set('sb_notes_best_'+inst,ok);
-    $('#prompt').innerHTML=T(`Terminé : <b>${ok}</b> bonnes réponses en 60 s`,`Time's up: <b>${ok}</b> correct in 60 s`)+(ok>b&&b?T(' — nouveau record !',' — new best!'):'');
-    stats();
-  }
-}
-function start(){
-  if(run){ stop(false); $('#prompt').textContent=T('Appuie sur Démarrer','Press Start'); clearDots(); return; }
-  ok=ko=streak=0; times=[]; miss={}; run=true; stats();
-  $('#start').textContent=T('Arrêter','Stop');
-  $('#s-left-w').hidden=!st.timer;
-  if(st.timer){ left=st.timer; $('#s-left').textContent=left;
-    tick=setInterval(()=>{ left--; $('#s-left').textContent=left; if(left<=0) stop(true); },1000); }
-  next();
-}
-
-/* ---------- interface ---------- */
-function buildStrings(){
-  const box=$('#strings'); box.innerHTML='';
-  if(!st.strings||st.strings.length!==nStr()) st.strings=open().map(()=>true);
-  open().forEach((m,s)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=strName(s); b.className=st.strings[s]?'on':'';
-    b.onclick=()=>{ st.strings[s]=!st.strings[s]; b.classList.toggle('on',st.strings[s]); save(); }; box.appendChild(b); });
-}
-function buildAnswers(){
-  const box=$('#answers'); box.innerHTML=''; box.hidden=st.mode!=='name';
-  const pcs=st.acc==='all'?[0,1,2,3,4,5,6,7,8,9,10,11]:NAT;
-  pcs.forEach(pc=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label(pc);
-    b.onclick=()=>{ if(!run||!q||q.done||st.mode!=='name') return; const good=pc===q.pc; b.className=good?'ok':'ko';
-      if(!good){ const r=$$('#answers button')[pcs.indexOf(q.pc)]; if(r) r.className='ok'; } answer(good,null,null); };
-    box.appendChild(b); });
-}
-function seg(id,key,attr,num){
-  $$('#'+id+' button').forEach(b=>{
-    b.classList.toggle('on',String(st[key])===b.dataset[attr]);
-    b.onclick=()=>{ st[key]=num?+b.dataset[attr]:b.dataset[attr]; $$('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b)); save(); rebuild(); };
-  });
-}
-function save(){ store.set('sb_notes_cfg',{mode:st.mode,range:st.range,acc:st.acc,timer:st.timer}); }
-function rebuild(){ if(run) stop(false); draw(); buildStrings(); buildAnswers(); clearDots(); $('#prompt').textContent=T('Appuie sur Démarrer','Press Start'); $('#msg').textContent=''; stats(); }
-$('#fbx').addEventListener('click',e=>{
-  const c=e.target.closest('.cell'); if(!c||!run||!q||q.done||st.mode!=='find') return;
-  const s=+c.dataset.s, f=+c.dataset.f;
-  if(s!==q.s){ $('#msg').className='fb-msg'; $('#msg').textContent=T('Reste sur la corde de ','Stay on the ')+strName(q.s)+(EN?' string':''); return; }
-  answer(f===q.f || ((open()[s]+f)%12===q.pc), s, f);
-});
-$('#start').addEventListener('click',start);
-Object.assign(st,store.get('sb_notes_cfg',{}));
-window.onInstChange=i=>{ inst=i; st.strings=null; rebuild(); };
-window.onNotation=()=>rebuild();
-seg('mode','mode','m'); seg('range','range','r',true); seg('acc','acc','a'); seg('timer','timer','t',true);
-if(window.SBT) SBT.init(); else rebuild();
-})();
-</script>
+<script src="tuner-dsp.js"></script>
+<script src="neck.js"></script>
+<script src="notes-manche.js"></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>

@@ -98,6 +98,7 @@
 .mini{font-family:"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted-2)}
 .fields{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
 </style>
+<link rel="stylesheet" href="outils-v2.css">
 </head>
 <body data-tool="accordeur">
 <div class="wrap">
@@ -139,7 +140,29 @@
 </header>
 
 <div class="tool-wrap">
-<section class="card" aria-label="Réglages de l'accordeur">
+<div class="tuner" id="tuner">
+  <section class="card" aria-label="Indicateur d'accord">
+    <div class="row sp" style="margin-bottom:20px"><div class="msg" id="msg" role="status" aria-live="polite" style="flex:1 1 280px">Appuie sur « Activer le micro », autorise l'accès, puis pince une corde à vide.</div><button type="button" class="btn primary big" id="mic" aria-pressed="false">Activer le micro</button></div>
+    <div class="tnote">
+      <div class="note-big" id="note">–</div>
+      <div class="tright"><div class="verdict" id="verdict">En attente d'un son…</div><div class="hz" id="hz">&nbsp;</div></div>
+    </div>
+    <div class="scale" style="margin-top:22px" role="img" aria-label="Aiguille d'accord, de −50 à +50 cents">
+      <canvas id="strobe" width="1100" height="70" aria-hidden="true"></canvas>
+      <div class="zn"></div><div class="ndl" id="needle"></div>
+      <span class="tk" style="left:4%">−50</span><span class="tk" style="left:25%">−25</span><span class="tk" style="left:50%">0</span><span class="tk" style="left:75%">+25</span><span class="tk" style="left:96%">+50</span>
+    </div>
+    <div class="meter" aria-hidden="true" style="margin-top:12px"><i id="level"></i></div>
+  </section>
+  <section class="card" aria-label="Cordes">
+    <div class="strings" id="strs"></div>
+    <div class="row" style="margin-top:14px"><label class="chk" id="auto-str-l"><input type="checkbox" id="auto-str" checked> Détecter la corde</label><button type="button" class="btn" id="play-ref">♪ Écouter la note</button></div>
+    <p class="hint" id="str-hint">En mode Auto, l'accordeur reconnaît n'importe quelle note. Choisis « Accordage » pour viser les cordes de ton instrument.</p>
+    <canvas class="wave" id="wave" width="600" height="140" hidden aria-hidden="true"></canvas>
+  </section>
+</div>
+
+<section class="card stage" aria-label="Réglages de l'accordeur">
   <div class="fields">
     <div class="field"><span>Mode</span>
       <div class="seg" id="mode"><button data-m="auto" class="on">Auto (toutes les notes)</button><button data-m="tuning">Accordage</button></div></div>
@@ -147,40 +170,8 @@
     <label class="field" id="f-tuning"><span>Accordage</span><select class="sel" id="tuning" style="min-width:230px"></select></label>
     <div class="field"><span>Diapason (La)</span>
       <div class="a4box"><button type="button" class="sbtn" id="a4-minus" aria-label="Diapason moins">−</button><input class="num" id="a4" type="number" min="410" max="470" step="1" value="440" aria-label="Fréquence du La"><span class="mini">Hz</span><button type="button" class="sbtn" id="a4-plus" aria-label="Diapason plus">+</button></div></div>
-    <div class="field"><span>&nbsp;</span>
-      <button type="button" class="btn primary" id="mic" aria-pressed="false">Activer le micro</button></div>
   </div>
-  <div class="msg" id="msg" role="status" aria-live="polite" style="margin-top:12px">Appuie sur « Activer le micro », autorise l'accès, puis pince une corde à vide.</div>
 </section>
-
-<div class="tuner" id="tuner">
-  <section class="card" aria-label="Indicateur d'accord">
-    <svg class="gauge" viewBox="0 0 400 235" role="img" aria-label="Aiguille d'accord, de −50 à +50 cents" id="gauge">
-      <path class="rail" id="rail"/>
-      <path class="zone" id="zone"/>
-      <g id="ticks"></g>
-      <text x="38" y="30" class="fs">♭</text><text x="362" y="30" class="fs">♯</text>
-      <g id="needle"><line class="needle-l" x1="200" y1="205" x2="200" y2="52"/></g>
-      <circle class="hub" cx="200" cy="205" r="11"/>
-    </svg>
-    <div class="readout">
-      <div class="note-big" id="note">—</div>
-      <div class="hz" id="hz">&nbsp;</div>
-      <div class="verdict" id="verdict">En attente d'un son…</div>
-    </div>
-    <div style="margin-top:14px"><div class="meter" aria-hidden="true"><i id="level"></i></div></div>
-  </section>
-
-  <section class="card" aria-label="Cordes">
-    <h2><span>Cordes</span><label class="chk" id="auto-str-l"><input type="checkbox" id="auto-str" checked> Détecter la corde</label></h2>
-    <div class="strings" id="strs"></div>
-    <p class="hint" id="str-hint" style="margin-top:14px;text-align:center">En mode Auto, l'accordeur reconnaît n'importe quelle note. Choisis « Accordage » pour viser les cordes de ton instrument.</p>
-    <div class="row" style="justify-content:center;margin-top:12px">
-      <button type="button" class="btn" id="play-ref">♪ Écouter la note</button>
-    </div>
-    <canvas class="wave" id="wave" width="600" height="140" style="margin-top:16px" aria-hidden="true"></canvas>
-  </section>
-</div>
 
 <section class="card"><div class="prose" data-en="<h2>Tuning your bass or guitar with the microphone</h2>
   <p>Turn on the mic and play <strong>a single open string</strong>, without picking too hard. The needle shows how far off you are in <strong>cents</strong> (100 cents = one semitone): it turns green when you are within 5 cents of the target note. For a 5- or 6-string bass, choose the number of strings, then the tuning. Low notes (the low B of a 5-string bass, around 31 Hz) are picked up by an algorithm designed for low frequencies.</p>
@@ -208,7 +199,7 @@
 <tr><th scope="row">Guitar</th><td>Open G</td><td><b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0 · <b>D</b>&nbsp;146.8 · <b>G</b>&nbsp;196.0 · <b>B</b>&nbsp;246.9 · <b>D</b>&nbsp;293.7</td></tr>
 </tbody></table></div>
 <p>The tuner also offers, among others, half-step and whole-step down, Drop C, Drop A, Open D, Open E and Open A.</p>
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 <h3>How do you tune a 4-string bass?</h3>
 <p>From lowest to highest: E, A, D, G. Play one open string, watch the needle and turn the tuning peg until it turns green. Go round once more at the end, because tightening one string can shift the others.</p>
 <h3>How do you tune a 5-string bass?</h3>
@@ -344,7 +335,7 @@ const TUNINGS={
     7:[['Standard (B E A D G B E)','B1 E2 A2 D3 G3 B3 E4'],['Drop A','A1 E2 A2 D3 G3 B3 E4']],
   },
 };
-const S=Object.assign({mode:'auto',a4:440,strings:{bass:4,guitar:6},tuning:{bass:{},guitar:{}},autoStr:true},store.get('sbtuner',{}));
+const S=Object.assign({mode:'tuning',a4:440,strings:{bass:4,guitar:6},tuning:{bass:{},guitar:{}},autoStr:true},store.get('sbtuner',{}));
 S.strings=Object.assign({bass:4,guitar:6},S.strings);S.tuning=Object.assign({bass:{},guitar:{}},S.tuning);
 function save(){store.set('sbtuner',S);}
 let inst='bass',lock=null,detIdx=null,tuned={};
@@ -356,24 +347,17 @@ function curTuning(){
   return {list,i,notes:TN(list[i][1])};
 }
 
-/* ---------------- jauge SVG ---------------- */
-const CX=200,CY=205,R=165;
-const pol=(r,a)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];
-const arc=(r,a0,a1)=>{const [x0,y0]=pol(r,a0),[x1,y1]=pol(r,a1);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;};
-const ANG=c=>c/50*58;
-function buildGauge(){
-  $('#rail').setAttribute('d',arc(R,-62,62));
-  $('#zone').setAttribute('d',arc(R,ANG(-5),ANG(5)));
-  let h='';
-  for(let c=-50;c<=50;c+=10){
-    const big=c%50===0||c===0,[x0,y0]=pol(R-(big?20:14),ANG(c)),[x1,y1]=pol(R+(big?14:8),ANG(c));
-    h+=`<line class="tick${big?' big':''}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`;
-    if(c%25===0||c===0){const [tx,ty]=pol(R+30,ANG(c));h+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}">${c>0?'+'+c:c}</text>`;}
-  }
-  $('#ticks').innerHTML=h;
+/* ---------------- bande défilante : immobile = juste ---------------- */
+let cents=0,phase=0,sPrev=0;
+const strobe=$('#strobe'),stc=strobe.getContext('2d'),calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+function needle(c){cents=c;$('#needle').style.left=(50+Math.max(-50,Math.min(50,c))*0.92)+'%';}
+function drawStrobe(ts){
+  const dt=Math.min(60,ts-sPrev||16);sPrev=ts;
+  const w=strobe.width,h=strobe.height;stc.clearRect(0,0,w,h);if(!last)return;
+  if(!calm.matches)phase=(phase+(Math.abs(cents)<1?0:cents)*dt*0.012)%55;
+  stc.fillStyle=Math.abs(cents)<=5?'#3f6b3a':'#4a3728';
+  for(let x=phase-55;x<w+55;x+=55)stc.fillRect(x,0,27,h);
 }
-function needle(c){$('#needle').style.transform='rotate('+ANG(Math.max(-55,Math.min(55,c)))+'deg)';}
-
 /* ---------------- interface ---------------- */
 function fillTunings(){
   const counts=Object.keys(TUNINGS[inst]);
@@ -448,7 +432,7 @@ function show(r){
 }
 function idle(){
   last=null;$('#tuner').classList.remove('live');setState('');needle(0);
-  $('#note').textContent='—';$('#hz').innerHTML='&nbsp;';setV(listening?'Joue une corde…':'En attente d\'un son…');
+  drawStrobe(0);$('#note').textContent='–';$('#hz').innerHTML='&nbsp;';setV(listening?'Joue une corde…':'En attente d\'un son…');
   detIdx=null;paintStrings();
 }
 
@@ -473,7 +457,7 @@ function range(){
 }
 function loop(ts){
   if(!listening)return;
-  raf=requestAnimationFrame(loop);
+  raf=requestAnimationFrame(loop);drawStrobe(ts);
   if(ts-tLast<38)return;tLast=ts;
   analyser.getFloatTimeDomainData(buf);
   let sum=0;for(let i=0;i<buf.length;i+=2)sum+=buf[i]*buf[i];
@@ -553,7 +537,6 @@ window.addEventListener('pagehide',()=>{if(listening)stopMic();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&listening)stopMic();});
 
 /* ---------------- init ---------------- */
-buildGauge();
 SBT.init();       // déclenche onInstChange
 needle(0);
 applyLang();

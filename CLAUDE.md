@@ -91,6 +91,9 @@ Le thème (laiton ou rouge) suit `sessionStorage`/`localStorage` `sbinst` (`bass
 | `nav-tools.css` / `nav-tools.js` | Menu déroulant « Outils » de la navigation, présent sur **toutes** les pages (FR/EN, tactile) |
 | `sb-tools.js` | Coque des pages outils : bascule Basse/Guitare, nav, logo |
 | `sb-audio.js` | Moteur audio : horloge à anticipation, clics, batterie synthétisée, basse/guitare (soundfont + repli synthé) |
+| `outils-v2.css` | Style des 5 outils (déc. 2026), chargé en dernier : aplats, libellés en minuscules, titres d’une couleur |
+| `neck.js` | Manche réaliste partagé (`SBNeck.draw`) : notes du manche, oreille |
+| `notes-manche.js` / `oreille.js` | Logique des deux entraîneurs ; progrès dans `sb_notes_map_*` et `sb_ear_stats` |
 | `tuner-dsp.js` | Détection de hauteur YIN (accordeur) |
 | `grilles/` | GrilleMaker intégré : `model.js`, `pdf.js`, `example.js`, `grilles.js`, `grilles.css`, jsPDF (chargé à la demande) |
 
@@ -115,6 +118,7 @@ Module commun aux quatre générateurs. Tout y est calculé à partir des interv
 `seo-play.js` (racine) : lecture audio des boutons `[data-play]` des pages générées.
 
 Règles à respecter :
+- Textes visibles : ne pas parler de gratuité ni d’inscription, et pas de titre « Questions fréquentes » / « FAQ » (utiliser « Bon à savoir » / « Good to know »).
 - `chords-db.js` : les clés de `chords` sont `Csharp` / `Fsharp` (pas `C#` / `F#`).
 - Une position d'accord n'est jamais affichée sans passer par `voicing_ok` (Python) ou `faValid` (appli).
 - Les applis ne remplacent pas le `<title>` en français ; `gammes*.html?root=…&scale=…` désigne comme canonique la page générée correspondante.

@@ -171,6 +171,7 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
 .fig.none .pic{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<link rel="stylesheet" href="outils-v2.css">
 </head>
 <body data-tool="metronome">
 <div class="wrap">
@@ -246,6 +247,11 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
   </div>
 </section>
 
+<section class="card" id="beats-box" aria-label="Temps">
+  <div class="beats" id="beats" role="group" aria-label="Temps de la mesure (toucher pour changer l'accent)"></div>
+  <div class="legend"><span>Touche un temps pour changer son accent :</span><span><i style="height:16px"></i>fort</span><span><i style="height:11px"></i>moyen</span><span><i style="height:7px"></i>faible</span><span><i style="height:3px"></i>muet</span></div>
+</section>
+
 <div class="tabs" role="tablist" aria-label="Mode">
   <button type="button" class="tab on" role="tab" id="tab-metro" data-tab="metro" aria-selected="true">Métronome<small>un clic régulier, avec accents</small></button>
   <button type="button" class="tab" role="tab" id="tab-groove" data-tab="groove" aria-selected="false">Groove<small>batterie + basse ou guitare</small></button>
@@ -253,8 +259,6 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
 
 <!-- ======================= MÉTRONOME ======================= -->
 <section class="card" id="metro" aria-label="Métronome">
-  <div class="beats" id="beats" role="group" aria-label="Temps de la mesure (toucher pour changer l'accent)"></div>
-  <div class="legend"><span>Touche un temps pour changer son accent :</span><span><i style="height:16px"></i>fort</span><span><i style="height:11px"></i>moyen</span><span><i style="height:7px"></i>faible</span><span><i style="height:3px"></i>muet</span></div>
 
   <div class="set-grid">
     <label class="field"><span>Mesure</span><select class="sel" id="sig"></select></label>
@@ -270,21 +274,21 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
   <div class="figcap" id="fig-cap">Figure rythmique (remplace la subdivision)</div>
   <div class="figs" id="figs-metro" role="group" aria-label="Figures rythmiques"></div>
 
-  <details class="more">
-    <summary>S'entraîner : accélérer, mesures muettes</summary>
+  <div class="train">
+    <div><h3 data-en="Build speed" data-fr="Monter en vitesse">Build speed</h3><p class="hint" data-en="The tempo rises by itself while you play." data-fr="Le tempo augmente tout seul pendant que tu joues.">The tempo rises by itself while you play.</p>
     <div class="tr-grid">
       <label class="chk"><input type="checkbox" id="tr-on"> Accélérer</label>
       <label class="chk">toutes les <input class="num" id="tr-every" type="number" min="1" max="64" value="4"> mesures</label>
       <label class="chk">de + <input class="num" id="tr-step" type="number" min="1" max="30" value="4"> BPM</label>
       <label class="chk">jusqu'à <input class="num" id="tr-max" type="number" min="30" max="300" value="160"> BPM</label>
-    </div>
+    </div></div>
+    <div><h3 data-en="Test your timing" data-fr="Tester ton tempo">Test your timing</h3><p class="hint" data-en="The click goes silent: you have to keep time on your own." data-fr="Le clic se tait : à toi de tenir le tempo.">The click goes silent: you have to keep time on your own.</p>
     <div class="tr-grid">
       <label class="chk"><input type="checkbox" id="sl-on"> Mesures muettes</label>
       <label class="chk">jouer <input class="num" id="sl-play" type="number" min="1" max="32" value="3"> mesures</label>
       <label class="chk">puis <input class="num" id="sl-mute" type="number" min="1" max="32" value="1"> en silence</label>
-    </div>
-    <p class="hint" data-en="To build up gradually on a difficult passage, or to check that you keep the tempo on your own during the silent bars." data-fr="Pour monter progressivement sur un passage difficile, ou vérifier que tu gardes le tempo tout seul pendant le silence.">To build up gradually on a difficult passage, or to check that you keep the tempo on your own during the silent bars.</p>
-  </details>
+    </div></div>
+  </div>
 
   <details class="more">
     <summary>Mes réglages enregistrés</summary>
@@ -306,7 +310,7 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
       <select id="g-model" hidden aria-hidden="true"></select>
       <div class="field"><span>Nombre de mesures</span>
         <div class="seg" id="g-count"><button data-n="1" class="on">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div></div>
-      <button type="button" class="btn primary" id="g-gen">🎲 Générer</button>
+      <button type="button" class="btn primary" id="g-gen">Générer</button>
     </div>
     <div class="figcap">Modèles</div>
     <div class="figs" id="figs-groove" role="group" aria-label="Modèles de rythme"></div>
@@ -405,9 +409,7 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
 <tr><th scope="row">Practise a triplet feel</th><td>Swing, or triplet subdivision</td></tr>
 <tr><th scope="row">Play along with drums</th><td>Groove tab: rock, pop, funk, disco, reggae or blues shuffle</td></tr>
 </tbody></table></div>
-<h2>FAQ</h2>
-<h3>Is this metronome free?</h3>
-<p>Yes, with no account and nothing to install. It runs in the browser, from 20 to 300 BPM.</p>
+<h2>Good to know</h2>
 <h3>Which time signatures are available?</h3>
 <p>2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 and 12/8. You can set the accent of each beat.</p>
 <h3>What tempo should I start at?</h3>
@@ -497,7 +499,7 @@ const EN={
 "S'entraîner : accélérer, mesures muettes":'Practise: speed up, silent bars','Accélérer':'Speed up','toutes les':'every','mesures':'bars','de +':'by +','jusqu\'à':'up to','Mesures muettes':'Silent bars','jouer':'play','puis':'then','en silence':'silent',
 'Mes réglages enregistrés':'My saved settings','Nom (ex. Funk 96 BPM)':'Name (e.g. Funk 96 BPM)','Nom du réglage':'Setting name','Enregistrer':'Save',
 'Tempo, mesure, subdivision et accents sont gardés dans ce navigateur.':'Tempo, time signature, subdivision and accents are kept in this browser.',
-'Choisis un rythme':'Pick a rhythm','Modèle':'Pattern','Nombre de mesures':'Number of bars','🎲 Générer':'🎲 Generate','Générer':'Generate','Réglages du générateur':'Generator settings',
+'Choisis un rythme':'Pick a rhythm','Modèle':'Pattern','Nombre de mesures':'Number of bars','Générer':'Generate','Réglages du générateur':'Generator settings',
 'Densité':'Density','Aéré':'Sparse','Moyen':'Medium','Chargé':'Busy','Mixte':'Mixed','Autoriser les syncopes':'Allow syncopation',
 'Retouche la grille':'Edit the grid','Copier les formules':'Copy the formulas','« Boucle » : répète seulement cette mesure':'“Loop”: repeat only this bar',
 'Choisis ce qui joue, puis écoute':'Choose what plays, then listen','Clic':'Click','Batterie':'Drums','Instrument':'Instrument','Note de base':'Root note','Accord':'Chord',
@@ -736,6 +738,7 @@ function pulse(level){
 function setTab(t,persist){
   const wasRunning=running;
   tab=t;
+  $('#beats-box').hidden=t!=='metro';
   ['metro','groove'].forEach(k=>{$('#'+k).hidden=(k!==t);const b=$('#tab-'+k);b.classList.toggle('on',k===t);b.setAttribute('aria-selected',k===t);});
   if(persist)store.set('sbmetro.tab',t);
   if(wasRunning){if(t==='groove'&&(G.opts.notes||G.opts.solo))SBA.loadInstrument(G.kind);begin(t);}

@@ -37,13 +37,13 @@ def notes_manche(fr):
     ("2", "Même réglage, cordes de Ré et de Sol, puis toutes", "Changer de corde sans hésiter"),
     ("3", "Cases 0 à 12, naturelles, en alternant Trouver et Nommer", "Utiliser la case 12 comme repère"),
     ("4", "Les 12 notes, cases 0 à 12, séances de 60 secondes", "Battre ton record")])}
-<h2>Questions fréquentes</h2>
+<h2>Bon à savoir</h2>
 {faq([
-    ("Cet entraîneur est-il gratuit ?", "Oui, entièrement : pas de compte, pas d'application à installer. Il fonctionne dans le navigateur, sur ordinateur, tablette et téléphone."),
-    ("Marche-t-il pour la basse et pour la guitare ?", "Oui. Le bouton Basse / Guitare en haut de la page change d'instrument : basse 4 cordes ou guitare 6 cordes, en accordage standard."),
+    ("Marche-t-il pour la basse et pour la guitare ?", "Oui. Le bouton Basse / Guitare en haut de la page change d'instrument : basse 4 ou 5 cordes, ou guitare 6 cordes, en accordage standard."),
     ("Combien de temps faut-il pour connaître le manche ?", "Cela dépend de toi et de ta régularité. Quelques minutes par jour, une corde à la fois, donnent de meilleurs résultats qu'une longue séance isolée."),
     ("Vaut-il mieux trouver la note ou la nommer ?", "Les deux. Trouver une note sert quand tu lis une grille ; nommer une position sert quand tu veux comprendre ce que tu joues."),
-    ("Mes erreurs sont-elles prises en compte ?", "Pendant la séance, l'outil affiche les notes que tu rates le plus, pour savoir quoi retravailler. Ton record de 60 secondes reste dans ton navigateur.")])}
+    ("Mes erreurs sont-elles prises en compte ?", "Oui. La carte du manche garde ton niveau pour chaque note, et celles que tu rates reviennent plus souvent. Tout reste dans ton navigateur."),
+    ("Comment marche le mode « Jouer au micro » ?", "L'outil demande une note, tu la joues sur ta basse ou ta guitare et il la reconnaît. Il vérifie la note, pas la corde : à toi de rester sur celle qui est demandée. Le son est analysé sur ton appareil, rien n'est envoyé.")])}
 <h2>Pour continuer</h2>
 <p><a href="/index.html">Le manche interactif</a> montre toutes les positions d'une note. Ensuite, passe aux <a href="/fr/guides/gammes-basse-debutant/">premières gammes à apprendre</a> ou aux <a href="/fr/arpeges-basse/">arpèges de basse</a>.</p>"""
     return f"""<h2>Every natural note, string by string</h2>
@@ -56,14 +56,14 @@ def notes_manche(fr):
     ("2", "Same settings, D and G strings, then all strings", "Change strings without hesitating"),
     ("3", "Frets 0–12, naturals, switching between Find and Name", "Use fret 12 as a landmark"),
     ("4", "All 12 notes, frets 0–12, 60-second sessions", "Beat your best score")])}
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 {faq([
-    ("Is this fretboard trainer free?", "Yes, completely: no account and no app to install. It runs in the browser on a computer, tablet or phone."),
-    ("Does it work for both bass and guitar?", "Yes. The Bass / Guitar switch at the top of the page changes the instrument: 4-string bass or 6-string guitar, in standard tuning."),
+    ("Does it work for both bass and guitar?", "Yes. The Bass / Guitar switch at the top of the page changes the instrument: 4- or 5-string bass, or 6-string guitar, in standard tuning."),
     ("How long does it take to learn the fretboard?", "It depends on you and on how regularly you practise. A few minutes a day, one string at a time, works better than one long session."),
     ("Should I find notes or name them?", "Both. Finding a note helps when you read a chord chart; naming a position helps when you want to understand what you are playing."),
-    ("Does it track my mistakes?", "During a session, it lists the notes you miss most, so you know what to review. Your 60-second best score stays in your browser."),
-    ("What about a 5-string bass?", 'The trainer covers the E, A, D and G strings. For the low B string, see <a href="/en/guides/5-string-bass-fretboard-notes/">the full 5-string bass note chart</a>.')])}
+    ("Does it track my mistakes?", "Yes. The fretboard map keeps your level for every note, and the ones you miss come up more often. Everything stays in your browser."),
+    ("How does the “Play it” microphone mode work?", "The trainer asks for a note, you play it on your bass or guitar and it recognises it. It checks the note, not the string, so staying on the right string is up to you. The sound is analysed on your device and nothing is sent."),
+    ("What about a 5-string bass?", 'Choose “5 strings” in the settings to add the low B. You can also see <a href="/en/guides/5-string-bass-fretboard-notes/">the full 5-string bass note chart</a>.')])}
 <h2>Where to go next</h2>
 <p>The <a href="/en/">interactive fretboard</a> shows every position of a note. After that, move on to <a href="/en/guides/bass-scales-for-beginners/">the first bass scales to learn</a> or to <a href="/en/arpeggios-bass/">bass arpeggios</a>.</p>"""
 
@@ -81,9 +81,8 @@ def metronome(fr):
     ("Vérifier que tu tiens le tempo", "Mesures muettes : 3 mesures avec clic, 1 mesure en silence"),
     ("Travailler le ternaire", "Swing, ou subdivision en triolets"),
     ("Jouer avec une batterie", "Onglet Groove : rock, pop, funk, disco, reggae ou blues shuffle")])}
-<h2>Questions fréquentes</h2>
+<h2>Bon à savoir</h2>
 {faq([
-    ("Ce métronome est-il gratuit ?", "Oui, sans compte ni installation. Il fonctionne dans le navigateur, de 20 à 300 BPM."),
     ("Quelles mesures sont disponibles ?", "2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 et 12/8. Tu peux régler l'accent de chaque temps."),
     ("À quel tempo commencer ?", "Au tempo où tu joues le passage sans faute et sans tension, même s'il paraît très lent. Augmente ensuite par petites étapes."),
     ("Comment travailler le groove à la basse ?", "Mets le clic sur les temps 2 et 4 seulement, en coupant l'accent des autres temps, ou joue avec la batterie de l'onglet Groove. Cherche à tomber avec la grosse caisse.")])}
@@ -98,9 +97,8 @@ def metronome(fr):
     ("Check that you hold the tempo", "Silent bars: 3 bars with the click, 1 bar without"),
     ("Practise a triplet feel", "Swing, or triplet subdivision"),
     ("Play along with drums", "Groove tab: rock, pop, funk, disco, reggae or blues shuffle")])}
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 {faq([
-    ("Is this metronome free?", "Yes, with no account and nothing to install. It runs in the browser, from 20 to 300 BPM."),
     ("Which time signatures are available?", "2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 and 12/8. You can set the accent of each beat."),
     ("What tempo should I start at?", "The tempo at which you play the passage cleanly and without tension, even if it feels very slow. Then go up in small steps."),
     ("How do bass players practise groove with a metronome?", "Keep the click on beats 2 and 4 only by muting the other beats, or play along with the drums in the Groove tab. Aim to land with the kick drum.")])}
@@ -134,7 +132,7 @@ def accordeur(fr):
 <p>De la corde la plus grave à la plus aiguë, en hertz, pour un La de référence à 440 Hz.</p>
 {table(("Instrument", "Accordage", "Notes et fréquences (Hz)"), rows)}
 <p>L'accordeur propose aussi, entre autres, un demi-ton ou un ton plus bas, Drop C, Drop A, Open D, Open E et Open A.</p>
-<h2>Questions fréquentes</h2>
+<h2>Bon à savoir</h2>
 {faq([
     ("Comment accorder une basse 4 cordes ?", "De la plus grave à la plus aiguë : Mi, La, Ré, Sol. Joue une corde à vide, regarde l'aiguille et tourne la mécanique jusqu'à ce qu'elle soit verte. Refais un tour à la fin, car tendre une corde peut faire bouger les autres."),
     ("Comment accorder une basse 5 cordes ?", "Si, Mi, La, Ré, Sol. Seule la corde de Si grave s'ajoute. Si le micro l'entend mal, joue l'harmonique naturelle à la 12ᵉ case : c'est la même note, une octave plus haut."),
@@ -146,7 +144,7 @@ def accordeur(fr):
 <p>From the lowest string to the highest, in hertz, with the reference A at 440 Hz.</p>
 {table(("Instrument", "Tuning", "Notes and frequencies (Hz)"), rows)}
 <p>The tuner also offers, among others, half-step and whole-step down, Drop C, Drop A, Open D, Open E and Open A.</p>
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 {faq([
     ("How do you tune a 4-string bass?", "From lowest to highest: E, A, D, G. Play one open string, watch the needle and turn the tuning peg until it turns green. Go round once more at the end, because tightening one string can shift the others."),
     ("How do you tune a 5-string bass?", "B, E, A, D, G. Only the low B string is added. If the microphone struggles with it, play the natural harmonic at the 12th fret: it is the same note, one octave higher."),
@@ -184,7 +182,7 @@ def oreille(fr):
 <li><strong>Secondes, puis sixtes et septièmes</strong>, une paire à la fois.</li>
 <li><strong>Triton</strong>, puis les intervalles descendants et joués ensemble.</li>
 </ol>
-<h2>Questions fréquentes</h2>
+<h2>Bon à savoir</h2>
 {faq([
     ("Peut-on travailler l'oreille sans l'oreille absolue ?", "Oui. L'oreille relative, c'est-à-dire la reconnaissance des distances entre les notes, se travaille à tout âge. C'est elle que cet outil entraîne."),
     ("Combien de temps par jour ?", "Cinq à dix minutes suffisent, si c'est régulier. Arrête quand l'attention baisse."),
@@ -203,7 +201,7 @@ def oreille(fr):
 <li><strong>Seconds, then sixths and sevenths</strong>, one pair at a time.</li>
 <li><strong>Tritone</strong>, then descending intervals and notes played together.</li>
 </ol>
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 {faq([
     ("Can you train your ear without perfect pitch?", "Yes. Relative pitch, meaning recognising the distance between notes, can be trained at any age. That is what this tool works on."),
     ("How long should I practise each day?", "Five to ten minutes is enough if you do it regularly. Stop when your attention drops."),
@@ -226,9 +224,8 @@ def grilles(fr):
 <h2>Exemple : un blues de 12 mesures en La</h2>
 {table(("Mesures", "1", "2", "3", "4"), [("1 à 4", "A7", "D7", "A7", "A7"), ("5 à 8", "D7", "D7", "A7", "A7"), ("9 à 12", "E7", "D7", "A7", "E7")])}
 <p>C'est une version courante, avec un passage rapide au IV en mesure 2 et un retour au V en mesure 12.</p>
-<h2>Questions fréquentes</h2>
+<h2>Bon à savoir</h2>
 {faq([
-    ("Cet éditeur de grilles est-il gratuit ?", "Oui, export PDF compris, sans compte ni installation."),
     ("Quelle différence entre une grille et une partition ?", "La grille donne les accords et la forme du morceau, mesure par mesure. Elle ne donne ni la mélodie ni la ligne exacte : à toi de construire ton accompagnement."),
     ("Que joue un bassiste sur une grille ?", "Au début, la fondamentale de chaque accord sur le premier temps. Ajoute ensuite la quinte, l'octave, puis les autres notes de l'arpège."),
     ("Où sont enregistrés mes morceaux ?", "Dans ton navigateur, sur ton appareil. Pour les retrouver ailleurs, enregistre un fichier .grille ou copie le lien de partage.")])}
@@ -245,9 +242,8 @@ def grilles(fr):
 <h2>Example: a 12-bar blues in A</h2>
 {table(("Bars", "1", "2", "3", "4"), [("1–4", "A7", "D7", "A7", "A7"), ("5–8", "D7", "D7", "A7", "A7"), ("9–12", "E7", "D7", "A7", "E7")])}
 <p>This is a common version, with a quick change to the IV chord in bar 2 and a return to the V chord in bar 12.</p>
-<h2>FAQ</h2>
+<h2>Good to know</h2>
 {faq([
-    ("Is this chord chart maker free?", "Yes, PDF export included, with no account and nothing to install."),
     ("What is the difference between a chord chart and sheet music?", "A chord chart gives the chords and the form of the song, bar by bar. It does not give the melody or the exact part: you build your own accompaniment."),
     ("What does a bass player play from a chord chart?", "To begin with, the root of each chord on beat one. Then add the fifth, the octave and the other notes of the arpeggio."),
     ("Where are my songs saved?", "In your browser, on your device. To use them elsewhere, save a .grille file or copy the share link.")])}

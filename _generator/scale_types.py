@@ -110,7 +110,7 @@ def ctx(scale, lang, inst):
             faq.append((f"{La} {name} a-t-{elle} d'autres noms ?",
                         f"Oui, les mêmes intervalles portent aussi {'ce nom' if len(same) == 1 else 'ces noms'} : {s}. Les notes sont identiques ; c'est le contexte musical et la façon de jouer qui changent."))
         meta = f"{N} {where} : formule {f}, notes dans les 12 tonalités, manche, tablature et écoute. En {exs} : {notes}."
-        if len(meta) > 160: meta = f"{N} {where} : formule {f}, notes dans les 12 tonalités, manche, tablature et écoute audio. Gratuit."
+        if len(meta) > 160: meta = f"{N} {where} : formule {f}, notes dans les 12 tonalités, manche, tablature et écoute audio."
     else:
         title = f"{N} for {'Bass' if bass else 'Guitar'}: Notes in All 12 Keys, Tab & Audio".replace(" scale ", " Scale ")
         if len(title) > 65: title = f"{N} for {'Bass' if bass else 'Guitar'}: Notes in All Keys".replace(" scale ", " Scale ")
@@ -126,7 +126,7 @@ def ctx(scale, lang, inst):
             faq.append((f"Does the {name} have other names?",
                         f"Yes, the same intervals are also called {s}. The notes are identical; the musical context and the phrasing are what change."))
         meta = f"{N} {where}: formula {f}, notes in all 12 keys, fretboard, tab and audio. In {exs}: {notes}."
-        if len(meta) > 160: meta = f"{N} {where}: formula {f}, notes in all 12 keys, fretboard, tab and audio playback. Free."
+        if len(meta) > 160: meta = f"{N} {where}: formula {f}, notes in all 12 keys, fretboard, tab and audio playback."
     url = f"{base}/{slug}/"
     alt = {l: f"{BASE}/{sb.SECTION[(inst, l)][0]}/{slug}/" for l in ("fr", "en")}
     hub = {("bass", "fr"): "Gammes de basse", ("bass", "en"): "Bass scales",
@@ -143,7 +143,7 @@ def ctx(scale, lang, inst):
         ui_keys_title=(f"Notes dans les 12 tonalités" if fr else "Notes in all 12 keys"),
         ui_keys_hint=("Clique sur une tonique pour voir sa fiche complète : positions, accords et conseils de travail." if fr
                       else "Click a root to open its full page: positions, chords and practice tips."),
-        ui_about="À propos" if fr else "About this scale", ui_faq="Questions fréquentes" if fr else "FAQ",
+        ui_about="À propos" if fr else "About this scale", ui_faq="Bon à savoir" if fr else "Good to know",
         ui_same_notes="mêmes notes" if fr else "same notes", ui_related="Voir aussi" if fr else "Related scales",
         ui_cta_text=("Change de tonique, de nombre de cordes et d'accordage dans l'appli interactive." if fr
                      else "Change the root, number of strings and tuning in the interactive app."),

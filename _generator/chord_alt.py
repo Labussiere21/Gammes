@@ -76,7 +76,7 @@ def alt_extras(root, chord, lang, ctx):
                     (f"Que joue la basse sur {sym} ?",
                      f"La fondamentale {R}, puis {third} et {sev}. Évite la quinte juste {n(4, 7)}, qui frotte avec les quintes altérées de la guitare.")],
             "links": [(alt_url, f"Gamme altérée de {R} à la guitare"), (alt_bass, f"Gamme altérée de {R} à la basse")],
-            "ui_faq": "Questions fréquentes"}
+            "ui_faq": "Bon à savoir"}
     else:
         out = {
             "ui_title": f"{sym} Guitar Chord: Easy Shape ({easy}), Notes & Scale",
@@ -101,7 +101,7 @@ def alt_extras(root, chord, lang, ctx):
                     (f"What should the bass play on {sym}?",
                      f"The root {R}, then {third} and {sev}. Avoid the natural fifth {n(4, 7)}: it clashes with the altered fifths on the guitar.")],
             "links": [(alt_url, f"{R} altered scale on guitar"), (alt_bass, f"{R} altered scale on bass")],
-            "ui_faq": "FAQ"}
+            "ui_faq": "Good to know"}
     out["diagrams"] = diags
     out["special"] = True
     out["ui_og_title"] = out["ui_schema_head"] = out["ui_title"]
