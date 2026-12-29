@@ -162,7 +162,9 @@ def main():
         open(p, 'w', encoding='utf-8', newline='\n').write(fr)
         out = os.path.join(ROOT, t['en'], 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, 'w', encoding='utf-8', newline='\n').write(put_extra(to_en(fr, t), t, 'en'))
+        open(out, 'w', encoding='utf-8', newline='\n').write(put_extra(to_en(fr, t).replace(
+            '<a href="/fr/guides/">Guides</a>', '<a href="/en/guides/">Guides</a>').replace(
+            '<a href="/fr/a-propos/">À propos</a>\n      <span class="footer-sep">', '<a href="/en/about/">About</a>\n      <span class="footer-sep">'), t, 'en'))
         print('ok', t['fr'], '->', t['en'])
 
 if __name__ == '__main__':

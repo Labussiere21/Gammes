@@ -72,7 +72,9 @@ def build(c):
     nav = one(r'<section class="card sb-txt">.*?</section>\n', texte, nav)
     out = os.path.join(ROOT, c["out"])
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n").write(h + "</head>" + nav + b[i:])
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n").write((h + "</head>" + nav + b[i:]).replace(
+            '<a href="/fr/guides/">Guides</a>', '<a href="/en/guides/">Guides</a>').replace(
+            '<a href="/fr/a-propos/">À propos</a>\n      <span class="footer-sep">', '<a href="/en/about/">About</a>\n      <span class="footer-sep">'))
     sm = os.path.join(ROOT, "sitemap.xml")
     x = open(sm, encoding="utf-8").read()
     if f"<loc>{c['en']}</loc>" not in x:
