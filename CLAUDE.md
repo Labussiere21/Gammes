@@ -129,4 +129,6 @@ Règles à respecter :
 - **Le Décodeur** = `analyse.html` / `analyse-guitare.html` (adresses inchangées). `?notes=c,e,g` pré-remplit les notes, la première est la fondamentale. Bouton « Décoder ces notes » sur les pages Manche (`decodeLink`).
 - `_generator/build_guides.py` : à relancer après `generate.py`. Mettre à jour le champ `date` d'un guide quand son contenu change vraiment. `GUIDES_EN_ONLY` : guides sans version française.
 - `quintes.html` / `tonalites-guitare.html` : cercle SVG à 3 anneaux (`buildCircle`), sons joués par `seo-play.js`. Garder les deux fichiers synchronisés.
+- `sitemap_dates.py` inscrit aussi la date dans les fiches (`stamp()` : « Mis à jour le … » + `dateModified`) ; ne pas l'ajouter dans les gabarits.
+- Pages « À propos » (`fr/a-propos/`, `en/about/`) : générées par `build_guides.py`, contenu dans `extras/a-propos.html` et `extras/about.html`, date dans `ABOUT_DATE`.
 - `_generator/extras/` : contenu rédigé à la main, inséré par les générateurs (`penta-min-positions.html` par `scale_types.py`, `arpeges-basse-debutant.html` par `generate_arpeges.py`). Modifier ces fichiers, pas les pages générées.

@@ -50,6 +50,7 @@ EXTRA_CSS = """
     .gtab th{color:var(--muted);font-weight:600}
     .cta{margin-top:36px;background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:16px 18px}
     .cta a{font-weight:700;font-size:16px;display:block}.cta span{color:var(--muted);font-size:13px}
+    .guide ul{margin:0 0 14px 20px;color:#d0d0dc}.guide li{margin-bottom:6px}
     .crumbs{font-size:12px;color:var(--muted);margin-bottom:10px}
     .glist a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
     .glist small{display:block;color:var(--muted);font-size:13px}
@@ -153,8 +154,27 @@ for lang, (h1, lead, title, desc, items) in IDX.items():
          {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": idx_url}, alt_idx))
     urls.append(idx_url)
 
+# Page « À propos » (contenu : extras/a-propos.html et extras/about.html). Changer la date avec le contenu.
+ABOUT_DATE = "2026-12-29"
+ABOUT = {"fr": ("fr/a-propos", "a-propos.html", "À propos de ScalaBass", "À propos de ScalaBass : le site et ses vérifications",
+                "ScalaBass, théorie musicale gratuite pour basse et guitare : ce que propose le site, comment gammes et accords sont vérifiés, les sources et les limites."),
+         "en": ("en/about", "about.html", "About ScalaBass", "About ScalaBass: The Site and How It Is Checked",
+                "ScalaBass, free music theory for bass and guitar: what the site offers, how scales and chords are checked, sources and limits.")}
+alt_ab = {l: f"{BASE}/{a[0]}/" for l, a in ABOUT.items()}
+for lang, (path, src, h1, title, desc) in ABOUT.items():
+    url = alt_ab[lang]
+    content = open(os.path.join(HERE, "extras", src), encoding="utf-8").read()
+    body = f'<p class="crumbs"><a href="{BASE}/{"en/" if lang == "en" else ""}">ScalaBass</a> › {h1}</p>\n<h1>{h1}</h1>\n{byline(lang, ABOUT_DATE)}\n{content}'
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": h1, "description": desc, "url": url,
+          "inLanguage": lang, "dateModified": ABOUT_DATE,
+          "mainEntity": {"@type": "Organization", "name": "ScalaBass", "url": BASE + "/", "logo": BASE + "/favicon.png",
+                         "email": "contact@scalabass.com", "description": desc}}
+    os.makedirs(path, exist_ok=True)
+    open(f"{path}/index.html", "w", encoding="utf-8").write(page(lang, url, title, desc, body, ld, alt_ab))
+    urls.append(url)
+
 sm = open("sitemap.xml", encoding="utf-8").read()
-sm = "\n".join(l for l in sm.split("\n") if "/fr/guides/" not in l and "/en/guides/" not in l)
+sm = "\n".join(l for l in sm.split("\n") if not any(k in l for k in ("/fr/guides/", "/en/guides/", "/fr/a-propos/", "/en/about/")))
 sm = sm.replace("</urlset>", "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>")
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
 print(len(urls), "pages guides")
