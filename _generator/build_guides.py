@@ -18,6 +18,26 @@ GUIDES = [
      "title": "Quelle gamme jouer sur un accord m7 à la basse ?",
      "h1": "Quelle gamme jouer sur un accord m7 à la basse ?",
      "desc": "Pentatonique mineure, dorien, mineure naturelle ou phrygien : quelle gamme jouer sur un accord m7 à la basse, avec tablatures à écouter et une méthode pour choisir."},
+    {"slug": "gamme-accord-7-basse", "en": "scales-over-dominant-7-chord-bass", "date": "2026-12-29",
+     "title": "Quelle gamme jouer sur un accord 7 à la basse ?",
+     "h1": "Quelle gamme jouer sur un accord 7 à la basse ?",
+     "desc": "Mixolydien, pentatonique mineure ou phrygien dominant : quelle gamme jouer sur un accord 7 à la basse, avec tablatures à écouter et une méthode pour choisir."},
+    {"slug": "gamme-accord-maj7-basse", "en": "scales-over-major-7-chord-bass", "date": "2026-12-29",
+     "title": "Quelle gamme jouer sur un accord maj7 à la basse ?",
+     "h1": "Quelle gamme jouer sur un accord maj7 à la basse ?",
+     "desc": "Pentatonique majeure, gamme majeure ou lydien : quelle gamme jouer sur un accord maj7 à la basse, avec tablatures à écouter et une méthode pour choisir."},
+    {"slug": "gamme-accord-demi-diminue-basse", "en": "scales-over-half-diminished-chord-bass", "date": "2026-12-29",
+     "title": "Quelle gamme jouer sur un accord m7♭5 à la basse ?",
+     "h1": "Quelle gamme jouer sur un accord m7♭5 à la basse ?",
+     "desc": "Locrien ou locrien ♮2 : quelle gamme jouer sur un accord m7♭5 (demi-diminué) à la basse, avec tablatures à écouter et une ligne sur un II – V – I mineur."},
+    {"slug": "modes-basse", "en": "bass-modes-explained", "date": "2026-12-29",
+     "title": "Les modes à la basse : les 7 modes expliqués, avec tablatures",
+     "h1": "Les modes à la basse, expliqués simplement",
+     "desc": "Ionien, dorien, phrygien, lydien, mixolydien, éolien, locrien : formule, note caractéristique et tablature à écouter pour chaque mode à la basse, tous depuis La."},
+    {"slug": "notes-manche-basse-5-cordes", "en": "5-string-bass-fretboard-notes", "date": "2026-12-29",
+     "title": "Notes du manche d’une basse 5 cordes : tableau, cases 0 à 12",
+     "h1": "Les notes du manche d’une basse 5 cordes",
+     "desc": "Toutes les notes d’une basse 5 cordes (Si – Mi – La – Ré – Sol), cases 0 à 12 : tableau complet, ce que le Si grave apporte, trois repères et comment l’apprendre."},
 ]
 GUIDES_EN = {
     "bass-scales-for-beginners": {"date": "2026-12-17", "title": "Bass Scales for Beginners: Which to Learn First (with Tabs & Audio)",
@@ -29,13 +49,25 @@ GUIDES_EN = {
     "scales-over-minor-7-chord-bass": {"date": "2026-12-29", "title": "What Scale to Play Over a Minor 7 Chord on Bass",
         "h1": "What scale to play over a minor 7 chord on bass",
         "desc": "Minor pentatonic, Dorian, natural minor or Phrygian: which scale fits a minor 7 chord on bass, with tabs you can listen to and a simple way to choose."},
-}
-# Guides publiés dans une seule langue (pas de hreflang)
-GUIDES_EN_ONLY = {
+    "scales-over-dominant-7-chord-bass": {"date": "2026-12-29", "title": "What Scale to Play Over a Dominant 7 Chord on Bass",
+        "h1": "What scale to play over a dominant 7 chord on bass",
+        "desc": "Mixolydian, minor pentatonic or Phrygian dominant: which scale fits a dominant 7 chord on bass, with tabs you can listen to and a simple way to choose."},
+    "scales-over-major-7-chord-bass": {"date": "2026-12-29", "title": "What Scale to Play Over a Major 7 Chord on Bass",
+        "h1": "What scale to play over a major 7 chord on bass",
+        "desc": "Major pentatonic, major scale or Lydian: which scale fits a major 7 chord on bass, with tabs you can listen to and a simple way to choose."},
+    "scales-over-half-diminished-chord-bass": {"date": "2026-12-29", "title": "What Scale to Play Over a m7♭5 Chord on Bass",
+        "h1": "What scale to play over a m7♭5 chord on bass",
+        "desc": "Locrian or Locrian ♮2: which scale fits a half-diminished (m7♭5) chord on bass, with tabs you can listen to and a line over a minor ii – V – i."},
+    "bass-modes-explained": {"date": "2026-12-29", "title": "Bass Modes Explained: All 7 Modes with Tabs & Audio",
+        "h1": "Bass modes explained",
+        "desc": "Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian: formula, characteristic note and a tab you can listen to for each mode on bass, all from A."},
     "5-string-bass-fretboard-notes": {"date": "2026-12-23",
         "title": "5-String Bass Fretboard Notes: Full Chart, Frets 0–12",
         "h1": "5-string bass fretboard notes",
         "desc": "Every note on a 5-string bass (B – E – A – D – G), frets 0 to 12: full chart, what the low B adds, three shortcuts and how to learn the B string."},
+}
+# Guides publiés dans une seule langue (pas de hreflang)
+GUIDES_EN_ONLY = {
 }
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 def byline(lang, d):
@@ -143,11 +175,11 @@ MORE_FR = [("/fr/gammes/penta-min/", "Les 5 positions de la pentatonique mineure
             "Trois formes en tablature, une grille simple à accompagner et des exercices.")]
 IDX = {"fr": ("Guides de basse", "Des guides pas à pas pour apprendre les gammes et la théorie à la basse, avec tablatures à écouter.",
               "Guides de basse : gammes et théorie pas à pas | ScalaBass",
-              "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, la gamme majeure, doigtés, tablatures et exercices.",
+              "Guides gratuits pour apprendre la basse : quelles gammes apprendre en premier, les modes, quelle gamme jouer sur chaque accord, tablatures et exercices.",
               [(g["slug"], g) for g in GUIDES]),
        "en": ("Bass guides", "Step-by-step guides to learn scales and theory on bass, with tabs you can listen to.",
               "Bass Guides: Scales and Theory Step by Step | ScalaBass",
-              "Free guides to learn bass: which scales to learn first, the major scale, fingerings, tabs and exercises.",
+              "Free guides to learn bass: which scales to learn first, the modes, what scale to play over each chord, tabs and exercises.",
               [(g["en"], GUIDES_EN[g["en"]]) for g in GUIDES] + list(GUIDES_EN_ONLY.items()))}
 alt_idx = {"fr": f"{BASE}/fr/guides/", "en": f"{BASE}/en/guides/"}
 for lang, (h1, lead, title, desc, items) in IDX.items():
