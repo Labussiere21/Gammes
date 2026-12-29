@@ -131,4 +131,6 @@ Règles à respecter :
 - `quintes.html` / `tonalites-guitare.html` : cercle SVG à 3 anneaux (`buildCircle`), sons joués par `seo-play.js`. Garder les deux fichiers synchronisés.
 - `sitemap_dates.py` inscrit aussi la date dans les fiches (`stamp()` : « Mis à jour le … » + `dateModified`) ; ne pas l'ajouter dans les gabarits.
 - Pages « À propos » (`fr/a-propos/`, `en/about/`) : générées par `build_guides.py`, contenu dans `extras/a-propos.html` et `extras/about.html`, date dans `ABOUT_DATE`.
+- Grilles : le dictionnaire FR/EN et les fonctions `T`, `F`, `lang`, `meas` sont dans `grilles/model.js` ; `grilles.js` et `pdf.js` en dépendent (sans eux, l'éditeur ne démarre pas).
+- `_generator/outils_extra.py` : carte de référence (tableaux calculés, questions) sous les 5 outils, FR et EN, insérée par `build_outils_en.py` entre `<!-- sb-extra -->`. Ne pas la modifier dans les pages.
 - `_generator/extras/` : contenu rédigé à la main, inséré par les générateurs (`penta-min-positions.html` par `scale_types.py`, `arpeges-basse-debutant.html` par `generate_arpeges.py`). Modifier ces fichiers, pas les pages générées.

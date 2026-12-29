@@ -42,15 +42,6 @@
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "ScalaBass bass and guitar tuner", "url": "https://scalabass.com/en/tuner/", "description": "Free chromatic tuner for bass (4, 5 and 6 strings) and guitar using your microphone: automatic mode, preset tunings (Drop D, DADGAD, Open G…) and adjustable A4 reference.", "applicationCategory": "MusicApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and a microphone", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "ScalaBass", "url": "https://scalabass.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": "https://scalabass.com/"}, {"@type": "ListItem", "position": 2, "name": "Tuner", "item": "https://scalabass.com/en/tuner/"}]}]
 </script>
 
-
-
-
-
-
-
-
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -200,6 +191,36 @@
 "><h2>Tuning your bass or guitar with the microphone</h2>
   <p>Turn on the mic and play <strong>a single open string</strong>, without picking too hard. The needle shows how far off you are in <strong>cents</strong> (100 cents = one semitone): it turns green when you are within 5 cents of the target note. For a 5- or 6-string bass, choose the number of strings, then the tuning. Low notes (the low B of a 5-string bass, around 31 Hz) are picked up by an algorithm designed for low frequencies.</p>
   <p>Tip: always tune <strong>up</strong> to the note. If you overshoot, drop below the note and come back up. The reference tone also lets you tune by ear, but switch it off before playing so the microphone only hears your instrument. The sound stays on your device: nothing is recorded or sent.</p></div></section>
+<!-- sb-extra -->
+<section class="card"><div class="prose extra">
+<h2>Notes and frequencies of common tunings</h2>
+<p>From the lowest string to the highest, in hertz, with the reference A at 440 Hz.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Instrument</th><th scope="col">Tuning</th><th scope="col">Notes and frequencies (Hz)</th></tr></thead>
+<tbody>
+<tr><th scope="row">4-string bass</th><td>Standard</td><td><b>E</b>&nbsp;41.2 · <b>A</b>&nbsp;55.0 · <b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0</td></tr>
+<tr><th scope="row">4-string bass</th><td>Drop D</td><td><b>D</b>&nbsp;36.7 · <b>A</b>&nbsp;55.0 · <b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0</td></tr>
+<tr><th scope="row">5-string bass</th><td>Standard</td><td><b>B</b>&nbsp;30.9 · <b>E</b>&nbsp;41.2 · <b>A</b>&nbsp;55.0 · <b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0</td></tr>
+<tr><th scope="row">6-string bass</th><td>Standard</td><td><b>B</b>&nbsp;30.9 · <b>E</b>&nbsp;41.2 · <b>A</b>&nbsp;55.0 · <b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0 · <b>C</b>&nbsp;130.8</td></tr>
+<tr><th scope="row">Guitar</th><td>Standard</td><td><b>E</b>&nbsp;82.4 · <b>A</b>&nbsp;110.0 · <b>D</b>&nbsp;146.8 · <b>G</b>&nbsp;196.0 · <b>B</b>&nbsp;246.9 · <b>E</b>&nbsp;329.6</td></tr>
+<tr><th scope="row">Guitar</th><td>Drop D</td><td><b>D</b>&nbsp;73.4 · <b>A</b>&nbsp;110.0 · <b>D</b>&nbsp;146.8 · <b>G</b>&nbsp;196.0 · <b>B</b>&nbsp;246.9 · <b>E</b>&nbsp;329.6</td></tr>
+<tr><th scope="row">Guitar</th><td>DADGAD</td><td><b>D</b>&nbsp;73.4 · <b>A</b>&nbsp;110.0 · <b>D</b>&nbsp;146.8 · <b>G</b>&nbsp;196.0 · <b>A</b>&nbsp;220.0 · <b>D</b>&nbsp;293.7</td></tr>
+<tr><th scope="row">Guitar</th><td>Open G</td><td><b>D</b>&nbsp;73.4 · <b>G</b>&nbsp;98.0 · <b>D</b>&nbsp;146.8 · <b>G</b>&nbsp;196.0 · <b>B</b>&nbsp;246.9 · <b>D</b>&nbsp;293.7</td></tr>
+</tbody></table></div>
+<p>The tuner also offers, among others, half-step and whole-step down, Drop C, Drop A, Open D, Open E and Open A.</p>
+<h2>FAQ</h2>
+<h3>How do you tune a 4-string bass?</h3>
+<p>From lowest to highest: E, A, D, G. Play one open string, watch the needle and turn the tuning peg until it turns green. Go round once more at the end, because tightening one string can shift the others.</p>
+<h3>How do you tune a 5-string bass?</h3>
+<p>B, E, A, D, G. Only the low B string is added. If the microphone struggles with it, play the natural harmonic at the 12th fret: it is the same note, one octave higher.</p>
+<h3>Why can't the tuner hear my bass?</h3>
+<p>Check that the browser is allowed to use the microphone, then move closer to the amp or the instrument. Small phone microphones pick up low notes poorly: the 12th-fret harmonic helps.</p>
+<h3>Is my sound recorded?</h3>
+<p>No. The analysis runs on your device and nothing is sent.</p>
+<h2>Where to go next</h2>
+<p>Once you are in tune, learn <a href="/en/fretboard-trainer/">the notes on the fretboard</a>, see <a href="/en/guides/5-string-bass-fretboard-notes/">the 5-string bass note chart</a>, or start with <a href="/en/guides/bass-scales-for-beginners/">the first bass scales</a>.</p>
+</div></section>
+<!-- /sb-extra -->
 </div>
 </div><!-- /wrap -->
 

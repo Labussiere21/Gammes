@@ -41,14 +41,6 @@
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Générateur de grilles d'accords ScalaBass", "url": "https://scalabass.com/grilles.html", "description": "Crée tes grilles d'accords : reprises, cases 1 et 2, structure du morceau (couplets, refrains, solo…) et export PDF paysage ou portrait. Gratuit, sans compte, tes morceaux restent sur ton appareil.", "applicationCategory": "MusicApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "ScalaBass", "url": "https://scalabass.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": "https://scalabass.com/"}, {"@type": "ListItem", "position": 2, "name": "Grilles d'accords", "item": "https://scalabass.com/grilles.html"}]}]
 </script>
 
-
-
-
-
-
-
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -267,6 +259,41 @@
   <p>Chaque mesure est une case. Marque le <strong>début et la fin d'une reprise</strong>, indique la <strong>case 1</strong> et la <strong>case 2</strong>, ajoute <strong>%</strong> pour répéter la mesure précédente. Le nombre de mesures se calcule tout seul, y compris avec les reprises, et la <strong>structure</strong> (intro, couplets, refrains, solo, outro) se génère en un clic.</p>
   <p>Ton travail est enregistré automatiquement dans ce navigateur. Tu peux aussi l'exporter en fichier <strong>.grille</strong> ou le partager avec un lien, et le télécharger en <strong>PDF</strong> en paysage ou en portrait.</p>
 </div></section>
+<!-- sb-extra -->
+<section class="card"><div class="prose extra">
+<h2>Lire et écrire une grille : les signes utiles</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Tu écris</th><th scope="col">Ce que cela veut dire</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>C</kbd> &nbsp;<kbd>Cm7</kbd> &nbsp;<kbd>G7</kbd></th><td>Un accord par mesure : Do majeur, Do mineur 7, Sol 7</td></tr>
+<tr><th scope="row"><kbd>C Bb</kbd></th><td>Deux accords dans la même mesure</td></tr>
+<tr><th scope="row"><kbd>C/E</kbd></th><td>Do majeur avec Mi à la basse</td></tr>
+<tr><th scope="row"><kbd>%</kbd></th><td>On rejoue la mesure précédente</td></tr>
+<tr><th scope="row">Début et fin de reprise</th><td>Le passage se joue plusieurs fois</td></tr>
+<tr><th scope="row">Case 1 et case 2</th><td>Fin différente au premier et au deuxième passage</td></tr>
+</tbody></table></div>
+<h2>Exemple : un blues de 12 mesures en La</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Mesures</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 à 4</th><td>A7</td><td>D7</td><td>A7</td><td>A7</td></tr>
+<tr><th scope="row">5 à 8</th><td>D7</td><td>D7</td><td>A7</td><td>A7</td></tr>
+<tr><th scope="row">9 à 12</th><td>E7</td><td>D7</td><td>A7</td><td>E7</td></tr>
+</tbody></table></div>
+<p>C'est une version courante, avec un passage rapide au IV en mesure 2 et un retour au V en mesure 12.</p>
+<h2>Questions fréquentes</h2>
+<h3>Cet éditeur de grilles est-il gratuit ?</h3>
+<p>Oui, export PDF compris, sans compte ni installation.</p>
+<h3>Quelle différence entre une grille et une partition ?</h3>
+<p>La grille donne les accords et la forme du morceau, mesure par mesure. Elle ne donne ni la mélodie ni la ligne exacte : à toi de construire ton accompagnement.</p>
+<h3>Que joue un bassiste sur une grille ?</h3>
+<p>Au début, la fondamentale de chaque accord sur le premier temps. Ajoute ensuite la quinte, l'octave, puis les autres notes de l'arpège.</p>
+<h3>Où sont enregistrés mes morceaux ?</h3>
+<p>Dans ton navigateur, sur ton appareil. Pour les retrouver ailleurs, enregistre un fichier .grille ou copie le lien de partage.</p>
+<h2>Pour continuer</h2>
+<p>Pour jouer sur ta grille : <a href="/fr/arpeges-basse/">les arpèges de basse</a>, <a href="/fr/accords-guitare/">les accords de guitare</a> et <a href="/metronome.html">le métronome avec batterie</a>.</p>
+</div></section>
+<!-- /sb-extra -->
 </div><!-- /wrap -->
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

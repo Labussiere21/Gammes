@@ -9,9 +9,11 @@
 2. Génère les versions anglaises : en/metronome/, en/tuner/, en/chord-charts/
    (copie de la page FR, <head> anglais, textes [data-en] déjà en anglais dans
    le HTML, langue forcée sur EN).
+3. Ajoute sous chaque outil la carte de référence de outils_extra.py (tableaux, questions).
 Le script est idempotent : on peut le relancer autant de fois que nécessaire.
 """
 import html, os, re, json
+from outils_extra import extra
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://scalabass.com'
@@ -122,12 +124,21 @@ def rewrite_head(src, t, lang):
     if not m:
         raise SystemExit('bloc SEO introuvable dans ' + t['fr'])
     kept = '\n'.join(KEEP_RE.findall(m.group(0)))
-    src = src[:m.start()] + head_block(t, lang) + '\n' + kept + src[m.end():]
+    src = src[:m.start()] + head_block(t, lang) + '\n' + kept + '\n' + src[m.end():].lstrip('\n')
     # l'URL fixe la langue de la page
     src = FORCE_RE.sub('', src)
     src = src.replace('<meta charset="UTF-8">',
         '<meta charset="UTF-8">\n<script data-sb-lang>try{localStorage.setItem(\'sblang\',\'%s\')}catch(e){}</script>' % lang, 1)
     return src
+
+EXTRA_RE = re.compile(r'<!-- sb-extra -->.*?<!-- /sb-extra -->\n?', re.S)
+
+def put_extra(src, t, lang):
+    """Carte de référence (outils_extra.py) juste après la carte de texte de l'outil."""
+    src = EXTRA_RE.sub('', src)
+    i = src.index('</section>', src.index('class="prose"')) + len('</section>')
+    if src[i:i + 1] == '\n': i += 1
+    return src[:i] + extra(t['fr'], lang) + src[i:]
 
 DATA_EN_RE = re.compile(r'<(p|h1|h2|h3|span|small|summary|li|button|div)\b([^>]*?)\sdata-en="([^"]*)"([^>]*)>(.*?)</\1>', re.S)
 
@@ -147,12 +158,13 @@ def main():
     for t in TOOLS:
         p = os.path.join(ROOT, t['fr'])
         src = open(p, encoding='utf-8').read()
-        fr = rewrite_head(src, t, 'fr')
+        fr = put_extra(rewrite_head(src, t, 'fr'), t, 'fr')
         open(p, 'w', encoding='utf-8', newline='\n').write(fr)
         out = os.path.join(ROOT, t['en'], 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, 'w', encoding='utf-8', newline='\n').write(to_en(fr, t))
+        open(out, 'w', encoding='utf-8', newline='\n').write(put_extra(to_en(fr, t), t, 'en'))
         print('ok', t['fr'], '->', t['en'])
 
 if __name__ == '__main__':
     main()
+    import sitemap_dates; sitemap_dates.refresh()

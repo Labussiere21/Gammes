@@ -22,6 +22,9 @@ def fingerprint(src):
     head = re.findall(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", src, re.S)[:2]
     body = re.search(r"<main\b.*?</main>", src, re.S) or re.search(r"<body\b.*", src, re.S)
     body = body.group(0) if body else src
+    plus = re.search(r"<!-- sb-extra -->.*?<!-- /sb-extra -->", src, re.S)   # carte des outils, parfois hors de <main>
+    if plus and plus.group(0) not in body:
+        body += plus.group(0)
     body = re.sub(r'<p class="upd".*?</p>', " ", body, flags=re.S)
     body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", " ".join(head[:1]) + " " + body))

@@ -41,15 +41,6 @@
 [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Métronome et groove ScalaBass", "url": "https://scalabass.com/metronome.html", "description": "Métronome gratuit pour bassistes et guitaristes : tap tempo, mesures, accents, subdivisions, figures rythmiques (syncope, croche pointée…), swing, entraîneur de tempo et groove avec batterie et basse calées sur le tempo.", "applicationCategory": "MusicApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and Web Audio", "isAccessibleForFree": true, "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "ScalaBass", "url": "https://scalabass.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ScalaBass", "item": "https://scalabass.com/"}, {"@type": "ListItem", "position": 2, "name": "Métronome", "item": "https://scalabass.com/metronome.html"}]}]
 </script>
 
-
-
-
-
-
-
-
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -389,6 +380,43 @@ details.fm>summary{cursor:pointer;color:var(--muted-2);font-size:12px}
     <p data-en="The <strong>Groove</strong> tab lets you draw (or generate) a bass rhythm over 4 beats of 4 subdivisions, then hear it with drums or a guitar locked to the tempo. The “formulas” describe each beat (for example <em>-234: delayed start, three sixteenths</em>).">L'onglet <strong>Groove</strong> te laisse dessiner (ou générer) un rythme de basse sur 4 temps de 4 subdivisions, puis l'écouter avec une batterie ou une guitare calées sur le tempo. Les « formules » décrivent chaque temps (par exemple <em>-234 : départ retardé, trois doubles</em>).</p>
   </div>
 </section>
+<!-- sb-extra -->
+<section class="card"><div class="prose extra">
+<h2>Tempos : noms et durées</h2>
+<p>Un tempo en BPM est un nombre de battements par minute : à 60 BPM, un temps dure une seconde. Pour trouver la durée d'un temps en millisecondes, divise 60 000 par le tempo.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">BPM</th><th scope="col">Nom</th><th scope="col">Noire</th><th scope="col">Croche</th><th scope="col">Double-croche</th></tr></thead>
+<tbody>
+<tr><th scope="row">50</th><td>Largo</td><td>1200 ms</td><td>600 ms</td><td>300 ms</td></tr>
+<tr><th scope="row">70</th><td>Adagio</td><td>857 ms</td><td>429 ms</td><td>214 ms</td></tr>
+<tr><th scope="row">90</th><td>Andante</td><td>667 ms</td><td>333 ms</td><td>167 ms</td></tr>
+<tr><th scope="row">112</th><td>Moderato</td><td>536 ms</td><td>268 ms</td><td>134 ms</td></tr>
+<tr><th scope="row">130</th><td>Allegro</td><td>462 ms</td><td>231 ms</td><td>115 ms</td></tr>
+<tr><th scope="row">165</th><td>Vivace</td><td>364 ms</td><td>182 ms</td><td>91 ms</td></tr>
+<tr><th scope="row">190</th><td>Presto</td><td>316 ms</td><td>158 ms</td><td>79 ms</td></tr>
+</tbody></table></div>
+<h2>Quel réglage pour quel travail ?</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Réglage</th></tr></thead>
+<tbody>
+<tr><th scope="row">Monter un passage difficile</th><td>Entraîneur de tempo : + 4 BPM toutes les 4 mesures, en partant d'un tempo où tu joues sans faute</td></tr>
+<tr><th scope="row">Vérifier que tu tiens le tempo</th><td>Mesures muettes : 3 mesures avec clic, 1 mesure en silence</td></tr>
+<tr><th scope="row">Travailler le ternaire</th><td>Swing, ou subdivision en triolets</td></tr>
+<tr><th scope="row">Jouer avec une batterie</th><td>Onglet Groove : rock, pop, funk, disco, reggae ou blues shuffle</td></tr>
+</tbody></table></div>
+<h2>Questions fréquentes</h2>
+<h3>Ce métronome est-il gratuit ?</h3>
+<p>Oui, sans compte ni installation. Il fonctionne dans le navigateur, de 20 à 300 BPM.</p>
+<h3>Quelles mesures sont disponibles ?</h3>
+<p>2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 et 12/8. Tu peux régler l'accent de chaque temps.</p>
+<h3>À quel tempo commencer ?</h3>
+<p>Au tempo où tu joues le passage sans faute et sans tension, même s'il paraît très lent. Augmente ensuite par petites étapes.</p>
+<h3>Comment travailler le groove à la basse ?</h3>
+<p>Mets le clic sur les temps 2 et 4 seulement, en coupant l'accent des autres temps, ou joue avec la batterie de l'onglet Groove. Cherche à tomber avec la grosse caisse.</p>
+<h2>Pour continuer</h2>
+<p>Travaille avec le métronome <a href="/fr/guides/gamme-majeure-basse/">la gamme majeure</a>, <a href="/fr/gammes/penta-min/">la pentatonique mineure</a> ou <a href="/fr/arpeges-basse/">les arpèges de basse</a>.</p>
+</div></section>
+<!-- /sb-extra -->
 </div>
 </div><!-- /wrap -->
 
